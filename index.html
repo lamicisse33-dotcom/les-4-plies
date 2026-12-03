@@ -1038,10 +1038,13 @@ html.lite #qphenix .q-emb{animation:none;}
 /* Secousse d'impact */
 #app.shake{animation:appShake .4s cubic-bezier(.36,.07,.19,.97);}
 #app.shake.big{animation-duration:.58s;}
+/* Animer uniquement la translation indépendante : transform conserve le centrage
+   et l'échelle responsive du plateau pendant tout l'impact. */
 @keyframes appShake{
-  10%{transform:translate(-4px,1px)}20%{transform:translate(5px,-2px)}30%{transform:translate(-6px,2px)}
-  40%{transform:translate(5px,-1px)}50%{transform:translate(-4px,2px)}60%{transform:translate(4px,-1px)}
-  70%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}100%{transform:none}}
+  0%,100%{translate:0 0}
+  10%{translate:-4px 1px}20%{translate:5px -2px}30%{translate:-6px 2px}
+  40%{translate:5px -1px}50%{translate:-4px 2px}60%{translate:4px -1px}
+  70%{translate:-3px 1px}80%{translate:2px 0}}
 
 /* Flash plein écran (spéciales / captures) */
 #flash{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;mix-blend-mode:screen;
@@ -4770,7 +4773,7 @@ function grilleMainStable(){
    Sans marqueur visible, ni le joueur ni le testeur ne savent ce qu'ils jouent, et le
    développeur ne peut pas le lire sur une capture. On a perdu une journée à s'en douter.
    À bumper AVEC le CACHE de sw.js — les deux doivent toujours dire la même chose. */
-const BUILD_TAG = "v258";
+const BUILD_TAG = "v259";
 
 const CLE_LITE = "eq_lite";
 let liteOn = false;
