@@ -4773,7 +4773,7 @@ function grilleMainStable(){
    Sans marqueur visible, ni le joueur ni le testeur ne savent ce qu'ils jouent, et le
    développeur ne peut pas le lire sur une capture. On a perdu une journée à s'en douter.
    À bumper AVEC le CACHE de sw.js — les deux doivent toujours dire la même chose. */
-const BUILD_TAG = "v259";
+const BUILD_TAG = "v260";
 
 const CLE_LITE = "eq_lite";
 let liteOn = false;
@@ -5267,8 +5267,11 @@ function terminer(){
   const pFaibleV = P.reduce((m,p)=> T[p][1] < T[m][1] ? p : m, P[0]);   // ton point faible
   const pFaibleA = P.reduce((m,p)=> T[p][2] < T[m][2] ? p : m, P[0]);   // le sien — souvent un AUTRE pilier
   const heroCls = v.gagnant===0 ? 'nul' : (gagne?'win':'lose');
-  const heroTag = v.gagnant===0 ? 'parfait équilibre' : (gagne?'ton point faible a tenu':'ton point faible a cédé');
-  const cf1 = gagne?'#45c97a':(v.gagnant===0?'var(--goldL)':'#e0708a');
+  const heroTag = v.motif==='nul' ? 'parfait équilibre' :
+    v.motif==='total' ? (gagne?'égalité des points faibles — victoire au total':'égalité des points faibles — défaite au total') :
+    (gagne?'ton point faible a tenu':'ton point faible a cédé');
+  const cf1 = v.f1===v.f2?'var(--goldL)':(v.f1>v.f2?'#45c97a':'#e0708a');
+  const cf2 = v.f1===v.f2?'var(--goldL)':'#e0708a';
   // On montre les DEUX piliers pesés : sinon « 15 contre 15 » sous un seul nom ment.
   let d = `<div class="fin-hero ${heroCls}" style="--pc:${AURA[pFaibleV]}">
       <div class="fh-duo">
@@ -5282,7 +5285,7 @@ function terminer(){
         <div class="fh-side adv" style="--pc:${AURA[pFaibleA]}">
           <div class="fh-emb">${embImg(pFaibleA,52)}</div>
           <div class="fh-name">${pFaibleA}</div>
-          <div class="fh-v">${v.f2}</div>
+          <div class="fh-v" style="color:${cf2}">${v.f2}</div>
           <div class="fh-who">le sien</div>
         </div>
       </div>
@@ -5291,11 +5294,11 @@ function terminer(){
   d += `<div class="fin-rows">`;
   P.forEach(p=>{
     const b=T[p], q = b[1]>b[2]?"vous":(b[2]>b[1]?"Adv":"—");
-    const isHero = p===pFaibleV;
-    const tot=(b[1]+b[2])||1, me=Math.round(b[1]/tot*100);
+    const isHero = b[1]===v.f1 || b[2]===v.f2;
+    const tot=b[1]+b[2], me=tot?Math.round(b[1]/tot*100):0;
     d += `<div class="fin-line${isHero?' hero':''}">`
-       + `<div class="l"><span>${embImg(p,15)} ${p}</span><span>${b[1]} / ${b[2]} · <b style="color:${q==="vous"?"#45c97a":"#e0708a"}">${q}</b></span></div>`
-       + `<div class="fin-bar"><i class="me" style="width:${me}%"></i><i class="ia" style="width:${100-me}%"></i></div>`
+       + `<div class="l"><span>${embImg(p,15)} ${p}</span><span>${b[1]} / ${b[2]} · <b style="color:${q==="vous"?"#45c97a":q==="Adv"?"#e0708a":"var(--muet)"}">${q}</b></span></div>`
+       + `<div class="fin-bar"><i class="me" style="width:${me}%"></i><i class="ia" style="width:${tot?100-me:0}%"></i></div>`
        + `</div>`;
   });
   // Le total est cité dans le verdict : il doit être VISIBLE, pas à recalculer de tête.
@@ -5481,7 +5484,7 @@ function terminerDefi(){
         <div class="fs-c"><b>${t1}</b><span>total</span></div>
         <div class="fs-c"><b>${streak}🔥</b><span>jours d'affilée</span></div>
       </div>
-      <div class="prg-cap">Ta répartition ${gagne?'· <span style="color:#45c97a">gagné</span>':'· <span style="color:#e0708a">perdu</span>'}</div>
+      <div class="prg-cap">Ta répartition ${v.gagnant===0?'· <span style="color:var(--goldL)">égalité</span>':gagne?'· <span style="color:#45c97a">gagné</span>':'· <span style="color:#e0708a">perdu</span>'}</div>
       <div class="prg-row" style="gap:13px;font-size:13px">${P.map(p=>`<span>${embImg(p,16)} <b style="color:var(--goldL)">${T[p][1]}</b></span>`).join('')}</div>
     </div>
     ${record?'<div class="lecture"><div class="lec-h">✦ Nouveau record du jour ✦</div><p>Tu as trouvé ton meilleur équilibre. Reviens demain — nouvelle main pour tout le monde.</p></div>':''}`;
