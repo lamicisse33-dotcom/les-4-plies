@@ -2067,6 +2067,24 @@ html[data-skin="coris"] #score .c{border-color:rgba(110,70,25,.32);}
 html[data-skin="coris"] #score .moi{color:#F0DFB4;background:linear-gradient(180deg,#5c3d20,#3a2412);border-color:rgba(201,164,106,.5);}
 html[data-skin="coris"] #score .ia{color:#F3C9CE;background:linear-gradient(180deg,#5e2a24,#3a1712);border-color:rgba(200,120,105,.5);}
 html[data-skin="coris"] #score .lbl{color:#7C5B36;}
+
+/* Illustrations du guide : les emblèmes et la carte sont ceux du jeu. */
+.guide-piliers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0;text-align:center}
+.guide-piliers>div{min-width:0;background:#ffffff0b;border:1px solid #c9a22755;border-radius:9px;padding:8px 2px;display:grid;justify-items:center;gap:6px}
+.guide-piliers span{font:600 clamp(9px,2.3vw,12px)/1.1 system-ui,sans-serif}
+.guide-illustration,.guide-demo{margin:10px 0;display:flex;justify-content:center;align-items:center;gap:clamp(8px,3vw,20px)}
+.guide-demo .guide-carte{flex:none;zoom:1!important;cursor:default;transform:none!important;pointer-events:none}
+.guide-demo .guide-carte .ctri{gap:8px}
+.guide-demo .guide-carte .ctri .e-arg{box-shadow:0 0 0 2px #ffe3a0,0 0 12px 4px #ffc842;filter:brightness(1.25)}
+.guide-demo .guide-arrow{font:bold 24px Georgia;color:#e8ce79}
+.guide-demo .guide-destination{display:grid;justify-items:center;gap:5px;color:#ffe6a0;background:#4a3410;border:1px solid #c79a2a;border-radius:12px;padding:10px 6px;min-width:78px;max-width:100%;font:600 12px/1.2 system-ui,sans-serif}
+.guide-demo .guide-destination strong{font-size:23px;color:#fff4c7}
+.guide-score{display:grid;gap:5px;padding:7px;border:1px solid #b9985555;border-radius:10px;margin:10px 0}
+.guide-score-row{display:grid;grid-template-columns:minmax(65px,1.6fr) repeat(4,minmax(0,1fr));gap:3px;align-items:center;text-align:center;font-size:12px}
+.guide-score-row b{font-size:11px;text-align:left}
+.guide-score-row span,.guide-score-row strong{padding:5px 1px;background:#ffffff0b;border-radius:4px}
+.guide-score-row strong{background:#c9a22733;border:1px solid #c9a227;color:#ffe6a0}
+
 </style>
 <style id="khalam-plastique-verre-premium-20261122">
 /* ÉQUILIBRE / les-4-plies — habillage uniquement.
@@ -2242,53 +2260,60 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
   <div class="ttl">📖 MODE D'EMPLOI</div>
   <div class="mem-scroll">
 
-    <div class="mem-part">Les règles</div>
-
+    <div class="mem-part">Jouer en quelques minutes</div>
     <div class="mem-sec">
       <div class="mem-h">🎯 Le but</div>
-      <p><b>Les Quatre Piliers</b> se joue à <b>deux</b>. Chacun fait grandir ses <b>quatre piliers de vie</b> — Spiritualité, Amour, Santé, Argent. À la fin, ton pilier <b>le plus faible décide</b> qui gagne : tu ne peux en abandonner aucun.</p>
+      <p><b>Les Quatre Piliers de Vie</b> est un jeu de cartes stratégique original de KHALAM. Joue contre l'ordinateur ou contre un ami en duel. Chacun construit ses quatre piliers : Spiritualité, Amour, Santé et Argent.</p>
+      <div id="guidePiliers" class="guide-piliers" aria-hidden="true"></div>
+      <p>Ton objectif : <b>protéger ton pilier le plus faible</b>, et non simplement accumuler le maximum de points.</p>
     </div>
-
     <div class="mem-sec">
-      <div class="mem-h">🃏 Ton tour</div>
-      <p>Chaque carte porte <b>deux emblèmes</b> et une <b>valeur</b>. Touche directement l'emblème du pilier que tu veux nourrir : la carte s'y envole et sa valeur s'y ajoute. Puis c'est à l'adversaire.</p>
-      <div class="mem-card">Un pilier n'accepte que <b>3 cartes</b>. Renforce plutôt là où tu es faible qu'empiler là où tu es déjà fort.</div>
-      <p>Vers la fin d'une manche, une carte dont les <b>deux piliers sont pleins</b> ne peut plus servir : elle <b>se consume et disparaît</b> d'elle-même de ta main.</p>
-      <p>Tu peux <b>fermer le jeu en pleine partie</b> : elle t'attend. Le bouton <b>↻ Reprendre</b> apparaît sur l'accueil.</p>
+      <div class="mem-h">🃏 Comment jouer une carte</div>
+      <p>En classique, tu reçois <b>10 cartes normales et 2 spéciales</b>. Les cartes normales valent 5, 10, 20 ou 40 points et portent deux emblèmes.</p>
+      <p><b>1.</b> Sur ordinateur, survole une carte : ses emblèmes jouables s'illuminent. Sur téléphone, touche directement l'emblème que tu veux jouer.</p>
+      <p><b>2.</b> Clique ou touche l'emblème choisi au centre de la carte : elle s'envole vers ce pilier. <b>Plus besoin de toucher le pilier sur le plateau.</b></p>
+      <div id="guideCarte" class="guide-illustration" aria-hidden="true"></div>
+      <p><b>Exemple :</b> la carte Don vaut 20 points et porte Amour et Argent. Touche l'emblème doré Argent pour ajouter 20 points au pilier Argent. Amour ne change pas.</p>
+      <p><b>3.</b> L'adversaire joue à son tour. Un emblème grisé indique une destination interdite ; utilise l'autre si elle est disponible.</p>
+      <div class="mem-card">Chaque pilier accepte <b>3 cartes normales</b> au maximum. Une carte dont les deux destinations deviennent interdites se consume et disparaît. Pense à répartir tes cartes.</div>
+      <p>En classique et Soin, tu peux retrouver une partie sauvegardée avec le bouton <b>↻ Reprendre</b> sur l'accueil.</p>
     </div>
-
     <div class="mem-sec">
-      <div class="mem-h">⚡ Les cartes spéciales</div>
-      <p>Deux se glissent dans ta main. Touche une carte spéciale : elle choisit automatiquement une cible autorisée, en privilégiant les piliers en danger et l'équilibre :</p>
-      <div class="mem-spec"><span class="ic">🗡️</span><span><b>Vol</b> — +10 chez toi, −10 sur le même pilier de l'adversaire.</span></div>
-      <div class="mem-spec"><span class="ic">🔥</span><span><b>Sacrifice</b> — +30 sur un pilier, mais −15 sur ton plus fort ailleurs.</span></div>
-      <div class="mem-spec"><span class="ic">⛈️</span><span><b>Tempête</b> — −20 sur un pilier de l'adversaire.</span></div>
-      <div class="mem-card">Contrairement aux cartes normales, ces trois <b>frappent partout — même un pilier déjà plein</b> — et ne comptent pas dans la limite des 3.</div>
+      <div class="mem-h">⚡ Les jokers intelligents</div>
+      <p>Touche une carte spéciale une seule fois. Elle analyse le plateau et choisit automatiquement une destination autorisée, en privilégiant les piliers en danger et ton équilibre.</p>
+      <div class="mem-spec"><span class="ic">🗡️</span><span><b>Vol</b> — +10 chez toi, −10 sur le même pilier adverse (sans descendre sous zéro).</span></div>
+      <div class="mem-spec"><span class="ic">🔥</span><span><b>Sacrifice</b> — +30 sur un pilier, jusqu'à −15 sur ton plus fort ailleurs.</span></div>
+      <div class="mem-spec"><span class="ic">⛈️</span><span><b>Tempête</b> — jusqu'à −20 sur un pilier adverse. Sans cible adverse utile, elle reste inutilisable.</span></div>
+      <div class="mem-card">Les jokers ne comptent pas dans la limite des 3 cartes normales. Ils peuvent agir sur un pilier plein si le mode le permet.</div>
     </div>
-
     <div class="mem-sec">
-      <div class="mem-h">⚖️ Qui remporte la manche</div>
-      <p>Mains vides, on compare le pilier <b>le plus faible</b> de chacun : le <b>plus haut des deux</b> l'emporte. Égalité → on départage au <b>total</b> des quatre piliers. Encore égalité → manche <b>nulle</b>.</p>
+      <div class="mem-h">⚖️ Comment gagner une manche</div>
+      <p>Quand les deux mains sont vides, on compare le pilier <b>le plus faible</b> de chacun. Le joueur dont le minimum est le plus élevé gagne, même si son total est inférieur.</p>
+      <div class="guide-score" aria-hidden="true">
+        <div class="guide-score-row"><b>Toi</b><span>40</span><span>30</span><span>25</span><strong>20</strong></div>
+        <div class="guide-score-row"><b>Adversaire</b><span>70</span><span>55</span><span>45</span><strong>10</strong></div>
+      </div>
+      <p><b>Exemple :</b> ton minimum est 20, celui de l'adversaire est 10. Tu remportes la manche, malgré son total de 180 contre tes 115.</p>
+      <p>Si les minimums sont égaux, le total des quatre piliers départage les joueurs. Si les totaux sont égaux aussi, la manche est nulle.</p>
     </div>
-
     <div class="mem-sec">
-      <div class="mem-h">🏆 Gagner le match</div>
-      <p>Le premier à <b>2 manches</b> (sur 3) remporte le match. Chaque victoire t'apporte de l'expérience et te fait monter en <b>rang</b>, d'Âme Novice jusqu'à Oracle Suprême.</p>
+      <div class="mem-h">🏆 Remporter le match</div>
+      <p>En classique et en duel, le premier à <b>2 manches gagnées</b> remporte le match. Les victoires font progresser ton expérience et ton rang.</p>
     </div>
 
     <div class="mem-part">Pour aller plus loin</div>
 
     <div class="mem-sec">
       <div class="mem-h">🔥 Le feu & le Phénix</div>
-      <p>Quand ton pilier le plus faible prend trop de retard, il <b>s'embrase</b>. Une fois par match, tu peux invoquer <b>Le Phénix</b> : il transmute une carte pour relever ce pilier <b>à hauteur de l'adversaire</b>.</p>
+      <p>Quand ton pilier le plus faible accuse au moins 15 points de retard sur le pilier adverse correspondant, il peut s'embraser. En classique et en Soin, le bouton <b>Invoquer le Phénix</b> apparaît quand un secours est possible. Touche-le : il détecte le pilier en danger et le relève jusqu'au niveau du plus faible pilier adverse, dans la limite de 30 points. <b>Une fois par match, sans sacrifier de carte ; il consomme ton tour.</b></p>
       <div class="mem-card">Le Phénix te <b>relève</b> de tes cendres — il ne te <b>donne</b> pas la victoire. À toi de finir le travail.</div>
     </div>
 
     <div class="mem-sec">
       <div class="mem-h">🗺️ Les autres voies</div>
-      <div class="mem-spec"><span class="ic">🌙</span><span><b>Défi</b> — un adversaire-chef aux règles particulières.</span></div>
-      <div class="mem-spec"><span class="ic">🍃</span><span><b>Soin</b> — règle inversée : tu ne nourris que ton pilier le plus bas.</span></div>
-      <div class="mem-spec"><span class="ic">🔥</span><span><b>Agonie</b> — la survie, sous pression croissante.</span></div>
+      <div class="mem-spec"><span class="ic">🌙</span><span><b>Défi</b> — même distribution quotidienne pour tous, avec un record à améliorer.</span></div>
+      <div class="mem-spec"><span class="ic">🍃</span><span><b>Soin</b> — tu ne nourris que le pilier le plus faible parmi les destinations autorisées de la carte.</span></div>
+      <div class="mem-spec"><span class="ic">🔥</span><span><b>Agonie</b> — protège tes piliers : ils se fragilisent, peuvent s'embraser et s'éteindre. Les jokers privilégient leur sauvetage.</span></div>
       <div class="mem-spec"><span class="ic ic2"><i class="e-bg">🌐</i><i class="e-fg">⚔️</i></span><span><b>Duel</b> — contre un ami, en ligne, via un code de partie.</span></div>
     </div>
 
@@ -4804,7 +4829,7 @@ function grilleMainStable(){
    Sans marqueur visible, ni le joueur ni le testeur ne savent ce qu'ils jouent, et le
    développeur ne peut pas le lire sur une capture. On a perdu une journée à s'en douter.
    À bumper AVEC le CACHE de sw.js — les deux doivent toujours dire la même chose. */
-const BUILD_TAG = "v264";
+const BUILD_TAG = "v265";
 
 const CLE_LITE = "eq_lite";
 let liteOn = false;
@@ -5415,14 +5440,10 @@ const TUTO=[
       </div>
       <div class="hook">Monte tes 4 piliers.<br>Le <b>plus bas</b> décide qui gagne.</div>
       <div class="hooksub">Tu ne peux en abandonner <b>aucun</b>.</div>` },
-  { kicker:"Jouer", titre:"Une carte, un pilier",
-    body:`Touche directement un des deux <b>emblèmes sur la carte</b> pour la poser sur le pilier choisi. Max <b>3 cartes</b> par pilier.
-      <div class="pillrow">
-        <div class="pp">${embImg('Spiritualité',22)}<small style="color:var(--spi)">SPIRIT.</small></div>
-        <div class="pp">${embImg('Amour',22)}<small style="color:var(--amo)">AMOUR</small></div>
-        <div class="pp">${embImg('Santé',22)}<small style="color:var(--san)">SANTÉ</small></div>
-        <div class="pp">${embImg('Argent',22)}<small style="color:var(--arg)">ARGENT</small></div>
-      </div>` },
+  { kicker:"Jouer", titre:"Un emblème, un geste",
+    body:`Survole la carte sur ordinateur : ses deux emblèmes jouables s'allument. Touche directement l'emblème choisi. La carte s'envole vers le pilier correspondant.
+      ${guideCarteExemple()}
+      <div class="hooksub">Ici, tu touches Argent : +20 points. Chaque pilier accueille au maximum 3 cartes normales.</div>` },
   { kicker:"Prêt", titre:"À toi de jouer",
     body:`Deux <b>cartes spéciales</b> se glissent dans ta main : touche-les pour qu'elles trouvent leur cible automatiquement.
       <div class="specrow">
@@ -5430,7 +5451,7 @@ const TUTO=[
         <div class="sp" style="color:#e0912a">🔥<small>SACRIFICE</small><em>+30 / −15</em></div>
         <div class="sp" style="color:#6ab6e0">⛈️<small>TEMPÊTE</small><em>−20 à l'adversaire</em></div>
       </div>
-      Match en <b>3 manches</b>. Le vrai choix n'est pas ce que tu gardes — c'est <b>ce que tu refuses de sacrifier.</b>` },
+      Le premier à <b>2 manches gagnées</b> remporte le match. Le vrai choix n'est pas ce que tu gardes — c'est <b>ce que tu refuses de sacrifier.</b>` },
 ];
 let tutoI=0, tutoRetour="niveau";
 function ouvrirTuto(depart){ tutoRetour = depart||"niveau"; tutoI=0; majTuto(); document.getElementById("tuto").classList.add("on"); }
@@ -5474,7 +5495,20 @@ function texteModemploi(){
    });
   return bouts.join(' ');
 }
+
+function guideCarteExemple(){
+  const c={type:"normal",combo:"Amour+Argent",pts:20,nomi:1},[a,b]=piliersDe(c),nom=nomCarte(c);
+  const coin=cls=>'<div class="cnr '+cls+'"><span class="cv">'+c.pts+'</span><span class="ce">'+miniOrb(a)+miniOrb(b)+'</span></div>';
+  return '<div class="guide-demo"><div class="carte norm guide-carte"><div class="filet"></div>'+coin('tl')+coin('br')+'<div class="cnom top">'+nom+'</div><div class="ctri">'+orbe(a)+orbe(b)+'</div><div class="cnom mir">'+nom+'</div></div><span class="guide-arrow">→</span><div class="guide-destination">'+embImg(b,30)+'<span>ARGENT</span><strong>+20</strong></div></div>';
+}
+function majGuideVisuels(){
+  const zone=document.getElementById('guidePiliers');
+  if(zone&&!zone.children.length)zone.innerHTML=P.map(p=>'<div>'+embImg(p,30)+'<span>'+p+'</span></div>').join('');
+  const carte=document.getElementById('guideCarte');
+  if(carte&&!carte.children.length)carte.innerHTML=guideCarteExemple();
+}
 function ouvrirModemploi(from){
+  majGuideVisuels();
   majSeuilAide();          // 3 portes mènent ici : la synchro est dedans, pas devant
   majEffaceAide();         // le bouton d'effacement vit ici maintenant
   ac();
@@ -5490,6 +5524,7 @@ function fermerModemploi(){
   taire();
   if(memRetour==='niveau') ouvrirNiveau();
   else if(memRetour==='splash') ouvrirSplash();
+  else if(memRetour==='guide-public') TDB.exiger(()=>ouvrirSplash());
   /* 'jeu' : on referme simplement, le plateau réapparaît */
 }
 
@@ -7326,7 +7361,8 @@ initMusBtn();
 initLite();      // décide seul si le téléphone rame
 nouveauMatch();
 /* Le nom d'abord : l'accueil, le tuto et la reprise de duel attendent derriere. */
-TDB.exiger(function(){
+if(new URLSearchParams(location.search).get('guide')==='1') ouvrirModemploi('guide-public');
+else TDB.exiger(function(){
   let _premiere=false; try{ _premiere=!localStorage.getItem('eq_vu1'); if(_premiere) localStorage.setItem('eq_vu1','1'); }catch(e){}
   if(_premiere) ouvrirTuto("splash");
   else if(!reprendreDuelSauve()) ouvrirSplash();   // un duel était en cours ? on s'y rebranche seul, sinon accueil normal
@@ -7485,7 +7521,7 @@ body.ecran-echelle #etape{position:fixed;left:0;right:0;bottom:0;margin:0;z-inde
 </script>
 <script>
 /* KHALAM — suivi d’audience interne (sans GPS, ni adresse IP conservée). */
-(function(){try{if(!window.crypto||!crypto.getRandomValues)return;var game="piliers",endpoint='https://app.khalam.app/api/game-analytics',key='khalam_game_device',id=localStorage.getItem(key);if(!/^[a-f0-9]{64}$/.test(id||'')){id=Array.from(crypto.getRandomValues(new Uint8Array(32)),function(x){return x.toString(16).padStart(2,'0')}).join('');localStorage.setItem(key,id)}var installed=function(){var yes=navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(function(x){return matchMedia('(display-mode: '+x+')').matches});if(yes)localStorage.setItem('khalam_game_installed','1');return yes||localStorage.getItem('khalam_game_installed')==='1'||(window.avIsInstalled?.()===true)};var ua=navigator.userAgent,device=/iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Ordinateur';var busy=false,last=0;function mesures(){try{var s=JSON.parse(localStorage.getItem('eq_stats_v1')||'null');return s?{parties:s.matchsJoues,xp:s.xp}:{};}catch(_){return {}}}function mode(){if(game!=='atoutvie')return 'jeu';if(location.pathname.endsWith('accueil.html'))return 'accueil';if(location.pathname.endsWith('online.html'))return 'en ligne';return 'solo'}async function send(force){if(busy||document.hidden||!navigator.onLine||(!force&&Date.now()-last<25000))return;busy=true;last=Date.now();try{var region='';try{region=new Intl.Locale(navigator.language).region||''}catch(_){}await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jeu:game,id:id,version:"v264",...mesures(),nom:game==='atoutvie'?(localStorage.getItem('atoutvie_nom_joueur')||''):'',zone:Intl.DateTimeFormat().resolvedOptions().timeZone,region:region,appareil:device,installe:!!installed(),mode:mode()}),signal:AbortSignal.timeout(12000)})}catch(_){}finally{busy=false}}window.addEventListener('appinstalled',function(){localStorage.setItem('khalam_game_installed','1');send(true)});window.addEventListener('online',function(){send(true)});document.addEventListener('visibilitychange',function(){if(!document.hidden)send(true)});setInterval(send,30000);send(true)}catch(_){}})();
+(function(){try{if(!window.crypto||!crypto.getRandomValues)return;var game="piliers",endpoint='https://app.khalam.app/api/game-analytics',key='khalam_game_device',id=localStorage.getItem(key);if(!/^[a-f0-9]{64}$/.test(id||'')){id=Array.from(crypto.getRandomValues(new Uint8Array(32)),function(x){return x.toString(16).padStart(2,'0')}).join('');localStorage.setItem(key,id)}var installed=function(){var yes=navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(function(x){return matchMedia('(display-mode: '+x+')').matches});if(yes)localStorage.setItem('khalam_game_installed','1');return yes||localStorage.getItem('khalam_game_installed')==='1'||(window.avIsInstalled?.()===true)};var ua=navigator.userAgent,device=/iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Ordinateur';var busy=false,last=0;function mesures(){try{var s=JSON.parse(localStorage.getItem('eq_stats_v1')||'null');return s?{parties:s.matchsJoues,xp:s.xp}:{};}catch(_){return {}}}function mode(){if(game!=='atoutvie')return 'jeu';if(location.pathname.endsWith('accueil.html'))return 'accueil';if(location.pathname.endsWith('online.html'))return 'en ligne';return 'solo'}async function send(force){if(busy||document.hidden||!navigator.onLine||(!force&&Date.now()-last<25000))return;busy=true;last=Date.now();try{var region='';try{region=new Intl.Locale(navigator.language).region||''}catch(_){}await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jeu:game,id:id,version:"v265",...mesures(),nom:game==='atoutvie'?(localStorage.getItem('atoutvie_nom_joueur')||''):'',zone:Intl.DateTimeFormat().resolvedOptions().timeZone,region:region,appareil:device,installe:!!installed(),mode:mode()}),signal:AbortSignal.timeout(12000)})}catch(_){}finally{busy=false}}window.addEventListener('appinstalled',function(){localStorage.setItem('khalam_game_installed','1');send(true)});window.addEventListener('online',function(){send(true)});document.addEventListener('visibilitychange',function(){if(!document.hidden)send(true)});setInterval(send,30000);send(true)}catch(_){}})();
 </script>
 </body>
 </html>
