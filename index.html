@@ -483,8 +483,9 @@ html.lite .flamme{animation:none;} html.lite .borne.enfeu .emb{animation:none;}
 
 #mainzone{margin-top:4px;}
 /* Carte mystérieuse du Phénix — hors du flux pour garder la main stable. */
-#phenixBtn{position:absolute;left:calc(100% + clamp(14px,5vw,42px));top:50%;
- transform:translateY(-50%);width:80px;height:110px;margin:0;padding:0;z-index:34;
+#mainzone{position:relative}
+#phenixBtn{position:absolute;left:50%;top:50%;
+ transform:translate(-50%,-50%);--phx-w:clamp(72px,calc(110px * var(--k)),142px);width:var(--phx-w);height:calc(var(--phx-w)*1.375);margin:0;padding:0;z-index:34;
  border:0;background:none;border-radius:9px;cursor:pointer;color:#fff6d3;
  perspective:650px;touch-action:manipulation;isolation:isolate;
  filter:drop-shadow(0 3px 6px #000b);}
@@ -507,11 +508,11 @@ html.lite .flamme{animation:none;} html.lite .borne.enfeu .emb{animation:none;}
 #phenixBtn.phx-revealing{z-index:36;filter:drop-shadow(0 0 18px #ff7b42);}
 .phx-card-flight{position:fixed;z-index:68;pointer-events:none;perspective:650px}
 @media(max-width:600px) and (orientation:portrait){
- #phenixBtn{width:62px;height:86px;left:calc(100% + clamp(12px,4vw,24px));}
+ #phenixBtn{--phx-w:clamp(64px,calc(118px * var(--k)),132px);}
  #phenixBtn .phx-mystery-title{font-size:8px;letter-spacing:.15px}
  #phenixBtn .phx-mystery-action{font-size:7px}
 }
-@media(max-height:720px) and (orientation:portrait){#phenixBtn{width:53px;height:73px;}}
+@media(max-height:720px) and (orientation:portrait){#phenixBtn{--phx-w:clamp(60px,calc(110px * var(--k)),110px);}}
 html.lite #phenixBtn .phx-mystery-art{filter:none}
 html.lite #phenixBtn.phx-revealing{filter:none}
 @media(prefers-reduced-motion:reduce){#phenixBtn.phx-revealing{filter:none}}
@@ -2441,12 +2442,7 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
         <text id="valR" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="12.5" fill="#e0708a"></text>
       </g>
     </svg>
-    <button id="phenixBtn" type="button" onclick="invoquerPhenix()" aria-label="Invoquer le Phénix pour relever ton pilier en feu, une fois par partie" title="Invoquer le Phénix" hidden disabled>
-      <span class="phx-mystery-inner" aria-hidden="true">
-        <span class="phx-mystery-face"><img class="phx-mystery-art" src="phenix-anim-feu.webp" alt="" draggable="false"><b class="phx-mystery-title">PHÉNIX</b><span class="phx-mystery-action">Invoquer</span></span>
-        <span class="phx-mystery-face phx-mystery-back">✦</span>
-      </span>
-    </button>
+
   </div>
 
   <div id="score"></div>
@@ -2456,6 +2452,12 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
   <div id="mainzone">
     <div class="titremain">Votre main</div>
     <div id="main"></div>
+    <button id="phenixBtn" type="button" onclick="invoquerPhenix()" aria-label="Invoquer le Phénix pour relever ton pilier en feu, une fois par partie" title="Invoquer le Phénix" hidden disabled>
+      <span class="phx-mystery-inner" aria-hidden="true">
+        <span class="phx-mystery-face"><img class="phx-mystery-art" src="phenix-anim-feu.webp" alt="" draggable="false"><b class="phx-mystery-title">PHÉNIX</b><span class="phx-mystery-action">Invoquer</span></span>
+        <span class="phx-mystery-face phx-mystery-back">✦</span>
+      </span>
+    </button>
   </div>
 
 
@@ -4803,7 +4805,7 @@ function ajusteMain(force){
     dispoH=vh-haut-pied-8;
   }
   const kH=(dispoH-2-(rangs-1)*gapY)/(rangs*CH);
-  const k=Math.max(mobile?0.35:0.5,Math.min(1.3,kW,kH));
+  const k=Math.max(mobile?0.18:0.25,Math.min(1.3,kW,kH));
   if(Math.abs(k-_kActuel) < 0.015) return;                                  // évite le frémissement
   _kActuel=k;
   document.documentElement.style.setProperty("--k", k.toFixed(3));
@@ -4829,7 +4831,7 @@ function grilleMainStable(){
    Sans marqueur visible, ni le joueur ni le testeur ne savent ce qu'ils jouent, et le
    développeur ne peut pas le lire sur une capture. On a perdu une journée à s'en douter.
    À bumper AVEC le CACHE de sw.js — les deux doivent toujours dire la même chose. */
-const BUILD_TAG = "v270";
+const BUILD_TAG = "v271";
 
 const CLE_LITE = "eq_lite";
 let liteOn = false;
@@ -4932,7 +4934,8 @@ function phenixDispo(){
     && (MODE==='classique'||MODE==='soin')
     && mainJ.length>=1 && phenixGain()>0;      // uniquement quand ça te relève vraiment
 }
-let phxCarteVue=false, phxAnim=null, phxRetourne=null;
+let phxCarteVue=false, phxAnim=null, phxRetourne=null, phxTimer=null, phxPhase="idle", phxNext=0;
+const PHX_PREMIERE=6000, PHX_RAPPEL=3000, PHX_PAUSE=7500;
 function phxStopCarte(){
   if(phxAnim)phxAnim.cancel(); if(phxRetourne)phxRetourne.cancel();
   phxAnim=null;phxRetourne=null;
@@ -4944,7 +4947,7 @@ function phxReveler(btn){
   const s=r.width/btn.offsetWidth;
   const dx=(innerWidth/2-r.left-r.width/2)/s,dy=(innerHeight*.45-r.top-r.height/2)/s;
   const zoom=Math.max(1,Math.min(216/r.width,290/r.height,innerWidth*.62/r.width,innerHeight*.50/r.height));
-  const centre=(z,angle=0)=>'translate('+dx+'px,calc(-50% + '+dy+'px)) scale('+z+') rotate('+angle+'deg)';
+  const centre=(z,angle=0)=>'translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) scale('+z+') rotate('+angle+'deg)';
   btn.classList.add('phx-revealing');
   const time=document.documentElement.classList.contains('lite')?1350:2050;
   phxAnim=btn.animate([
@@ -4952,22 +4955,48 @@ function phxReveler(btn){
     {transform:centre(zoom*1.05,3),opacity:1,offset:.25},
     {transform:centre(zoom),opacity:1,offset:.41},
     {transform:centre(zoom),opacity:1,offset:.70},
-    {transform:'translateY(-50%) scale(1.06)',opacity:1,offset:.94},
-    {transform:'translateY(-50%) scale(1)',opacity:1,offset:1}
+    {transform:'translate(-50%,-50%) scale(1.06)',opacity:1,offset:.94},
+    {transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:1}
   ],{duration:time,easing:'ease-in-out'});
   const face=btn.querySelector('.phx-mystery-inner');
   if(face)phxRetourne=face.animate([{transform:'rotateY(180deg)',offset:0},{transform:'rotateY(180deg)',offset:.25},{transform:'rotateY(0deg)',offset:.49},{transform:'rotateY(0deg)',offset:1}],{duration:time,easing:'ease-in-out'});
   phxAnim.onfinish=()=>{btn.classList.remove('phx-revealing');phxAnim=null;phxRetourne=null;};
 }
+function phxMasquer(btn){
+  clearTimeout(phxTimer);phxTimer=null;phxStopCarte();btn.hidden=true;btn.disabled=true;
+}
+function phxFenetreOuverte(){
+  return document.hidden||!!document.querySelector('.overlay.on,#psEcran.on,#tdbEcran.on,.maj.on,.kd-modal:not([hidden])');
+}
+function phxProgrammer(fn,ms){
+  clearTimeout(phxTimer);phxTimer=setTimeout(()=>{phxTimer=null;fn();},ms);
+}
+function phxAfficher(btn){
+  if(!phenixDispo()||phxFenetreOuverte()){majPhenix();return;}
+  const premiere=!phxCarteVue;phxCarteVue=true;phxPhase='visible';
+  btn.hidden=false;btn.disabled=false;
+  if(premiere)phxReveler(btn);
+  else if(btn.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    phxAnim=btn.animate([{transform:'translate(-50%,-50%) scale(.75)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],{duration:360,easing:'ease-out'});
+    phxAnim.onfinish=()=>{phxAnim=null;};
+  }
+  phxProgrammer(()=>{phxMasquer(btn);phxPhase='pause';phxNext=Date.now()+PHX_PAUSE;phxProgrammer(()=>{phxPhase='idle';majPhenix();},PHX_PAUSE);},premiere?PHX_PREMIERE:PHX_RAPPEL);
+}
 function majPhenix(){
   const btn=document.getElementById("phenixBtn"); if(!btn) return;
-  const dispo=phenixDispo();
   const peril=!phenixUse&&!fini&&!enLigne()&&(MODE==='classique'||MODE==='soin')&&mainJ.length>=1&&phenixGain()>0;
-  if(!peril)phxCarteVue=false;
-  if(!dispo){phxStopCarte();btn.hidden=true;btn.disabled=true;return;}
-  btn.hidden=false;btn.disabled=false;
-  if(!phxCarteVue){phxCarteVue=true;phxReveler(btn);}
+  if(!peril){phxCarteVue=false;phxPhase='idle';phxNext=0;phxMasquer(btn);return;}
+  if(!phenixDispo()||phxFenetreOuverte()){
+    if(phxPhase==='visible')phxNext=Date.now()+PHX_PAUSE;
+    phxMasquer(btn);phxPhase='idle';
+    if(phenixDispo()&&!document.hidden)phxProgrammer(majPhenix,500);
+    return;
+  }
+  if(phxPhase==='visible'||phxPhase==='pause')return;
+  if(phxNext>Date.now()){phxPhase='pause';phxProgrammer(()=>{phxPhase='idle';majPhenix();},phxNext-Date.now());return;}
+  phxAfficher(btn);
 }
+document.addEventListener('visibilitychange',()=>{try{majPhenix();}catch(e){}});
 function phxCarteVersPilier(p){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const btn=document.getElementById('phenixBtn'), target=document.getElementById('borne-'+P.indexOf(p));
@@ -5019,7 +5048,7 @@ function ailePhenix(p){
   setTimeout(()=>w.remove(), 2500);
 }
 function invoquerPhenix(){
-  if(!phenixDispo()) return;
+  if(!phenixDispo()||document.getElementById("phenixBtn")?.hidden||phxFenetreOuverte()) return;
   const p=pilierEnFeu(); if(!p) return;
   const g=phenixGain(); if(g<=0) return;
   phxCarteVersPilier(p);
@@ -7541,7 +7570,34 @@ body.ecran-large #app::after{content:"";grid-column:1;grid-row:8}
 body.ecran-large #app > #mainzone{grid-column:2;grid-row:2 / span 7;margin-top:0;align-self:center}
 body.ecran-echelle #app{position:absolute;left:50%;margin:0;transform-origin:50% 0}
 html:has(body.ecran-echelle),body.ecran-echelle{overflow:hidden}
-body.ecran-echelle .overlay > .card,body.ecran-echelle .overlay > .splashcard,body.ecran-echelle #fin .card{zoom:var(--zoomOv,1);max-height:calc(92dvh / var(--zoomOv,1))}
+/* Fenêtres indépendantes du zoom de la table : jamais au-delà du viewport visible. */
+html,body{height:100%;min-height:0;overflow:hidden}
+.overlay,#psEcran,#tdbEcran{
+ box-sizing:border-box;left:0;right:0;top:var(--jeu-vtop,0px);bottom:auto;
+ height:100dvh;height:var(--jeu-vh,100dvh);overflow:hidden;
+ padding:calc(10px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px));
+}
+.overlay>.card,.overlay>.splashcard,#psEcran>.ps-carte,#tdbEcran>.tdb-carte{
+ box-sizing:border-box;zoom:1!important;min-width:0;min-height:0!important;
+ max-width:min(100%,520px)!important;max-height:100%!important;
+ overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+ scrollbar-width:thin;overflow-wrap:anywhere;flex-shrink:1;
+}
+#splash>.splashcard,#psEcran>.ps-carte{max-width:min(100%,380px)!important}
+#miroir>.card,#modemploi>.card{display:flex;flex-direction:column;width:min(100%,620px);max-width:100%!important;}
+#miroir>.card>*:not(#miroirBody),#modemploi>.card>*:not(.mem-scroll){flex-shrink:0}
+#miroirBody,#modemploi .mem-scroll{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;flex:0 1 auto;}
+#miroir>.card>.btn,#modemploi>.card>.btn{flex-shrink:0}
+#fin{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#fin>.card{width:100%;height:100%;max-width:100%!important;justify-content:safe center;padding:clamp(10px,3vh,30px) 14px}
+#fin>.card>*{flex-shrink:0}
+#fin #findetail{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#fin #finbtns{flex-shrink:0}
+#majBar{box-sizing:border-box;max-width:calc(100% - 20px);max-height:calc(var(--jeu-vh,100dvh) - 24px);margin:0}
+.kd-modal>div{max-height:calc(var(--jeu-vh,100dvh) - 36px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:600px){.overlay>.card,.overlay>.splashcard{padding:clamp(10px,3vw,20px)}#fin>.card{padding:12px 10px}}
+@media(max-height:550px){.overlay>.card,.overlay>.splashcard{padding:10px 12px}#fin #finemoji{font-size:34px!important}#fin .matchpips{margin:4px 0}#fin>.card{padding:6px 12px}#miroir .ttlmini{margin-bottom:3px}#miroir .ttl{font-size:16px}#miroir>.card>.btn{margin-top:6px!important}}
+body:has(.overlay.on,#psEcran.on,#tdbEcran.on,.maj.on) #phenixBtn{visibility:hidden;pointer-events:none}
 body.ecran-echelle #etape{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:5}
 </style>
 
@@ -7568,24 +7624,39 @@ body.ecran-echelle #etape{position:fixed;left:0;right:0;bottom:0;margin:0;z-inde
       try { _kActuel = 0; _ajRangs = -1; ajusteMain(true); } catch(e){}
       if(b.classList.contains('ecran-mobile')) return; // la main utilise directement le viewport, sans double mise à l'échelle
       var w = app.offsetWidth, h = app.offsetHeight;
-      var bas = large ? 58 : 0;
+      var bas = etape ? Math.max(58,etape.offsetHeight+8) : 58;
       var s = Math.min(W / w, (H - bas) / h);
-      if (!large && s <= 1.02) return;          // téléphone debout : la mise en page d'origine
-      s = Math.max(0.45, Math.min(3, s));
+      if (!large && s >= .99 && s <= 1.02) return;          // téléphone debout : la mise en page d'origine
+      s = Math.max(0.12, Math.min(3, s));
       b.classList.add('ecran-echelle');
-      if (!large && etape) bas = 58;
-      s = Math.max(0.45, Math.min(3, Math.min(W / w, (H - bas) / h) * (large ? 0.96 : 1)));
+      s = Math.max(0.12, Math.min(3, Math.min(W / w, (H - bas) / h) * (large ? 0.96 : 1)));
       app.style.top = Math.max(0, (H - bas - h * s) / 2) + 'px';
-      document.documentElement.style.setProperty('--zoomOv', Math.max(0.6, Math.min(2, H / 760)).toFixed(3));
       app.style.transform = 'translateX(-50%) scale(' + s.toFixed(4) + ')';
     } finally { enCours = false; }
   }
+  function fenetresVisibles(){
+    const vv=window.visualViewport, root=document.documentElement;
+    root.style.setProperty('--jeu-vh', Math.round(vv?.height||innerHeight)+'px');
+    root.style.setProperty('--jeu-vtop', Math.max(0,Math.round(vv?.offsetTop||0))+'px');
+  }
+  fenetresVisibles();
+  window.visualViewport?.addEventListener('resize',fenetresVisibles);
+  window.visualViewport?.addEventListener('scroll',fenetresVisibles);
+  window.addEventListener('resize',fenetresVisibles);
   window.ajusterEcran = ajuster;
   window.addEventListener('resize', ajuster);
   window.addEventListener('orientationchange', function(){ setTimeout(function(){ajuster(true)}, 250); });
   window.addEventListener('load', function(){ajuster(true)});
   document.addEventListener('DOMContentLoaded', function(){
-    ajuster();
+    ajuster();fenetresVisibles();
+    if(window.ResizeObserver&&etape){
+      let last=etape.offsetHeight;
+      new ResizeObserver(()=>{let h=etape.offsetHeight;if(h!==last){last=h;try{document.body.classList.contains('ecran-mobile')?ajusteMain(true):ajuster(true);}catch(e){}}}).observe(etape);
+    }
+    if(window.MutationObserver){
+      const mo=new MutationObserver(()=>{try{majPhenix();}catch(e){}});
+      document.querySelectorAll('.overlay,#psEcran,#tdbEcran,.maj').forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['class']}));
+    }
     // Ne jamais recalculer l’échelle à cause d’un coup ou d’un changement de contenu.
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ajuster(true)});
   });
@@ -7593,7 +7664,7 @@ body.ecran-echelle #etape{position:fixed;left:0;right:0;bottom:0;margin:0;z-inde
 </script>
 <script>
 /* KHALAM — suivi d’audience interne (sans GPS, ni adresse IP conservée). */
-(function(){try{if(!window.crypto||!crypto.getRandomValues)return;var game="piliers",endpoint='https://app.khalam.app/api/game-analytics',key='khalam_game_device',id=localStorage.getItem(key);if(!/^[a-f0-9]{64}$/.test(id||'')){id=Array.from(crypto.getRandomValues(new Uint8Array(32)),function(x){return x.toString(16).padStart(2,'0')}).join('');localStorage.setItem(key,id)}var installed=function(){var yes=navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(function(x){return matchMedia('(display-mode: '+x+')').matches});if(yes)localStorage.setItem('khalam_game_installed','1');return yes||localStorage.getItem('khalam_game_installed')==='1'||(window.avIsInstalled?.()===true)};var ua=navigator.userAgent,device=/iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Ordinateur';var busy=false,last=0;function mesures(){try{var s=JSON.parse(localStorage.getItem('eq_stats_v1')||'null');return s?{parties:s.matchsJoues,xp:s.xp}:{};}catch(_){return {}}}function mode(){if(game!=='atoutvie')return 'jeu';if(location.pathname.endsWith('accueil.html'))return 'accueil';if(location.pathname.endsWith('online.html'))return 'en ligne';return 'solo'}async function send(force){if(busy||document.hidden||!navigator.onLine||(!force&&Date.now()-last<25000))return;busy=true;last=Date.now();try{var region='';try{region=new Intl.Locale(navigator.language).region||''}catch(_){}await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jeu:game,id:id,version:"v270",...mesures(),nom:game==='atoutvie'?(localStorage.getItem('atoutvie_nom_joueur')||''):'',zone:Intl.DateTimeFormat().resolvedOptions().timeZone,region:region,appareil:device,installe:!!installed(),mode:mode()}),signal:AbortSignal.timeout(12000)})}catch(_){}finally{busy=false}}window.addEventListener('appinstalled',function(){localStorage.setItem('khalam_game_installed','1');send(true)});window.addEventListener('online',function(){send(true)});document.addEventListener('visibilitychange',function(){if(!document.hidden)send(true)});setInterval(send,30000);send(true)}catch(_){}})();
+(function(){try{if(!window.crypto||!crypto.getRandomValues)return;var game="piliers",endpoint='https://app.khalam.app/api/game-analytics',key='khalam_game_device',id=localStorage.getItem(key);if(!/^[a-f0-9]{64}$/.test(id||'')){id=Array.from(crypto.getRandomValues(new Uint8Array(32)),function(x){return x.toString(16).padStart(2,'0')}).join('');localStorage.setItem(key,id)}var installed=function(){var yes=navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(function(x){return matchMedia('(display-mode: '+x+')').matches});if(yes)localStorage.setItem('khalam_game_installed','1');return yes||localStorage.getItem('khalam_game_installed')==='1'||(window.avIsInstalled?.()===true)};var ua=navigator.userAgent,device=/iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Ordinateur';var busy=false,last=0;function mesures(){try{var s=JSON.parse(localStorage.getItem('eq_stats_v1')||'null');return s?{parties:s.matchsJoues,xp:s.xp}:{};}catch(_){return {}}}function mode(){if(game!=='atoutvie')return 'jeu';if(location.pathname.endsWith('accueil.html'))return 'accueil';if(location.pathname.endsWith('online.html'))return 'en ligne';return 'solo'}async function send(force){if(busy||document.hidden||!navigator.onLine||(!force&&Date.now()-last<25000))return;busy=true;last=Date.now();try{var region='';try{region=new Intl.Locale(navigator.language).region||''}catch(_){}await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jeu:game,id:id,version:"v271",...mesures(),nom:game==='atoutvie'?(localStorage.getItem('atoutvie_nom_joueur')||''):'',zone:Intl.DateTimeFormat().resolvedOptions().timeZone,region:region,appareil:device,installe:!!installed(),mode:mode()}),signal:AbortSignal.timeout(12000)})}catch(_){}finally{busy=false}}window.addEventListener('appinstalled',function(){localStorage.setItem('khalam_game_installed','1');send(true)});window.addEventListener('online',function(){send(true)});document.addEventListener('visibilitychange',function(){if(!document.hidden)send(true)});setInterval(send,30000);send(true)}catch(_){}})();
 </script>
 <script src="duel-presence.js?v=2"></script>
 <script>
