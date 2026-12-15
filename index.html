@@ -482,35 +482,39 @@ html.lite .borne .halofeu{animation:none;display:none;}
 html.lite .flamme{animation:none;} html.lite .borne.enfeu .emb{animation:none;}
 
 #mainzone{margin-top:4px;}
-/* Le sous-texte était en ligne avec le titre : il s'enroulait au milieu d'une phrase.
-   Les deux sont maintenant empilés et centrés. La braise gagne un creux sombre en bas
-   (inset) qui donne l'épaisseur, et un reflet qui balaye — animé par background-position,
-   pour ne pas déborder et ne pas rogner le halo pulsant. */
-#phenixBtn{width:100%;margin:8px 0 2px;padding:10px 14px 11px;border-radius:16px;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;gap:1px;
-  font-family:'Cinzel',serif;font-weight:900;font-size:14px;letter-spacing:1.2px;color:#2A1402;
-  background:linear-gradient(180deg,#FFE7AE 0%,#FFC658 26%,#FB9A2E 56%,#EE7418 82%,#DC5E12 100%);
-  border:1px solid rgba(255,232,178,.85);
-  text-shadow:0 1px 0 rgba(255,238,196,.55);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8), inset 0 -9px 16px rgba(140,44,0,.3),
-             0 0 20px rgba(255,110,20,.5), 0 6px 18px rgba(0,0,0,.42);
-  position:relative;}
-#phenixBtn b{font-weight:900;line-height:1.15;white-space:nowrap;}
-#phenixBtn::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(114deg,transparent 40%,rgba(255,255,255,.5) 48%,transparent 58%);
-  background-size:250% 100%;animation:argentSheen 4.8s ease-in-out infinite;}
-html.lite #phenixBtn::before{animation:none;background:none;}
-@media (prefers-reduced-motion: reduce){ #phenixBtn::before{animation:none;} }
-#phenixBtn::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  box-shadow:0 0 34px rgba(255,130,30,.9);animation:phenixPulse 1.1s ease-in-out infinite;}
-/* Le sous-texte tombe sur le bas du dégradé, le plus sombre. À 0.84 d'opacité il passait
-   sous le seuil du lisible : opacité pleine, encre plus foncée, et un liseré clair dessous. */
-#phenixBtn span{display:block;text-align:center;font-family:'Crimson Text',serif;font-weight:600;
-  font-size:10.5px;letter-spacing:.2px;line-height:1.3;color:#2A1000;opacity:1;
-  text-shadow:0 1px 0 rgba(255,236,196,.5);}
-#phenixBtn:active{transform:translateY(1px);}
-@keyframes phenixPulse{0%,100%{opacity:0;}50%{opacity:1;}}
-html.lite #phenixBtn::after{animation:none;display:none;}
+/* Carte mystérieuse du Phénix — hors du flux pour garder la main stable. */
+#phenixBtn{position:absolute;left:calc(100% + clamp(14px,5vw,42px));top:50%;
+ transform:translateY(-50%);width:80px;height:110px;margin:0;padding:0;z-index:34;
+ border:0;background:none;border-radius:9px;cursor:pointer;color:#fff6d3;
+ perspective:650px;touch-action:manipulation;isolation:isolate;
+ filter:drop-shadow(0 3px 6px #000b);}
+#phenixBtn[hidden]{display:none!important}
+.phx-mystery-inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;pointer-events:none}
+.phx-mystery-face{position:absolute;inset:0;overflow:hidden;border:1.4px solid #efcf83;border-radius:9px;
+ backface-visibility:hidden;box-sizing:border-box;
+ background:radial-gradient(ellipse at 50% 45%,#632009 0,#241015 54%,#0e0914 82%);
+ box-shadow:inset 0 0 0 2px #21120e,inset 0 0 0 3px #9d642e,0 0 13px #ff752f7a;}
+.phx-mystery-face::before{content:"";position:absolute;inset:5px;border:1px solid #f6d68d50;border-radius:5px;pointer-events:none}
+.phx-mystery-art{display:block;position:absolute;top:9%;left:5%;width:90%;height:72%;object-fit:contain;filter:drop-shadow(0 0 4px #ff752f);pointer-events:none}
+.phx-mystery-title{position:absolute;left:2px;right:2px;bottom:13%;font:900 10px/1.1 'Cinzel',serif;letter-spacing:.45px;text-align:center;color:#ffdfa0;text-shadow:0 1px 3px #000;}
+.phx-mystery-action{position:absolute;left:2px;right:2px;bottom:5%;font:600 8px/1 'Crimson Text',serif;letter-spacing:.15px;color:#fff4dc;text-align:center;}
+.phx-mystery-back{transform:rotateY(180deg);display:grid;place-items:center;
+ background:radial-gradient(ellipse at 50% 50%,#482115,#150b15 60%,#100812);
+ font:900 30px/1 'Cinzel',serif;color:#ffd88a;text-shadow:0 0 12px #ff9e42;}
+.phx-mystery-back::after{content:"";position:absolute;inset:19%;border:1px solid #e3ae67;transform:rotate(45deg);box-shadow:0 0 8px #ff8b44;}
+#phenixBtn:focus-visible{outline:2px solid #ffdf9a;outline-offset:4px;}
+#phenixBtn:not(:disabled):hover .phx-mystery-face:not(.phx-mystery-back){box-shadow:inset 0 0 0 2px #21120e,inset 0 0 0 3px #9d642e,0 0 22px #ffa33cd9;}
+#phenixBtn.phx-revealing{z-index:36;filter:drop-shadow(0 0 18px #ff7b42);}
+.phx-card-flight{position:fixed;z-index:68;pointer-events:none;perspective:650px}
+@media(max-width:600px) and (orientation:portrait){
+ #phenixBtn{width:62px;height:86px;left:calc(100% + clamp(12px,4vw,24px));}
+ #phenixBtn .phx-mystery-title{font-size:8px;letter-spacing:.15px}
+ #phenixBtn .phx-mystery-action{font-size:7px}
+}
+@media(max-height:720px) and (orientation:portrait){#phenixBtn{width:53px;height:73px;}}
+html.lite #phenixBtn .phx-mystery-art{filter:none}
+html.lite #phenixBtn.phx-revealing{filter:none}
+@media(prefers-reduced-motion:reduce){#phenixBtn.phx-revealing{filter:none}}
 .braise{position:fixed;z-index:70;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);
   background:radial-gradient(circle,#fff2b0,#ff8a1e 55%,rgba(224,80,10,0) 80%);box-shadow:0 0 8px rgba(255,140,30,.9);
   animation-name:braiseRise;animation-timing-function:ease-out;animation-fill-mode:forwards;}
@@ -2437,6 +2441,12 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
         <text id="valR" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="12.5" fill="#e0708a"></text>
       </g>
     </svg>
+    <button id="phenixBtn" type="button" onclick="invoquerPhenix()" aria-label="Invoquer le Phénix pour relever ton pilier en feu, une fois par partie" title="Invoquer le Phénix" hidden disabled>
+      <span class="phx-mystery-inner" aria-hidden="true">
+        <span class="phx-mystery-face"><img class="phx-mystery-art" src="phenix-anim-feu.webp" alt="" draggable="false"><b class="phx-mystery-title">PHÉNIX</b><span class="phx-mystery-action">Invoquer</span></span>
+        <span class="phx-mystery-face phx-mystery-back">✦</span>
+      </span>
+    </button>
   </div>
 
   <div id="score"></div>
@@ -2447,8 +2457,6 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
     <div class="titremain">Votre main</div>
     <div id="main"></div>
   </div>
-
-  <button id="phenixBtn" onclick="invoquerPhenix()" style="display:block;visibility:hidden" disabled><b>🔥 Invoquer Le Phénix</b><span>relève ton pilier en feu · une fois par partie</span></button>
 
 
   <div class="aide">
@@ -4788,12 +4796,11 @@ function ajusteMain(force){
   let dispoH=vh-(app.offsetHeight-main.offsetHeight+58);
   if(mobile){
     // Mesure la vraie place entre les piliers et le bandeau fixe, sans compter deux fois
-    // les marges de sécurité iPhone. Le Phénix garde une petite place même s'il est caché.
-    const etape=document.getElementById('etape'), ph=document.getElementById('phenixBtn');
+    // les marges de sécurité iPhone. La carte du Phénix est hors du flux.
+    const etape=document.getElementById('etape');
     const haut=main.getBoundingClientRect().top;
     const pied=etape ? Math.max(48,etape.offsetHeight)+(parseFloat(getComputedStyle(etape).bottom)||0) : 52;
-    const reserve=ph ? ph.offsetHeight+8 : 0;
-    dispoH=vh-haut-pied-reserve-8;
+    dispoH=vh-haut-pied-8;
   }
   const kH=(dispoH-2-(rangs-1)*gapY)/(rangs*CH);
   const k=Math.max(mobile?0.35:0.5,Math.min(1.3,kW,kH));
@@ -4822,7 +4829,7 @@ function grilleMainStable(){
    Sans marqueur visible, ni le joueur ni le testeur ne savent ce qu'ils jouent, et le
    développeur ne peut pas le lire sur une capture. On a perdu une journée à s'en douter.
    À bumper AVEC le CACHE de sw.js — les deux doivent toujours dire la même chose. */
-const BUILD_TAG = "v269";
+const BUILD_TAG = "v270";
 
 const CLE_LITE = "eq_lite";
 let liteOn = false;
@@ -4925,9 +4932,54 @@ function phenixDispo(){
     && (MODE==='classique'||MODE==='soin')
     && mainJ.length>=1 && phenixGain()>0;      // uniquement quand ça te relève vraiment
 }
+let phxCarteVue=false, phxAnim=null, phxRetourne=null;
+function phxStopCarte(){
+  if(phxAnim)phxAnim.cancel(); if(phxRetourne)phxRetourne.cancel();
+  phxAnim=null;phxRetourne=null;
+  document.getElementById('phenixBtn')?.classList.remove('phx-revealing');
+}
+function phxReveler(btn){
+  if(!btn.animate || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const r=btn.getBoundingClientRect();if(!r.width||!r.height)return;
+  const s=r.width/btn.offsetWidth;
+  const dx=(innerWidth/2-r.left-r.width/2)/s,dy=(innerHeight*.45-r.top-r.height/2)/s;
+  const zoom=Math.max(1,Math.min(216/r.width,290/r.height,innerWidth*.62/r.width,innerHeight*.50/r.height));
+  const centre=(z,angle=0)=>'translate('+dx+'px,calc(-50% + '+dy+'px)) scale('+z+') rotate('+angle+'deg)';
+  btn.classList.add('phx-revealing');
+  const time=document.documentElement.classList.contains('lite')?1350:2050;
+  phxAnim=btn.animate([
+    {transform:centre(zoom*.23,-17),opacity:0,offset:0},
+    {transform:centre(zoom*1.05,3),opacity:1,offset:.25},
+    {transform:centre(zoom),opacity:1,offset:.41},
+    {transform:centre(zoom),opacity:1,offset:.70},
+    {transform:'translateY(-50%) scale(1.06)',opacity:1,offset:.94},
+    {transform:'translateY(-50%) scale(1)',opacity:1,offset:1}
+  ],{duration:time,easing:'ease-in-out'});
+  const face=btn.querySelector('.phx-mystery-inner');
+  if(face)phxRetourne=face.animate([{transform:'rotateY(180deg)',offset:0},{transform:'rotateY(180deg)',offset:.25},{transform:'rotateY(0deg)',offset:.49},{transform:'rotateY(0deg)',offset:1}],{duration:time,easing:'ease-in-out'});
+  phxAnim.onfinish=()=>{btn.classList.remove('phx-revealing');phxAnim=null;phxRetourne=null;};
+}
 function majPhenix(){
   const btn=document.getElementById("phenixBtn"); if(!btn) return;
-  const dispo=phenixDispo(); btn.style.display="block"; btn.style.visibility=dispo?"visible":"hidden"; btn.disabled=!dispo;
+  const dispo=phenixDispo();
+  const peril=!phenixUse&&!fini&&!enLigne()&&(MODE==='classique'||MODE==='soin')&&mainJ.length>=1&&phenixGain()>0;
+  if(!peril)phxCarteVue=false;
+  if(!dispo){phxStopCarte();btn.hidden=true;btn.disabled=true;return;}
+  btn.hidden=false;btn.disabled=false;
+  if(!phxCarteVue){phxCarteVue=true;phxReveler(btn);}
+}
+function phxCarteVersPilier(p){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const btn=document.getElementById('phenixBtn'), target=document.getElementById('borne-'+P.indexOf(p));
+  if(!btn||!target||!btn.animate)return;
+  const r=btn.getBoundingClientRect(), t=(target.querySelector('.emb')||target).getBoundingClientRect();
+  if(!r.width||!r.height)return;
+  const f=document.createElement('div');f.className='phx-card-flight';f.setAttribute('aria-hidden','true');
+  Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  const face=btn.querySelector('.phx-mystery-inner').cloneNode(true);f.append(face);document.body.append(f);
+  const dx=t.left+t.width/2-(r.left+r.width/2),dy=t.top+t.height/2-(r.top+r.height/2);
+  const a=f.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale(.20) rotate(-12deg)',opacity:0}],{duration:650,easing:'cubic-bezier(.45,.05,.2,1)'});
+  a.onfinish=()=>f.remove();setTimeout(()=>f.remove(),850);
 }
 function braisesPhenix(p){
   if(document.documentElement.classList.contains('lite')) return;
@@ -4970,6 +5022,7 @@ function invoquerPhenix(){
   if(!phenixDispo()) return;
   const p=pilierEnFeu(); if(!p) return;
   const g=phenixGain(); if(g<=0) return;
+  phxCarteVersPilier(p);
   phenixUse=true; sel=null; locked=true;
   /* Le Phénix ne coûte PLUS de carte. Il consumait auparavant la dernière carte normale
      de la main (un joker en dernier recours) : le coût n'était annoncé nulle part et se
@@ -7457,15 +7510,13 @@ if('serviceWorker' in navigator){
 #main{grid-template-columns:repeat(4,calc(91px * var(--k)));grid-template-rows:repeat(3,calc(132px * var(--k)))}
 #etape{min-height:48px}
 /* Téléphone debout : la main occupe toute la largeur utile, quatre cartes par rangée.
-   Le bandeau reste en bas, le bouton Phénix garde une place compacte et stable. */
+   Le bandeau reste en bas, le Phénix reste près de la balance. */
 html:has(body.ecran-mobile),body.ecran-mobile{overflow:hidden}
 html body.ecran-mobile #app{
   width:100%;max-width:560px;padding:calc(env(safe-area-inset-top,0px) + 6px) 7px 0;
 }
 body.ecran-mobile #main{gap:3px}
 body.ecran-mobile #mainzone{margin-top:2px}
-body.ecran-mobile #phenixBtn{margin:4px 0 0;padding:4px 7px;font-size:11.5px;line-height:1.15;border-radius:12px}
-body.ecran-mobile #phenixBtn span{font-size:9.5px;line-height:1.2}
 body.ecran-mobile #etape{
   position:fixed;left:7px;right:7px;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);
   margin:0;z-index:5;min-height:48px;
@@ -7542,7 +7593,7 @@ body.ecran-echelle #etape{position:fixed;left:0;right:0;bottom:0;margin:0;z-inde
 </script>
 <script>
 /* KHALAM — suivi d’audience interne (sans GPS, ni adresse IP conservée). */
-(function(){try{if(!window.crypto||!crypto.getRandomValues)return;var game="piliers",endpoint='https://app.khalam.app/api/game-analytics',key='khalam_game_device',id=localStorage.getItem(key);if(!/^[a-f0-9]{64}$/.test(id||'')){id=Array.from(crypto.getRandomValues(new Uint8Array(32)),function(x){return x.toString(16).padStart(2,'0')}).join('');localStorage.setItem(key,id)}var installed=function(){var yes=navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(function(x){return matchMedia('(display-mode: '+x+')').matches});if(yes)localStorage.setItem('khalam_game_installed','1');return yes||localStorage.getItem('khalam_game_installed')==='1'||(window.avIsInstalled?.()===true)};var ua=navigator.userAgent,device=/iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Ordinateur';var busy=false,last=0;function mesures(){try{var s=JSON.parse(localStorage.getItem('eq_stats_v1')||'null');return s?{parties:s.matchsJoues,xp:s.xp}:{};}catch(_){return {}}}function mode(){if(game!=='atoutvie')return 'jeu';if(location.pathname.endsWith('accueil.html'))return 'accueil';if(location.pathname.endsWith('online.html'))return 'en ligne';return 'solo'}async function send(force){if(busy||document.hidden||!navigator.onLine||(!force&&Date.now()-last<25000))return;busy=true;last=Date.now();try{var region='';try{region=new Intl.Locale(navigator.language).region||''}catch(_){}await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jeu:game,id:id,version:"v269",...mesures(),nom:game==='atoutvie'?(localStorage.getItem('atoutvie_nom_joueur')||''):'',zone:Intl.DateTimeFormat().resolvedOptions().timeZone,region:region,appareil:device,installe:!!installed(),mode:mode()}),signal:AbortSignal.timeout(12000)})}catch(_){}finally{busy=false}}window.addEventListener('appinstalled',function(){localStorage.setItem('khalam_game_installed','1');send(true)});window.addEventListener('online',function(){send(true)});document.addEventListener('visibilitychange',function(){if(!document.hidden)send(true)});setInterval(send,30000);send(true)}catch(_){}})();
+(function(){try{if(!window.crypto||!crypto.getRandomValues)return;var game="piliers",endpoint='https://app.khalam.app/api/game-analytics',key='khalam_game_device',id=localStorage.getItem(key);if(!/^[a-f0-9]{64}$/.test(id||'')){id=Array.from(crypto.getRandomValues(new Uint8Array(32)),function(x){return x.toString(16).padStart(2,'0')}).join('');localStorage.setItem(key,id)}var installed=function(){var yes=navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(function(x){return matchMedia('(display-mode: '+x+')').matches});if(yes)localStorage.setItem('khalam_game_installed','1');return yes||localStorage.getItem('khalam_game_installed')==='1'||(window.avIsInstalled?.()===true)};var ua=navigator.userAgent,device=/iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Ordinateur';var busy=false,last=0;function mesures(){try{var s=JSON.parse(localStorage.getItem('eq_stats_v1')||'null');return s?{parties:s.matchsJoues,xp:s.xp}:{};}catch(_){return {}}}function mode(){if(game!=='atoutvie')return 'jeu';if(location.pathname.endsWith('accueil.html'))return 'accueil';if(location.pathname.endsWith('online.html'))return 'en ligne';return 'solo'}async function send(force){if(busy||document.hidden||!navigator.onLine||(!force&&Date.now()-last<25000))return;busy=true;last=Date.now();try{var region='';try{region=new Intl.Locale(navigator.language).region||''}catch(_){}await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jeu:game,id:id,version:"v270",...mesures(),nom:game==='atoutvie'?(localStorage.getItem('atoutvie_nom_joueur')||''):'',zone:Intl.DateTimeFormat().resolvedOptions().timeZone,region:region,appareil:device,installe:!!installed(),mode:mode()}),signal:AbortSignal.timeout(12000)})}catch(_){}finally{busy=false}}window.addEventListener('appinstalled',function(){localStorage.setItem('khalam_game_installed','1');send(true)});window.addEventListener('online',function(){send(true)});document.addEventListener('visibilitychange',function(){if(!document.hidden)send(true)});setInterval(send,30000);send(true)}catch(_){}})();
 </script>
 <script src="duel-presence.js?v=2"></script>
 <script>
