@@ -1,11 +1,11 @@
 /* ÉQUILIBRE — service worker. Bumpe CACHE à chaque déploiement pour forcer la mise à jour. */
-const CACHE = 'piliers-v269';
+const CACHE = 'piliers-v270';
 // Ce qui est mis en cache DES L'INSTALLATION : le strict nécessaire pour que le jeu
 // démarre et fonctionne hors ligne. Les illustrations d'habillage n'y sont PAS :
 // elles se mettent en cache toutes seules à la première utilisation (voir plus bas),
 // donc un joueur qui reste en Classique ne les télécharge jamais. C'est tout l'intérêt
 // de les avoir sorties d'index.html.
-const ASSETS = ['./','./index.html','./duel-presence.js?v=2','./manifest.json','./icon-192.png','./icon-512.png',
+const ASSETS = ['./','./index.html','./duel-presence.js?v=2','./phenix-anim-feu.webp','./manifest.json','./icon-192.png','./icon-512.png',
   './icon-180.png','./icon-maskable-512.png','./confidentialite.html','./la-revelation-des-coris.html'];
 
 self.addEventListener('install', e => {
