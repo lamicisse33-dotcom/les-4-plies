@@ -2208,6 +2208,7 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
   <div id="splashRang" class="splash-rang"></div>
   <div id="installSlot"></div>
   <div id="repriseSlot"></div>
+  <button class="kd-online-dock" data-kd-online data-offline="true" onclick="ouvrirDuel()" type="button"><i aria-hidden="true"></i><span data-kd-count>Joueurs en ligne</span><span aria-hidden="true">›</span></button>
   <button class="btn play" style="width:100%;margin-top:4px" onclick="depuisSplash()">▶ JOUER</button>
   <div class="splash-actions">
     <button class="minibtn" onclick="ouvrirMiroir()">🪞 Ton miroir</button>
@@ -2314,7 +2315,7 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
       <div class="mem-spec"><span class="ic">🌙</span><span><b>Défi</b> — même distribution quotidienne pour tous, avec un record à améliorer.</span></div>
       <div class="mem-spec"><span class="ic">🍃</span><span><b>Soin</b> — tu ne nourris que le pilier le plus faible parmi les destinations autorisées de la carte.</span></div>
       <div class="mem-spec"><span class="ic">🔥</span><span><b>Agonie</b> — protège tes piliers : ils se fragilisent, peuvent s'embraser et s'éteindre. Les jokers privilégient leur sauvetage.</span></div>
-      <div class="mem-spec"><span class="ic ic2"><i class="e-bg">🌐</i><i class="e-fg">⚔️</i></span><span><b>Duel</b> — contre un ami, en ligne, via un code de partie.</span></div>
+      <div class="mem-spec"><span class="ic ic2"><i class="e-bg">🌐</i><i class="e-fg">⚔️</i></span><span><b>Duel</b> — choisis un adversaire connecté dans le tableau des joueurs.</span></div>
     </div>
 
     <div class="mem-sec">
@@ -2480,6 +2481,7 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
   <div class="ttl">Partie classique</div>
   <div class="ornrule"><span>✦</span></div>
   <div class="diffgrid" id="diffgrid"></div>
+  <button class="kd-online-dock" data-kd-online data-offline="true" onclick="ouvrirDuel()" type="button"><i aria-hidden="true"></i><span data-kd-count>Joueurs en ligne</span><span aria-hidden="true">›</span></button>
   <div class="menusep">Autres voies</div>
   <div class="moderow">
     <button class="modepill m-defi" onclick="demarrerDefi()"><span class="sc">🌙</span><em>Défi</em></button>
@@ -2497,7 +2499,7 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
 
 <!-- ── Duel en ligne : lobby ── -->
 <div id="duel" class="overlay"><div class="card">
-  <div class="ttlmini">Duel privé — deux joueurs</div>
+  <div class="ttlmini">Duel direct — deux joueurs</div>
   <div class="ttl">Duel en ligne</div>
   <div id="duelHome"><div id="kd-piliers"></div></div>
   <div id="duelWait" style="display:none;text-align:center">
@@ -4820,7 +4822,7 @@ function grilleMainStable(){
    Sans marqueur visible, ni le joueur ni le testeur ne savent ce qu'ils jouent, et le
    développeur ne peut pas le lire sur une capture. On a perdu une journée à s'en douter.
    À bumper AVEC le CACHE de sw.js — les deux doivent toujours dire la même chose. */
-const BUILD_TAG = "v268";
+const BUILD_TAG = "v269";
 
 const CLE_LITE = "eq_lite";
 let liteOn = false;
@@ -7540,9 +7542,9 @@ body.ecran-echelle #etape{position:fixed;left:0;right:0;bottom:0;margin:0;z-inde
 </script>
 <script>
 /* KHALAM — suivi d’audience interne (sans GPS, ni adresse IP conservée). */
-(function(){try{if(!window.crypto||!crypto.getRandomValues)return;var game="piliers",endpoint='https://app.khalam.app/api/game-analytics',key='khalam_game_device',id=localStorage.getItem(key);if(!/^[a-f0-9]{64}$/.test(id||'')){id=Array.from(crypto.getRandomValues(new Uint8Array(32)),function(x){return x.toString(16).padStart(2,'0')}).join('');localStorage.setItem(key,id)}var installed=function(){var yes=navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(function(x){return matchMedia('(display-mode: '+x+')').matches});if(yes)localStorage.setItem('khalam_game_installed','1');return yes||localStorage.getItem('khalam_game_installed')==='1'||(window.avIsInstalled?.()===true)};var ua=navigator.userAgent,device=/iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Ordinateur';var busy=false,last=0;function mesures(){try{var s=JSON.parse(localStorage.getItem('eq_stats_v1')||'null');return s?{parties:s.matchsJoues,xp:s.xp}:{};}catch(_){return {}}}function mode(){if(game!=='atoutvie')return 'jeu';if(location.pathname.endsWith('accueil.html'))return 'accueil';if(location.pathname.endsWith('online.html'))return 'en ligne';return 'solo'}async function send(force){if(busy||document.hidden||!navigator.onLine||(!force&&Date.now()-last<25000))return;busy=true;last=Date.now();try{var region='';try{region=new Intl.Locale(navigator.language).region||''}catch(_){}await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jeu:game,id:id,version:"v268",...mesures(),nom:game==='atoutvie'?(localStorage.getItem('atoutvie_nom_joueur')||''):'',zone:Intl.DateTimeFormat().resolvedOptions().timeZone,region:region,appareil:device,installe:!!installed(),mode:mode()}),signal:AbortSignal.timeout(12000)})}catch(_){}finally{busy=false}}window.addEventListener('appinstalled',function(){localStorage.setItem('khalam_game_installed','1');send(true)});window.addEventListener('online',function(){send(true)});document.addEventListener('visibilitychange',function(){if(!document.hidden)send(true)});setInterval(send,30000);send(true)}catch(_){}})();
+(function(){try{if(!window.crypto||!crypto.getRandomValues)return;var game="piliers",endpoint='https://app.khalam.app/api/game-analytics',key='khalam_game_device',id=localStorage.getItem(key);if(!/^[a-f0-9]{64}$/.test(id||'')){id=Array.from(crypto.getRandomValues(new Uint8Array(32)),function(x){return x.toString(16).padStart(2,'0')}).join('');localStorage.setItem(key,id)}var installed=function(){var yes=navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(function(x){return matchMedia('(display-mode: '+x+')').matches});if(yes)localStorage.setItem('khalam_game_installed','1');return yes||localStorage.getItem('khalam_game_installed')==='1'||(window.avIsInstalled?.()===true)};var ua=navigator.userAgent,device=/iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Ordinateur';var busy=false,last=0;function mesures(){try{var s=JSON.parse(localStorage.getItem('eq_stats_v1')||'null');return s?{parties:s.matchsJoues,xp:s.xp}:{};}catch(_){return {}}}function mode(){if(game!=='atoutvie')return 'jeu';if(location.pathname.endsWith('accueil.html'))return 'accueil';if(location.pathname.endsWith('online.html'))return 'en ligne';return 'solo'}async function send(force){if(busy||document.hidden||!navigator.onLine||(!force&&Date.now()-last<25000))return;busy=true;last=Date.now();try{var region='';try{region=new Intl.Locale(navigator.language).region||''}catch(_){}await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jeu:game,id:id,version:"v269",...mesures(),nom:game==='atoutvie'?(localStorage.getItem('atoutvie_nom_joueur')||''):'',zone:Intl.DateTimeFormat().resolvedOptions().timeZone,region:region,appareil:device,installe:!!installed(),mode:mode()}),signal:AbortSignal.timeout(12000)})}catch(_){}finally{busy=false}}window.addEventListener('appinstalled',function(){localStorage.setItem('khalam_game_installed','1');send(true)});window.addEventListener('online',function(){send(true)});document.addEventListener('visibilitychange',function(){if(!document.hidden)send(true)});setInterval(send,30000);send(true)}catch(_){}})();
 </script>
-<script src="duel-presence.js?v=1"></script>
+<script src="duel-presence.js?v=2"></script>
 <script>
 KhalamDuel.init({game:'piliers',name:()=>TDB.pseudo(),setName:n=>{try{localStorage.setItem('eq_pseudo',n)}catch{}},busy:()=>enLigne()||!!NET.peer,
 host:(code,ready,joined,failed)=>{sauverPartie();ouvrirDuel();duelCreer(code,ready,joined,failed)},
