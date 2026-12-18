@@ -482,10 +482,9 @@ html.lite .borne .halofeu{animation:none;display:none;}
 html.lite .flamme{animation:none;} html.lite .borne.enfeu .emb{animation:none;}
 
 #mainzone{margin-top:4px;}
-/* Carte mystérieuse du Phénix — hors du flux pour garder la main stable. */
+/* Carte mystérieuse du Phénix — une case libre de la grille, comme les autres cartes. */
 #mainzone{position:relative}
-#phenixBtn{position:absolute;left:50%;top:50%;
- transform:translate(-50%,-50%);--phx-w:clamp(72px,calc(110px * var(--k)),142px);width:var(--phx-w);height:calc(var(--phx-w)*1.375);margin:0;padding:0;z-index:34;
+#phenixBtn{position:relative;width:91px;height:132px;zoom:var(--k,1);box-sizing:border-box;justify-self:start;align-self:start;margin:0;padding:0;z-index:1;
  border:0;background:none;border-radius:9px;cursor:pointer;color:#fff6d3;
  perspective:650px;touch-action:manipulation;isolation:isolate;
  filter:drop-shadow(0 3px 6px #000b);}
@@ -505,14 +504,12 @@ html.lite .flamme{animation:none;} html.lite .borne.enfeu .emb{animation:none;}
 .phx-mystery-back::after{content:"";position:absolute;inset:19%;border:1px solid #e3ae67;transform:rotate(45deg);box-shadow:0 0 8px #ff8b44;}
 #phenixBtn:focus-visible{outline:2px solid #ffdf9a;outline-offset:4px;}
 #phenixBtn:not(:disabled):hover .phx-mystery-face:not(.phx-mystery-back){box-shadow:inset 0 0 0 2px #21120e,inset 0 0 0 3px #9d642e,0 0 22px #ffa33cd9;}
-#phenixBtn.phx-revealing{z-index:36;filter:drop-shadow(0 0 18px #ff7b42);}
+#phenixBtn.phx-revealing{z-index:1;filter:drop-shadow(0 0 18px #ff7b42);}
 .phx-card-flight{position:fixed;z-index:68;pointer-events:none;perspective:650px}
 @media(max-width:600px) and (orientation:portrait){
- #phenixBtn{--phx-w:clamp(64px,calc(118px * var(--k)),132px);}
  #phenixBtn .phx-mystery-title{font-size:8px;letter-spacing:.15px}
  #phenixBtn .phx-mystery-action{font-size:7px}
 }
-@media(max-height:720px) and (orientation:portrait){#phenixBtn{--phx-w:clamp(60px,calc(110px * var(--k)),110px);}}
 html.lite #phenixBtn .phx-mystery-art{filter:none}
 html.lite #phenixBtn.phx-revealing{filter:none}
 @media(prefers-reduced-motion:reduce){#phenixBtn.phx-revealing{filter:none}}
@@ -2309,7 +2306,7 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
 
     <div class="mem-sec">
       <div class="mem-h">🔥 Le feu & le Phénix</div>
-      <p>Quand ton pilier le plus faible accuse au moins 15 points de retard sur le pilier adverse correspondant, il peut s'embraser. En classique et en Soin, le bouton <b>Invoquer le Phénix</b> apparaît quand un secours est possible. Touche-le : il détecte le pilier en danger et le relève jusqu'au niveau du plus faible pilier adverse, dans la limite de 30 points. <b>Une fois par match, sans sacrifier de carte ; il consomme ton tour.</b></p>
+      <p>Quand ton pilier le plus faible accuse au moins 15 points de retard sur le pilier adverse correspondant, il peut s'embraser. En classique et en Soin, la carte <b>Phénix</b> apparaît dans une case libre quand un secours est possible : 6, puis 4, puis 2 secondes, au maximum trois apparitions par match. Touche-le : il détecte le pilier en danger et le relève jusqu'au niveau du plus faible pilier adverse, dans la limite de 30 points. <b>Une fois par match, sans sacrifier de carte ; il consomme ton tour.</b></p>
       <div class="mem-card">Le Phénix te <b>relève</b> de tes cendres — il ne te <b>donne</b> pas la victoire. À toi de finir le travail.</div>
     </div>
 
@@ -4579,8 +4576,8 @@ function enLigne(){ return JEU==='net'; }
 function advLabel(){ return 'Adv'; }
 const MATCH_CIBLE=2;                  // premier à 2 manches
 
-function nouveauMatch(){ effacerPartie(); MODE='classique'; AGO.on=false; document.body.classList.remove('mode-agonie','peril','enfeu'); stopHeart(); stopFeu(); matchMe=0; matchIA=0; mancheNo=1; mancheHisto=[]; resetBilan(); phenixUse=false; demarrer(); }
-function demarrerSoin(){ effacerPartie(); ac(); MODE='soin'; AGO.on=false; document.body.classList.remove('mode-agonie','peril','enfeu'); stopHeart(); stopFeu(); matchMe=0; matchIA=0; mancheNo=1; mancheHisto=[]; resetBilan(); phenixUse=false; demarrer(); document.getElementById("niveauBadge").textContent="🍃 Voie du Soin"; }
+function nouveauMatch(){ effacerPartie(); MODE='classique'; AGO.on=false; document.body.classList.remove('mode-agonie','peril','enfeu'); stopHeart(); stopFeu(); matchMe=0; matchIA=0; mancheNo=1; mancheHisto=[]; resetBilan(); phenixUse=false; phxResetMatch(); demarrer(); }
+function demarrerSoin(){ effacerPartie(); ac(); MODE='soin'; AGO.on=false; document.body.classList.remove('mode-agonie','peril','enfeu'); stopHeart(); stopFeu(); matchMe=0; matchIA=0; mancheNo=1; mancheHisto=[]; resetBilan(); phenixUse=false; phxResetMatch(); demarrer(); document.getElementById("niveauBadge").textContent="🍃 Voie du Soin"; }
 
 function demarrer(){
   ac(); if(!muted && musOn) startAmbient();   // la musique n'accompagne QUE les manches
@@ -4695,7 +4692,7 @@ function render(){
   const _sigMain = mainJ.map(c=>[c.type,c.combo,c.pts,c.nomi].join("|")).join("#")
                  + '§' + P.map(p=>T[p][1]+','+T[p][2]+','+T[p].n1+','+T[p].n2).join(';')
                  + '§' + MODE + '§' + feux.join(',');
-  const _memes = (_sigMain === mz.dataset.sig) && mz.children.length === mainJ.length;
+  const _memes = (_sigMain === mz.dataset.sig) && mz.querySelectorAll(":scope > .carte").length === mainJ.length;
 
   if(_memes){
     mainJ.forEach((c,i)=>{
@@ -4704,6 +4701,8 @@ function render(){
     });
   } else {
   mz.dataset.sig = _sigMain;
+  const phxBtn=document.getElementById("phenixBtn");
+  if(phxBtn && phxBtn.parentNode===mz) document.getElementById("mainzone").appendChild(phxBtn);
   mz.innerHTML="";
   mainJ.forEach((c,i)=>{
     const cibles = ciblesDe(c,T,1);
@@ -4755,8 +4754,8 @@ function render(){
   });
   majBalance();
   majAgonieUI();
-  majPhenix();
   ajusteMain();
+  majPhenix();
   sauverPartie();          // l'état vient de changer : on le grave
 }
 /* La main se met à l'échelle pour que TOUT l'écran de jeu tienne sans défilement */
@@ -4828,7 +4827,7 @@ function grilleMainStable(){
    Sans marqueur visible, ni le joueur ni le testeur ne savent ce qu'ils jouent, et le
    développeur ne peut pas le lire sur une capture. On a perdu une journée à s'en douter.
    À bumper AVEC le CACHE de sw.js — les deux doivent toujours dire la même chose. */
-const BUILD_TAG = "v272";
+const BUILD_TAG = "v273";
 
 const CLE_LITE = "eq_lite";
 let liteOn = false;
@@ -4882,7 +4881,7 @@ function sauverPartie(){
       T, mainJ, mainIA, tour, locked,
       matchMe, matchIA, mancheNo, mancheHisto,
       MODE, niveau:(NIVEAU&&NIVEAU.key)||'normal',
-      bilan:bilanPiliers, phenix:phenixUse
+      bilan:bilanPiliers, phenix:phenixUse, phenixApparitions:phxCompte, phenixProchaine:phxNext
     }));
   }catch(e){}
 }
@@ -4909,6 +4908,9 @@ function reprendrePartie(){
   mancheHisto=Array.isArray(d.mancheHisto)?d.mancheHisto:[];
   bilanPiliers=d.bilan||{}; P.forEach(p=>{ if(typeof bilanPiliers[p]!=='number') bilanPiliers[p]=0; });
   phenixUse=!!d.phenix;
+  phxResetMatch();
+  phxCompte=Math.max(0,Math.min(PHX_DUREES.length,Number(d.phenixApparitions)|0));
+  phxNext=Math.max(0,Number(d.phenixProchaine)||0);
   trier(mainJ);
   fermerOverlays();
   document.getElementById("niveauBadge").textContent = NIVEAU.emb+" "+NIVEAU.label;
@@ -4931,8 +4933,8 @@ function phenixDispo(){
     && (MODE==='classique'||MODE==='soin')
     && mainJ.length>=1 && phenixGain()>0;      // uniquement quand ça te relève vraiment
 }
-let phxCarteVue=false, phxAnim=null, phxRetourne=null, phxTimer=null, phxPhase="idle", phxNext=0;
-const PHX_PREMIERE=6000, PHX_RAPPEL=3000, PHX_PAUSE=7500;
+let phxCompte=0, phxAnim=null, phxRetourne=null, phxTimer=null, phxPhase="idle", phxNext=0;
+const PHX_DUREES=[6000,4000,2000], PHX_PAUSE=7500;
 function phxStopCarte(){
   if(phxAnim)phxAnim.cancel(); if(phxRetourne)phxRetourne.cancel();
   phxAnim=null;phxRetourne=null;
@@ -4940,20 +4942,13 @@ function phxStopCarte(){
 }
 function phxReveler(btn){
   if(!btn.animate || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const r=btn.getBoundingClientRect();if(!r.width||!r.height)return;
-  const s=r.width/btn.offsetWidth;
-  const dx=(innerWidth/2-r.left-r.width/2)/s,dy=(innerHeight*.45-r.top-r.height/2)/s;
-  const zoom=Math.max(1,Math.min(216/r.width,290/r.height,innerWidth*.62/r.width,innerHeight*.50/r.height));
-  const centre=(z,angle=0)=>'translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) scale('+z+') rotate('+angle+'deg)';
   btn.classList.add('phx-revealing');
   const time=document.documentElement.classList.contains('lite')?1350:2050;
+  // Même retournement et lumière, mais toute la révélation tient dans sa propre case.
   phxAnim=btn.animate([
-    {transform:centre(zoom*.23,-17),opacity:0,offset:0},
-    {transform:centre(zoom*1.05,3),opacity:1,offset:.25},
-    {transform:centre(zoom),opacity:1,offset:.41},
-    {transform:centre(zoom),opacity:1,offset:.70},
-    {transform:'translate(-50%,-50%) scale(1.06)',opacity:1,offset:.94},
-    {transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:1}
+    {transform:'scale(.23)',opacity:0,offset:0},
+    {transform:'scale(1)',opacity:1,offset:.25},
+    {transform:'scale(1)',opacity:1,offset:1}
   ],{duration:time,easing:'ease-in-out'});
   const face=btn.querySelector('.phx-mystery-inner');
   if(face)phxRetourne=face.animate([{transform:'rotateY(180deg)',offset:0},{transform:'rotateY(180deg)',offset:.25},{transform:'rotateY(0deg)',offset:.49},{transform:'rotateY(0deg)',offset:1}],{duration:time,easing:'ease-in-out'});
@@ -4962,6 +4957,11 @@ function phxReveler(btn){
 function phxMasquer(btn){
   clearTimeout(phxTimer);phxTimer=null;phxStopCarte();btn.hidden=true;btn.disabled=true;
 }
+function phxResetMatch(){
+  const btn=document.getElementById('phenixBtn');
+  if(btn)phxMasquer(btn);
+  phxCompte=0;phxPhase='idle';phxNext=0;
+}
 function phxFenetreOuverte(){
   return document.hidden||!!document.querySelector('.overlay.on,#psEcran.on,#tdbEcran.on,.maj.on,.kd-modal:not([hidden])');
 }
@@ -4969,28 +4969,44 @@ function phxProgrammer(fn,ms){
   clearTimeout(phxTimer);phxTimer=setTimeout(()=>{phxTimer=null;fn();},ms);
 }
 function phxAfficher(btn){
-  if(!phenixDispo()||phxFenetreOuverte()){majPhenix();return;}
-  const premiere=!phxCarteVue;phxCarteVue=true;phxPhase='visible';
+  const duree=PHX_DUREES[phxCompte];
+  if(!duree||!phenixDispo()||phxFenetreOuverte())return;
+  phxCompte++;phxPhase='visible';phxNext=Date.now()+duree+PHX_PAUSE;
   btn.hidden=false;btn.disabled=false;
-  if(premiere)phxReveler(btn);
+  if(phxCompte===1)phxReveler(btn);
   else if(btn.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    phxAnim=btn.animate([{transform:'translate(-50%,-50%) scale(.75)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],{duration:360,easing:'ease-out'});
+    phxAnim=btn.animate([{transform:'scale(.75)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:360,easing:'ease-out'});
     phxAnim.onfinish=()=>{phxAnim=null;};
   }
-  phxProgrammer(()=>{phxMasquer(btn);phxPhase='pause';phxNext=Date.now()+PHX_PAUSE;phxProgrammer(()=>{phxPhase='idle';majPhenix();},PHX_PAUSE);},premiere?PHX_PREMIERE:PHX_RAPPEL);
+  sauverPartie();
+  phxProgrammer(()=>{
+    phxMasquer(btn);phxPhase='idle';
+    majPhenix();
+  },duree);
 }
 function majPhenix(){
-  const btn=document.getElementById("phenixBtn"); if(!btn) return;
+  const btn=document.getElementById("phenixBtn"), main=document.getElementById("main");
+  if(!btn||!main) return;
+  // La main se compacte après chaque coup. Le Phénix occupe sa prochaine case vide.
+  if(btn.parentNode!==main)main.appendChild(btn);
+  const place=mainJ.length<NORM_PAR_MAIN+SPEC_PAR_MAIN;
   const peril=!phenixUse&&!fini&&!enLigne()&&(MODE==='classique'||MODE==='soin')&&mainJ.length>=1&&phenixGain()>0;
-  if(!peril){phxCarteVue=false;phxPhase='idle';phxNext=0;phxMasquer(btn);return;}
-  if(!phenixDispo()||phxFenetreOuverte()){
-    if(phxPhase==='visible')phxNext=Date.now()+PHX_PAUSE;
-    phxMasquer(btn);phxPhase='idle';
-    if(phenixDispo()&&!document.hidden)phxProgrammer(majPhenix,500);
+  if(!peril||!place||phxFenetreOuverte()){
+    phxMasquer(btn);phxPhase='idle';return;
+  }
+  if(phxPhase==='visible'){
+    // Garder la carte affichée pendant le tour adverse, mais interdire l'invocation.
+    btn.disabled=!phenixDispo();return;
+  }
+  if(phxCompte>=PHX_DUREES.length){phxMasquer(btn);phxPhase='idle';return;}
+  if(!phenixDispo()){phxMasquer(btn);phxPhase='idle';return;}
+  if(phxNext>Date.now()){
+    if(phxPhase!=='pause'||!phxTimer){
+      phxPhase='pause';
+      phxProgrammer(()=>{phxPhase='idle';majPhenix();},phxNext-Date.now());
+    }
     return;
   }
-  if(phxPhase==='visible'||phxPhase==='pause')return;
-  if(phxNext>Date.now()){phxPhase='pause';phxProgrammer(()=>{phxPhase='idle';majPhenix();},phxNext-Date.now());return;}
   phxAfficher(btn);
 }
 document.addEventListener('visibilitychange',()=>{try{majPhenix();}catch(e){}});
