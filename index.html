@@ -292,22 +292,6 @@ button.reg-l:active{background:rgba(255,255,255,.06);border-color:rgba(201,162,3
 .xp-next{font-size:9px;color:var(--muet);letter-spacing:.4px;margin-top:6px;text-align:right;}
 .xpbox.up{border-color:var(--goldL);box-shadow:0 0 22px rgba(240,208,96,.3);}
 .xp-up{font-family:'Cinzel',serif;font-weight:900;font-size:11px;letter-spacing:2px;color:var(--goldL);text-align:center;margin-bottom:8px;animation:winpulse 1.4s ease-in-out infinite;}
-/* ── Miroir ── */
-#miroir .card{max-height:92dvh;overflow:auto;}
-#miroirBody{margin-top:4px;}
-.mir-empty{text-align:center;font-style:italic;color:#d6cee6;font-size:15.5px;line-height:1.6;padding:20px 6px;}
-.mir-empty b{color:var(--goldL);font-style:normal;}
-.mm-emb{font-size:34px;line-height:1;display:inline-block;margin-bottom:8px;opacity:.55;filter:grayscale(.4);}
-.mir-stat{text-align:center;font-family:'Cinzel',serif;font-weight:900;font-size:12px;color:var(--goldL);letter-spacing:1px;margin-bottom:12px;}
-.mir-cap{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muet);text-align:center;margin-bottom:8px;}
-.mir-bars{display:flex;flex-direction:column;gap:7px;margin-bottom:6px;}
-.mir-row{display:flex;align-items:center;gap:8px;}
-.mir-emb .embimg{width:20px;height:20px;border-radius:50%;display:block;}
-.mir-lbl{font-size:11px;color:#d7cfe6;width:82px;text-align:left;flex-shrink:0;}
-.mir-bar{flex:1;height:9px;border-radius:5px;background:rgba(0,0,0,.35);overflow:hidden;border:1px solid rgba(255,255,255,.08);}
-.mir-bar i{display:block;height:100%;border-radius:5px;transform-origin:left;animation:xpgrow .8s cubic-bezier(.2,1,.3,1) both;}
-
-/* Le badge était placé par space-between : à gauche deux boutons (66 px), à droite un seul
    (30 px). L'espace restant se partageant en deux, le badge se retrouvait 18 px trop à
    droite du vrai centre. Une grille à colonnes latérales ÉGALES (1fr) le recentre pour de
    bon, quel que soit le nombre de boutons de chaque côté. */
@@ -804,103 +788,6 @@ span.orb{width:24px;height:24px;border-radius:50%;border:1px solid var(--gold);b
 .diffbtn .dd{font-size:10.5px;color:var(--muet);line-height:1.4;}
 .aide{display:none;}
 #findetail{font-size:11px;color:#c9c0dd;margin:10px 0 4px;line-height:1.7;}
-/* ── La question du Phénix : son propre écran, calme, toujours contenu ── */
-#qphenix{z-index:60;}   /* au-dessus de l'écran de fin, sinon il la recouvrirait */
-/* La scène du Phœnix : par-dessus tout, même la question qu'elle annonce */
-#cinephenix{position:fixed;inset:0;z-index:80;background:#050403;opacity:1;
-  transition:opacity .7s ease;touch-action:none;}
-#cinephenix.sortie{opacity:0;}
-#cinephenix canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
-#miroir.auto{z-index:60;}   /* quand il vient de lui-même : par-dessus l'écran de fin */
-/* Le Phœnix vient de s'embraser pour l'annoncer : le miroir ne doit pas surgir en 3 dixièmes.
-   Il monte des cendres, lentement. Uniquement en mode auto — le miroir manuel reste vif. */
-#miroir.auto.on{animation:mirlent 2.2s cubic-bezier(.16,.8,.28,1) both;}
-#miroir.auto.on > .card{animation:mircard 2.6s cubic-bezier(.16,.8,.28,1) both;}
-@keyframes mirlent{ from{opacity:0;} 35%{opacity:1;} to{opacity:1;} }
-@keyframes mircard{
-  0%  {opacity:0; transform:translateY(26px) scale(.965); filter:blur(7px) brightness(1.8);}
-  45% {opacity:1; filter:blur(1.5px) brightness(1.15);}
-  100%{opacity:1; transform:translateY(0) scale(1); filter:blur(0) brightness(1);}
-}
-/* les lignes du verdict se posent l'une après l'autre, jamais toutes d'un coup */
-#miroir.auto.on .lecture{animation:mirtxt .9s ease both;}
-#miroir.auto.on .mir-conf{animation:mirtxt .9s ease both; animation-delay:.5s;}
-@keyframes mirtxt{ from{opacity:0; transform:translateY(9px);} to{opacity:1; transform:none;} }
-html.lite #miroir.auto.on, html.lite #miroir.auto.on > .card,
-html.lite #miroir.auto.on .lecture, html.lite #miroir.auto.on .mir-conf{animation:none;}
-@media (prefers-reduced-motion: reduce){
-  #miroir.auto.on, #miroir.auto.on > .card,
-  #miroir.auto.on .lecture, #miroir.auto.on .mir-conf{animation:none;}
-}
-#qphenix .qcard{position:relative;max-width:380px;width:92%;max-height:90dvh;overflow-y:auto;
-  text-align:center;padding:24px 18px 20px;
-  background:radial-gradient(120% 70% at 50% -6%, rgba(120,52,20,.45), transparent 62%), linear-gradient(180deg,rgba(26,14,32,.99),rgba(10,5,20,.99));
-  border:1px solid rgba(224,145,42,.4);box-shadow:0 30px 80px rgba(0,0,0,.7), 0 0 60px -10px rgba(224,122,26,.35);}
-.q-fab{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;cursor:pointer;z-index:6;
-  border:1px solid rgba(255,215,160,.6);color:#2c1a05;font-size:17px;line-height:1;
-  background:linear-gradient(180deg,#f6d9a0,#d99a3a 55%,#b5711c);
-  box-shadow:0 4px 14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.5);
-  display:flex;align-items:center;justify-content:center;transition:transform .1s,filter .15s;}
-.q-fab:active{transform:scale(.93);}
-#qphenix .q-emb{font-size:34px;line-height:1;filter:drop-shadow(0 0 12px rgba(255,140,40,.65));
-  animation:qFlame 2.6s ease-in-out infinite;}
-@keyframes qFlame{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-3px) scale(1.06);}}
-#qphenix .q-kick{font-family:'Cinzel',serif;font-weight:900;font-size:9.5px;letter-spacing:1.8px;
-  text-transform:uppercase;color:#e0912a;margin:10px 0 14px;}
-#qphenix .q-txt{font-size:17px;line-height:1.5;color:#f4ead6;font-style:italic;margin-bottom:16px;}
-#qphenix .q-rep{display:flex;flex-direction:column;gap:7px;}
-.q-btn{padding:13px 10px;border-radius:12px;cursor:pointer;font-family:'Crimson Text',Georgia,serif;
-  font-size:16px;line-height:1.3;color:#e7dcf0;text-align:center;
-  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.17);
-  transition:background .15s,border-color .15s,transform .1s;}
-.q-btn:hover{background:rgba(224,145,42,.15);border-color:rgba(224,145,42,.65);color:#fff;}
-.q-btn:active{transform:translateY(1px);}
-/* tout a été dit : les réponses appellent ensemble.
-   Halo peint une fois, seule l'opacité varie -> aucun repeint. */
-.q-btn{position:relative;}
-.q-btn.attend::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
-  border:1px solid rgba(224,145,42,.85);box-shadow:0 0 16px -3px rgba(224,145,42,.6);
-  background:rgba(224,145,42,.10);animation:qAttend 1.9s ease-in-out infinite;}
-@keyframes qAttend{0%,100%{opacity:0;}50%{opacity:1;}}
-.q-btn.attend:hover::after{animation:none;opacity:0;}
-html.lite .q-btn.attend::after{animation:none;display:none;}
-.q-skip{margin-top:14px;background:none;border:none;cursor:pointer;font-size:13px;
-  color:#8f86a8;font-style:italic;text-decoration:underline;text-underline-offset:3px;}
-.q-skip:hover{color:#c9bfe0;}
-.q-merci{color:#f0e6d0;}
-.q-merci b{color:var(--goldL);font-style:normal;}
-html.lite #qphenix .q-emb{animation:none;}
-
-/* ── Le reflet du Miroir (styles restaurés) ── */
-#miroir .mir-conf{margin-top:12px;background:linear-gradient(180deg,rgba(224,122,26,.08),rgba(0,0,0,.14));
-  border:1px solid rgba(224,145,42,.3);}
-#miroir .mir-conf .lec-h{color:#e0912a;}
-#miroir .mir-conf p{font-size:13px;}
-#miroir .mir-vu{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid rgba(201,162,39,.16);}
-#miroir .mir-vu:last-of-type{border-bottom:none;padding-bottom:0;margin-bottom:6px;}
-#miroir .mir-vu p{margin:0 0 5px;}
-#miroir .mir-clos{margin-top:8px !important;font-style:italic;color:var(--goldL);opacity:.92;}
-#miroir .mir-proche{font-size:12.5px;color:#bdb2d4;line-height:1.5;}
-.mir-proche b{color:var(--goldL);}
-.mir-compte{font-size:13px;color:#c4bad9;font-style:normal;letter-spacing:.2px;}
-.mir-attend .ma-t{color:var(--goldL);font-style:normal;font-weight:700;margin:0 0 2px;}
-.mir-attend .ma-s{margin:0 0 7px;opacity:.85;}
-.mir-attend .ma-l{list-style:none;margin:0;padding:0;text-align:left;max-width:250px;margin-inline:auto;}
-.mir-attend .ma-l li{display:flex;align-items:center;gap:7px;padding:4px 2px;font-style:normal;
-  border-top:1px solid rgba(201,162,39,.14);}
-.mir-attend .ma-l li:first-child{border-top:none;}
-.mir-attend .ma-l li b{color:#e8e0f2;}
-.mir-attend .ma-l li span{margin-left:auto;font-size:12px;color:#a99fc0;white-space:nowrap;}
-.mir-attend .ma-l li span b{color:var(--goldL);}
-.mir-attend{font-style:italic;color:#a99fc0;text-align:center;margin:0 0 12px;line-height:1.6;}
-#miroir .mir-attend b{color:var(--goldL);font-style:normal;}
-.conf-oubli{margin-top:10px;background:none;border:none;cursor:pointer;font-size:11px;color:#8f86a8;
-  font-style:italic;text-decoration:underline;text-underline-offset:3px;display:block;width:100%;text-align:center;}
-.conf-oubli:hover{color:#e0912a;}
-.conf-oubli.armee{color:#e0708a;font-style:normal;font-weight:700;text-decoration:none;
-  border:1px solid rgba(224,112,138,.5);border-radius:10px;padding:7px 10px;width:auto;margin:10px auto 0;}
-.conf-vide{font-style:italic;color:#a99fc0;text-align:center;}
-
 /* ── Score des manches : lisible d'un coup d'œil, on sait qui est qui ── */
 #finpips{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;}
 #finpips .pipside{display:flex;align-items:center;gap:6px;}
@@ -912,12 +799,6 @@ html.lite #qphenix .q-emb{animation:none;}
 #finpips .pipn.ia{color:#e0708a;text-shadow:0 0 14px rgba(224,112,138,.5);}
 #finpips .pipsep{font-family:'Cinzel',serif;font-weight:900;font-size:8.5px;letter-spacing:1.6px;
   text-transform:uppercase;color:#6f6786;}
-@media (max-height:700px){
-  #qphenix .q-emb{font-size:26px;}
-  #qphenix .q-txt{font-size:15.5px;margin-bottom:12px;}
-  .q-btn{padding:11px 8px;font-size:14.5px;}
-  #qphenix .qcard{padding:18px 14px 16px;}
-}
 #findetail .l{display:flex;justify-content:space-between;padding:2px 0;}
 .linkbtn{background:none;color:var(--muet);font-size:11px;text-decoration:underline;padding:6px;}
 .linkbtn:hover{color:var(--goldL);}
@@ -1037,7 +918,6 @@ html.lite #qphenix .q-emb{animation:none;}
   background:rgba(0,0,0,.3);color:#f0e6c8;font-size:15px;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;z-index:2;
   transition:border-color .15s,background .15s;}
 .mir-lire:hover{border-color:var(--goldL);background:rgba(201,162,39,.15);}
-#miroir .lecture{position:relative;}
 .lecture{position:relative;}
 .reason.lose b[style]{color:#e0708a!important;}
 .lecture .embimg{width:15px;height:15px;border-radius:50%;vertical-align:middle;border:1px solid rgba(201,162,39,.8);}
@@ -1243,12 +1123,6 @@ html.lite #liens .lien{animation:none;}
 @keyframes bruleGlow{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
 .carte.brule{position:relative;animation:bruleCarte .78s ease-in forwards;pointer-events:none;z-index:3}
 .carte.brule::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 50% 108%, rgba(255,180,40,.95), rgba(255,70,0,.5) 42%, transparent 72%);mix-blend-mode:screen;animation:bruleGlow .78s ease-in forwards;pointer-events:none}
-.coris-ov{position:fixed;inset:0;z-index:9999;background:#000;display:none}
-.coris-ov.on{display:block}
-.coris-ov iframe{width:100%;height:100%;border:0;display:block}
-.coris-close{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 16px);right:16px;z-index:10000;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:22px;cursor:pointer;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#e6ce7a;background:rgba(0,0,0,.55);border:1px solid rgba(201,162,39,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease}
-.coris-close.show{opacity:1;visibility:visible;pointer-events:auto}
-.coris-close:hover{box-shadow:0 0 18px -4px rgba(201,162,39,.8)}
 /* ══════════ BOUTIQUE DES HABILLAGES ══════════ */
 /* Chaque habillage = surcharge des variables + fond + halos. Défaut = valeurs de base. */
 /* 2. Bronze — chaleur ancestrale, métal patiné.
@@ -2211,7 +2085,6 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
   <button class="kd-online-dock" data-kd-online data-offline="true" onclick="ouvrirDuel()" type="button"><i aria-hidden="true"></i><span data-kd-count>Joueurs en ligne</span><span aria-hidden="true">›</span></button>
   <button class="btn play" style="width:100%;margin-top:4px" onclick="depuisSplash()">▶ JOUER</button>
   <div class="splash-actions">
-    <button class="minibtn" onclick="ouvrirMiroir()">🪞 Ton miroir</button>
     <button class="minibtn" onclick="ouvrirBoutique()">🛍️ Boutique</button>
     
     <button class="minibtn" onclick="ouvrirModemploi('splash')">Comment jouer</button>
@@ -2247,12 +2120,6 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
   </div>
   <button class="btn" style="width:100%;margin-top:14px" onclick="fermerReglages()">Enregistrer et fermer</button>
   <div id="regPorte" class="reg-porte" aria-hidden="true"></div>
-</div></div>
-<div id="miroir" class="overlay"><div class="card">
-  <div class="ttlmini">Le reflet de ton jeu</div>
-  <div class="ttl">🪞 TON MIROIR</div>
-  <div id="miroirBody"></div>
-  <button class="btn" style="width:100%;margin-top:14px" onclick="fermerMiroir()">Fermer</button>
 </div></div>
 
 <div id="modemploi" class="overlay"><div class="card memcard">
@@ -2319,23 +2186,6 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
     </div>
 
     <div class="mem-sec">
-      <div class="mem-h">🪞 Ton Miroir</div>
-      <p>Quand tu perds, <b>le Phénix apparaît</b> et te pose une question sur le pilier qui a lâché. Tu réponds — ou pas : <b>l'esquive est un droit</b>, il ne te la reposera pas.</p>
-      <p>Ensuite il observe. Après <b><span class="mem-seuil">6</span> parties</b>, le Phénix <b>l'ouvre devant toi</b> — tu n'as rien à aller chercher. Il croise alors <b>ce que tu as dit</b> avec <b>ce que ton jeu montre</b>, et <b>te révèle tout ce qu'il sait de toi</b>.</p>
-      <p>Il ne dit que ce qu'il voit. Si tes quatre piliers se valent, il te le dit : <i>« aucune pente en toi »</i>. Il <b>n'invente pas</b> d'angle mort pour avoir quelque chose à raconter.</p>
-      <p>Tes confidences ne quittent <b>jamais</b> ce téléphone. Tu peux les reprendre quand tu veux&nbsp;:</p>
-      <div id="memEfface" class="mem-efface"></div>
-      <p>Il ne parle pas que de cartes — il parle un peu de <b>toi</b>.</p>
-    </div>
-
-    <div class="mem-sec">
-      <div class="mem-h">🐚 La Révélation des Coris</div>
-      <p>Après une <b>victoire</b>, à certains moments choisis, <b>deux cauris de lumière</b> se rejoignent dans un éclair et font apparaître une <b>carte du jour</b> rien que pour toi.</p>
-      <p>Elle t'offre une <b>lecture symbolique</b> selon ton signe : un message pour chacun de tes quatre piliers, et une <b>synthèse du jour</b> — couleur, mot-clé, et une action à réaliser. Touche un pilier pour l'écouter, ou le bouton <b>Guide</b> pour te laisser porter à la voix.</p>
-      <div class="mem-card">Elle t'attend à <b>ta première victoire du jour</b>, puis revient <b>toutes les 3 victoires</b> — uniquement sur l'écran de résultats, sans jamais gêner ta partie.</div>
-    </div>
-
-    <div class="mem-sec">
       <div class="mem-h">📲 Installer le jeu</div>
       <p>Le jeu peut vivre sur ton écran d'accueil comme une vraie application : il s'ouvre en <b>plein écran</b>, démarre <b>plus vite</b> et fonctionne <b>même sans connexion</b>. C'est <b>gratuit</b> et ça ne prend que quelques secondes.</p>
 
@@ -2388,14 +2238,6 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
 
   </div>
   <button class="btn" style="width:100%;margin-top:12px" onclick="fermerModemploi()">Fermer</button>
-</div></div>
-<div id="qphenix" class="overlay"><div class="card qcard">
-  <button class="lire-btn q-fab" onclick="toggleLecture()" title="Lire / arrêter">🔊</button>
-  <div class="q-emb">🔥</div>
-  <div class="q-kick" id="qKick">Le Phénix te pose une question</div>
-  <div class="q-txt" id="qTxt"></div>
-  <div class="q-rep" id="qRep"></div>
-  <button class="q-skip" id="qSkip" onclick="repondre(_qPil,_qNum,'')">Je préfère ne pas répondre</button>
 </div></div>
 
 <div id="app">
@@ -2495,7 +2337,6 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
     <button class="modepill m-duel" onclick="ouvrirDuel()"><span class="sc emb2"><i class="e-bg">🌐</i><i class="e-fg">⚔️</i></span><em>Duel</em></button>
   </div>
   <div class="splash-actions">
-    <button class="minibtn" onclick="ouvrirMiroir()">🪞 Ton miroir</button>
     <button class="minibtn" onclick="ouvrirBoutique()">🛍️ Boutique</button>
     
     <button class="minibtn" onclick="ouvrirModemploi('niveau')">Comment jouer</button>
@@ -2985,11 +2826,11 @@ function startAmbient(){
   },100);
   ambiNodes={oscs:pad.concat(pad2),lfo:padLFO,sched,mg:MUSG,verb:MUSVERB,wet};
 }
-/* Aucun fond de partie sur un menu, un résultat ou une révélation. */
-const AUDIO_MENUS='.overlay.on,#psEcran.on,#tdbEcran.on,.maj.on,.kd-modal:not([hidden]),#corisOverlay.on,#cinephenix';
+/* Aucun fond de partie sur un menu ou un résultat. */
+const AUDIO_MENUS='.overlay.on,#psEcran.on,#tdbEcran.on,.maj.on,.kd-modal:not([hidden])';
 function musiqueJeuAutorisee(){
   return !muted && musOn && !_initEnCours && !document.hidden && fini===false
-    && Array.isArray(mainJ) && !corisEnCours && (!enLigne() || NET.enPartie)
+    && Array.isArray(mainJ) && (!enLigne() || NET.enPartie)
     && !document.querySelector(AUDIO_MENUS);
 }
 function syncMusiqueJeu(){
@@ -3291,7 +3132,7 @@ const RANGS=[
   {n:"Gardien des Voies",      s:640},
   {n:"Sage des Quatre Vents",  s:1100},
   {n:"Maître de l'Équilibre",  s:1800},
-  {n:"Oracle Suprême",         s:2900}
+  {n:"Maître Suprême",         s:2900}
 ];
 function niveauInfo(xp){
   xp=xp||0; let idx=0;
@@ -3312,275 +3153,8 @@ function panneauXP(gain, avant, apres, levelUp){
 function chargerStats(){ try{ const s=JSON.parse(localStorage.getItem(STATS_KEY)); if(s&&typeof s==='object') STATS=Object.assign(STATS,s); }catch(e){} }
 function sauverStats(){ try{ localStorage.setItem(STATS_KEY, JSON.stringify(STATS)); }catch(e){} }
 chargerStats();
-/* ── Le Miroir : profil du joueur accumulé sur toutes les parties ── */
+/* Statistiques historiques du jeu (compatibilité avec la boutique). */
 let PROFIL={parties:0, victoires:0, tot:{}, neglige:{}, fort:{}};
-let _miroirAParle=false;   // le miroir vient-il de livrer un reflet ?
-
-/* ══════════ LA QUESTION DU PHÉNIX ══════════
-   Après une défaite, sur le pilier qui a lâché. Une seule fois par pilier, jamais reposée.
-   Le jeu renvoie la réponse, il ne l'interprète jamais. Toujours esquivable. */
-const QUESTIONS = {
-  "Amour": [
-    { q:"Ton amour est resté au plus bas. Et celui que tu portes vraiment ?", r:[
-      {k:"partage",   t:"Il est vivant, et partagé",    d:"soin",    m:"ton amour est vivant et partagé"},
-      {k:"sansretour",t:"J'aime sans retour",           d:"retrait", m:"tu aimes sans retour"},
-      {k:"decu",      t:"J'ai été déçu·e",              d:"retrait", m:"tu as été déçu·e"},
-      {k:"manque",    t:"Quelqu'un me manque",          d:"retrait", m:"quelqu'un te manque"} ]},
-    { q:"Ton amour est encore resté au plus bas. Quand as-tu dit à quelqu'un qu'il compte pour toi, la dernière fois ?", r:[
-      {k:"recent", t:"Tout récemment",                d:"soin",    m:"tu l'as dit tout récemment"},
-      {k:"tempsq", t:"Il y a quelque temps",          d:"retrait", m:"cela fait quelque temps"},
-      {k:"oubli",  t:"Je ne sais plus",               d:"retrait", m:"tu ne sais plus quand"},
-      {k:"jamais", t:"Je ne dis jamais ces choses-là",d:"retrait", m:"tu ne dis jamais ces choses-là"} ]}
-  ,
-    { q:"Ton amour est encore resté au plus bas. À quoi donnes-tu le temps que tu ne leur donnes pas ?", r:[
-      {k:"sac_arg", t:"À mon travail, à l'argent", d:"retrait", c:"Argent",       m:"ton travail passe avant ceux que tu aimes"},
-      {k:"sac_san", t:"À moi, à mon corps",        d:"retrait", c:"Santé",        m:"tu passes avant ceux que tu aimes"},
-      {k:"sac_spi", t:"À ma vie intérieure",       d:"retrait", c:"Spiritualité", m:"ta vie intérieure passe avant ceux que tu aimes"},
-      {k:"sac_non", t:"Je leur donne tout",        d:"soin",                      m:"tu leur donnes tout ce que tu as"} ]}
-  ],
-  "Santé": [
-    { q:"Ta santé a décidé de cette défaite. Comment prends-tu soin de toi ces derniers temps ?", r:[
-      {k:"attentif",t:"Je suis très attentif·ve",     d:"soin",    m:"tu es très attentif·ve"},
-      {k:"essaie",  t:"J'essaie de m'améliorer",      d:"soin",    m:"tu essaies de t'améliorer"},
-      {k:"peux",    t:"Je fais ce que je peux",       d:"retrait", m:"tu fais ce que tu peux"},
-      {k:"neglige", t:"Je me néglige",                d:"retrait", m:"tu te négliges"} ]},
-    { q:"Ta santé a encore décidé de cette défaite. Que te dit ton corps aujourd'hui ?", r:[
-      {k:"forme",   t:"Je suis en forme",             d:"soin",    m:"tu es en forme"},
-      {k:"repos",   t:"J'ai besoin de repos",         d:"retrait", m:"tu as besoin de repos"},
-      {k:"pression",t:"Je suis sous pression",        d:"retrait", m:"tu es sous pression"},
-      {k:"epuise",  t:"Je suis épuisé·e",             d:"retrait", m:"tu es épuisé·e"} ]}
-  ,
-    { q:"Ta santé a encore décidé. Qu'est-ce qui passe avant ton corps ?", r:[
-      {k:"sac_arg", t:"Mon travail, mes revenus",  d:"retrait", c:"Argent",       m:"ton travail passe avant ton corps"},
-      {k:"sac_amo", t:"Ceux que j'aime",           d:"retrait", c:"Amour",        m:"les autres passent avant ton corps"},
-      {k:"sac_spi", t:"Ma quête de sens",          d:"retrait", c:"Spiritualité", m:"ta quête de sens passe avant ton corps"},
-      {k:"sac_non", t:"Rien. Il passe d'abord",    d:"soin",                      m:"rien ne passe avant ton corps"} ]}
-  ],
-  "Argent": [
-    { q:"Ton argent t'a coûté la partie. Quel est ton rapport à l'argent aujourd'hui ?", r:[
-      {k:"maitrise",t:"Je le maîtrise",               d:"soin",    m:"tu le maîtrises"},
-      {k:"organise",t:"Je l'organise mieux",          d:"soin",    m:"tu l'organises mieux"},
-      {k:"apprends",t:"J'apprends encore",            d:"retrait", m:"tu apprends encore"},
-      {k:"souci",   t:"Il me préoccupe",              d:"retrait", m:"il te préoccupe"} ]},
-    { q:"Ton argent t'a encore coûté la partie. Quand as-tu regardé tes comptes en face, la dernière fois ?", r:[
-      {k:"pres",    t:"Je les suis de près",          d:"soin",    m:"tu les suis de près"},
-      {k:"parfois", t:"De temps en temps",            d:"soin",    m:"tu les regardes de temps en temps"},
-      {k:"oubli",   t:"Je ne sais plus",              d:"retrait", m:"tu ne sais plus quand"},
-      {k:"peur",    t:"Je préfère ne pas savoir",     d:"retrait", m:"tu préfères ne pas savoir"} ]}
-  ,
-    { q:"Ton argent t'a encore coûté la partie. Que sacrifies-tu pour lui ?", r:[
-      {k:"sac_san", t:"Ma santé",                  d:"retrait", c:"Santé",        m:"tu sacrifies ta santé pour l'argent"},
-      {k:"sac_amo", t:"Mes proches",               d:"retrait", c:"Amour",        m:"tu sacrifies tes proches pour l'argent"},
-      {k:"sac_spi", t:"Ma paix intérieure",        d:"retrait", c:"Spiritualité", m:"tu sacrifies ta paix pour l'argent"},
-      {k:"sac_non", t:"Rien. Il ne me coûte rien", d:"soin",                      m:"l'argent ne te coûte rien"} ]}
-  ],
-  "Spiritualité": [
-    { q:"Ta spiritualité est restée au plus bas. Quelle place occupe-t-elle dans ta vie aujourd'hui ?", r:[
-      {k:"essentiel",t:"Elle est essentielle",        d:"soin",    m:"elle est essentielle"},
-      {k:"rapproche",t:"Je m'en rapproche",           d:"soin",    m:"tu t'en rapproches"},
-      {k:"apres",    t:"Elle passe après le reste",   d:"retrait", m:"elle passe après le reste"},
-      {k:"neglige",  t:"Je l'ai négligée",            d:"retrait", m:"tu l'as négligée"} ]},
-    { q:"Ta spiritualité est encore restée au plus bas. Quand as-tu pris du temps pour ton âme, la dernière fois ?", r:[
-      {k:"recent", t:"Très récemment",                d:"soin",    m:"tu l'as fait très récemment"},
-      {k:"tempsq", t:"Il y a quelque temps",          d:"retrait", m:"cela fait quelque temps"},
-      {k:"oubli",  t:"Je ne sais plus",               d:"retrait", m:"tu ne sais plus quand"},
-      {k:"jamais", t:"Jamais vraiment",               d:"retrait", m:"tu ne l'as jamais vraiment fait"} ]}
-  ,
-    { q:"Ta spiritualité est encore restée au plus bas. Qu'est-ce qui prend la place de ton âme ?", r:[
-      {k:"sac_arg", t:"Le travail, l'argent",      d:"retrait", c:"Argent",       m:"le travail prend la place de ton âme"},
-      {k:"sac_amo", t:"Les autres",                d:"retrait", c:"Amour",        m:"les autres prennent la place de ton âme"},
-      {k:"sac_san", t:"Mon corps, mes urgences",   d:"retrait", c:"Santé",        m:"tes urgences prennent la place de ton âme"},
-      {k:"sac_non", t:"Rien. Elle a sa place",     d:"soin",                      m:"ton âme a toute sa place"} ]}
-  ]
-};
-/* Le miroir attend d'en avoir assez vu avant de révéler.
-   4 : c'est la RÈGLE DE LA PENTE qui garde, pas ce seuil. À 4 parties elle exige 4 fois sur 4
-   (une série parfaite) -> 1,54 % de fausses révélations, MIEUX qu'à 6 (5/6 = 83 %, 1,90 %).
-   Baisser le seuil rend donc le miroir plus honnête, et le met à portée du joueur.
-   Ne pas mettre 5 : accident arithmétique, 6,27 % de faux positifs. */
-const SEUIL_MIROIR = 4;
-/* Après combien de parties une question déjà posée peut-elle revenir ? Assez longtemps pour
-   qu'une vie ait pu bouger, assez court pour qu'un joueur régulier le voie. */
-const RETOUR_QUESTION = 8;
-/* LE MIROIR EST MUET, sauf UNE FOIS. Quand le Phœnix l'ouvre, il laisse UNE lecture en
-   réserve : le joueur peut y revenir une seule fois par le bouton 🪞 du menu. Après quoi
-   le miroir se referme jusqu'au Phœnix suivant.
-   C'est ce qui rend tenable la promesse « il te révélera tout ce qu'il sait de toi » :
-   personne ne peut l'ouvrir à vide, et le verdict reste un événement, pas une page. */
-/* Une pente n'existe que si elle est NETTE, c'est-à-dire inexplicable par le hasard.
-   4 piliers -> le hasard pur met chacun au sol 25 % du temps. La question est : à partir de
-   combien de fois est-ce trop pour être un hasard ? C'est la LOI BINOMIALE qui répond :
-       moyenne = n/4,  écart-type = √(n × 1/4 × 3/4),  seuil = moyenne + z × écart-type.
-   z=2,6 -> ~2 % de fausses révélations, à TOUTES les échelles.
-
-   ⚠️ Une proportion FIXE (l'ancienne règle : 60 % des parties) est un piège : elle grandit
-   linéairement alors que le seuil réel converge vers 25 %. À 29 parties elle exigeait 19 fois
-   (66 %) au lieu de 14 (48 %) : le miroir devenait AVEUGLE à mesure qu'on jouait. Il ne voyait
-   plus que 2 % des vraies pentes, contre 43 % maintenant — pour la même honnêteté. */
-/* ══════════ L'AXE : UN SIGNE QU'ON GAGNE ══════════
-   L'axe (Élan vital, Sagesse pratique…) était déclaré à TOUT LE MONDE, dès la 1re partie,
-   sur le simple classement des points cumulés. Mesuré sur 30 000 joueurs : un joueur sans
-   aucun penchant voyait son « signe » changer 4,7 fois en 40 parties, décidé par 2,3 %
-   d'écart entre le 2e et le 3e pilier. Juste 57 % du temps — une pièce qui tombe, avec un
-   joli nom. C'est-à-dire exactement un horoscope.
-   Avec 6 % d'écart exigé : déclaré à 6 % des joueurs plats seulement, à 76 % de ceux qui
-   ont un vrai penchant, et JUSTE À 94 %. L'axe cesse d'être donné : il se mérite. */
-const AXE_ECART = 0.06;
-function axeNet(triTot){
-  const t2=PROFIL.tot[triTot[1]]||0, t3=PROFIL.tot[triTot[2]]||0;
-  if(t2<=0) return false;
-  return ((t2-t3)/t2) >= AXE_ECART;
-}
-const PENTE_Z = 2.6, PENTE_FOIS = 4;
-function penteRequise(n){
-  n = n || PROFIL.parties || 1;      // sans argument : aujourd'hui. Avec : une partie future.
-  return Math.max(PENTE_FOIS, Math.ceil(n*0.25 + PENTE_Z*Math.sqrt(n*0.1875)));
-}
-/* ══════════ LE GLISSEMENT ══════════
-   J'ai d'abord écrit une PROPHÉTIE ici : « ton Argent sera ton angle mort dans 18 parties ».
-   Mesurée sur 200 000 joueurs, elle tombait juste 52 % du temps — et 9 % sur un joueur au
-   hasard. Un horoscope avec des chiffres. Retirée.
-   Le GLISSEMENT, lui, est juste à 91 % : on ne prédit pas une date, on compare deux périodes
-   réelles. Chaque parole a photographié le compteur d'abandons (o.neg) à sa date (o.n) : on a
-   donc AVANT la parole et DEPUIS. Un écart de 20 points ne se produit que dans 9 % des cas
-   par pur hasard, et attrape 67 % des vrais glissements.
-   Le miroir ne promet rien. Il montre que ça bouge, et dans quel sens. */
-function _glissement(p){
-  const N = PROFIL.parties||0;
-  if(N < 12) return null;
-  const r = laParole(p); if(!r) return null;
-  const o = _repArr(p)[r.i]; if(!o || o.neg==null) return null;
-  const nAv = o.n||0, nAp = N - nAv;
-  if(nAv < 6 || nAp < 6) return null;                  // il faut DEUX périodes réelles
-  const neg   = PROFIL.neglige[p]||0;
-  const negAv = o.neg||0, negAp = neg - negAv;
-  const av = negAv/nAv, ap = negAp/nAp;
-  const ec = ap - av;
-  if(ec >= 0.20 && ap >= 0.35)
-    return {sens:"glisse", av, ap, negAv, negAp, nAv, nAp, dejaAM: neg>=penteRequise(N)};
-  if(ec <= -0.20 && av >= 0.35)
-    return {sens:"remonte", av, ap, negAv, negAp, nAv, nAp, dejaAM:false};
-  return null;
-}
-function penteNette(compteur, p){
-  return (compteur[p]||0) >= penteRequise();
-}
-/* Le Phénix ne revient pas tout de suite : sa 2e question se mérite */
-const ECART_QUESTION = 5;
-let REPONSES={};
-function chargerReponses(){ try{ const s=JSON.parse(localStorage.getItem('eq_rep_v1')); if(s&&typeof s==='object') REPONSES=s; }catch(e){} }
-function sauverReponses(){ try{ localStorage.setItem('eq_rep_v1', JSON.stringify(REPONSES)); }catch(e){} }
-function oublierReponses(){ REPONSES={}; sauverReponses(); }
-/* REPONSES[pilier] = [ {k,n}, {k,n} ] — une case par question.
-   Les anciens formats (chaîne, puis objet unique) restent lisibles. */
-function _repArr(p){
-  const r=REPONSES[p];
-  if(!r) return [];
-  if(typeof r==='string') return [{k:r,n:0}];
-  if(!Array.isArray(r)) return [r];
-  return r;
-}
-/* La parole retenue par le Miroir : la plus récente donnée sur ce pilier */
-function laParole(p){
-  const a=_repArr(p);
-  for(let i=a.length-1;i>=0;i--){ const o=a[i];
-    if(o && o.k && o.k!=="—") return {k:o.k, n:o.n||0, i:i}; }
-  return null;
-}
-/* La réponse telle qu'elle a été écrite : sa polarité et le mot du miroir */
-function _laReponse(p, i, k){
-  const q=(QUESTIONS[p]||[])[i]; if(!q) return null;
-  return q.r.find(x=>x.k===k) || null;
-}
-let _qPil=null, _qNum=0, _qSeq=null;
-/* Le Phénix lit la question, puis chaque réponse — en la surlignant au moment où il la prononce */
-function _voixFr(u){
-  u.lang='fr-FR'; u.rate=0.97; u.pitch=1; u.volume=1;
-  try{ const vs=speechSynthesis.getVoices();
-    const fr=vs.find(v=>/^fr[-_]?FR/i.test(v.lang)) || vs.find(v=>/^fr/i.test(v.lang));
-    if(fr) u.voice=fr; }catch(e){}
-  return u;
-}
-function stopLectureQ(){
-  _qSeq=null;
-  document.querySelectorAll('#qRep .q-btn').forEach(b=>b.classList.remove('lu','attend'));
-  try{ speechSynthesis.cancel(); }catch(e){}
-  majLireBtn();
-}
-function lireQuestionSeq(p, i, manuel){
-  const Q=(QUESTIONS[p]||[])[i]; if(!Q) return;
-  const btns=[...document.querySelectorAll('#qRep .q-btn')];
-  btns.forEach(b=>b.classList.remove('attend','lu'));
-  const moi={}; _qSeq=moi;                       // jeton : toute nouvelle lecture annule l'ancienne
-  const fini=()=>{                               // la question est dite : les réponses appellent, sans voix
-    if(_qSeq!==moi) return;
-    _qSeq=null;
-    btns.forEach(b=>b.classList.add('attend'));  // ajoutées d'un coup -> elles clignotent ensemble
-    majLireBtn();
-  };
-  // voix coupée + lecture automatique : pas un mot. Mais l'appel visuel doit venir quand même.
-  if(!('speechSynthesis' in window) || (!voixOn && !manuel)){ fini(); return; }
-  try{ speechSynthesis.cancel(); }catch(e){}
-  const u=_voixFr(new SpeechSynthesisUtterance(Q.q));   // seule la question est lue
-  u.onend=fini; u.onerror=fini;
-  try{ speechSynthesis.speak(u); }catch(e){ fini(); }
-  majLireBtn();
-}
-function ouvrirQuestion(p, i){
-  const Q=(QUESTIONS[p]||[])[i]; if(!Q) return;
-  _qPil=p; _qNum=i;
-  document.getElementById('qTxt').innerHTML = `${embImg(p,16)} ${Q.q}`;
-  document.getElementById('qRep').innerHTML = Q.r.map(x=>`<button class="q-btn" onclick="repondre('${p}',${i},'${x.k}')">${x.t}</button>`).join("");
-  document.getElementById('qSkip').style.display='';
-  document.getElementById('qKick').textContent = i>0 ? "Le Phénix revient" : "Le Phénix te pose une question";
-  _lectureTxt = Q.q;                                // seule la question est dite à voix haute
-  document.getElementById('qphenix').classList.add('on');
-  setTimeout(()=>{ if(ecranOuvert('qphenix')) lireQuestionSeq(p, i); }, 420);   // lecture auto, si l'écran est encore là
-}
-function repondre(p, i, k){
-  if(!p) return;
-  /* LA MÉMOIRE DU MIROIR. Avant, répondre ÉCRASAIT la réponse précédente : il ne connaissait
-     que ton dernier mot, et une question posée était morte pour toujours. Maintenant :
-       - h[] garde les paroles d'avant, avec leur date
-       - neg photographie le compteur d'abandons du pilier À CET INSTANT
-     C'est cette photo qui permet de dire « avant tu tombais 8 fois sur 12, depuis 3 sur 12 ».
-     Sans elle on n'a qu'un cumul depuis toujours, donc rien à comparer. */
-  const a=_repArr(p);
-  const av=a[i];
-  const hist=(av && av.h) ? av.h.slice() : [];
-  if(av && av.k && av.k!=="—") hist.push({k:av.k, n:av.n||0, neg:av.neg||0});   // l'ancienne descend
-  if(hist.length>4) hist.shift();                                   // 4 paroles suffisent
-  a[i] = {k:(k||"—"), n:(PROFIL.parties||0), neg:(PROFIL.neglige[p]||0), h:hist};
-  REPONSES[p]=a; sauverReponses();
-  taire();
-  // Pas de remerciement : un oracle ne remercie pas. Il donne rendez-vous.
-  const merci = k
-    ? (()=>{ const r=prochainMiroir();          // pas SEUIL_MIROIR en dur : ce qu'il reste VRAIMENT
-        return `<b>Le miroir a entendu.</b><br>` + (r>0
-          ? `Joue encore ${r} partie${r>1?'s':''}.<br><b>Il s'ouvrira et te révélera tout ce qu'il sait de toi.</b>`
-          : `<b>Il s'ouvre. Il va te révéler tout ce qu'il sait de toi.</b>`); })()
-    : `C'est entendu. Le Phénix ne te le redemandera pas.`;
-  document.getElementById('qTxt').innerHTML = `<span class="q-merci">${merci}</span>`;
-  document.getElementById('qRep').innerHTML = '';
-  document.getElementById('qSkip').style.display='none';
-  _lectureTxt = merci.replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'');   // le retour à la ligne devient une respiration
-  try{ buzz(20); }catch(e){}
-  // L'écran ne se ferme pas sur un chrono : il attend que la voix ait fini sa phrase.
-  let ferme=false;
-  const partir=()=>{ if(ferme) return; ferme=true;
-    setTimeout(()=>{ document.getElementById('qphenix').classList.remove('on'); taire(); _qPil=null; }, 800); };
-  if(voixOn && ('speechSynthesis' in window)){
-    const moi={}; _qSeq=moi;
-    const u=_voixFr(new SpeechSynthesisUtterance(_lectureTxt));
-    u.onend=()=>{ if(_qSeq===moi) _qSeq=null; majLireBtn(); partir(); };
-    u.onerror=()=>{ if(_qSeq===moi) _qSeq=null; majLireBtn(); partir(); };
-    try{ speechSynthesis.speak(u); }catch(e){ partir(); }
-    majLireBtn();
-    setTimeout(partir, 12000);                 // filet : si la voix ne rend jamais la main
-  } else {
-    setTimeout(partir, Math.max(2600, _lectureTxt.length*62));   // voix coupée : le temps de lire
-  }
-}
 function _profilDefaut(){ P.forEach(p=>{ if(PROFIL.tot[p]==null)PROFIL.tot[p]=0; if(PROFIL.neglige[p]==null)PROFIL.neglige[p]=0; if(PROFIL.fort[p]==null)PROFIL.fort[p]=0; }); }
 function chargerProfil(){ try{ const s=JSON.parse(localStorage.getItem('eq_profil_v1')); if(s&&typeof s==='object'){ PROFIL=Object.assign({parties:0,victoires:0,tot:{},neglige:{},fort:{}},s); } }catch(e){} _profilDefaut(); }
 function sauverProfil(){ try{ localStorage.setItem('eq_profil_v1', JSON.stringify(PROFIL)); }catch(e){} }
@@ -3592,7 +3166,7 @@ function majProfil(win){
   PROFIL.fort[tri[0]]++; PROFIL.neglige[tri[3]]++;
   sauverProfil();
 }
-chargerProfil(); chargerReponses();
+chargerProfil();
 
 /* ══════════ BOUTIQUE DES HABILLAGES (moteur) ══════════ */
 const SKINS = [
@@ -3837,11 +3411,6 @@ function choisirCadeau(id){
 }
 chargerBoutique();
 function _reduit(){ return _animOff() || document.documentElement.classList.contains('lite'); }
-/* ⚠️ _reduit() mélange DEUX choses différentes : un choix d'accessibilité du joueur, et une
-   mesure de performance. Pour les fioritures c'est équivalent — on les coupe dans les deux cas.
-   Mais PAS pour le Phœnix : le mode léger s'allume tout seul sur les mobiles lents, et il
-   supprimait alors la cérémonie la plus importante du jeu, sans que personne ne l'ait demandé.
-   _animOff() ne dit QUE le choix du joueur : lui seul peut renoncer au Phœnix. */
 function _animOff(){ return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
 function countUp(el, to, dur){
   if(!el) return; if(_reduit()){ el.textContent=to; return; }
@@ -3860,52 +3429,17 @@ function panneauProgression(histo){
      </div>${suite}</div>`;
 }
 /* Applique stats + habillage épique + effets sur l'écran de fin de MATCH */
-/* Bilan des piliers sur tout le match + lecture réflexive (oracle) */
+/* Bilan des points des quatre piliers sur le match. */
 let bilanPiliers={};
 function resetBilan(){ bilanPiliers={}; P.forEach(p=>bilanPiliers[p]=0); }
-const _pick = a => a[Math.floor(Math.random()*a.length)];
-/* Textes oracle — éditables : remplace-les par tes propres interprétations */
-const PILIER_L = {
-  "Spiritualité":{n:"ta quête de sens",   neg:"Ton feu intérieur attend qu'on le ranime."},
-  "Amour":       {n:"tes liens du cœur",  neg:"Les tiens réclament un peu plus de ta présence."},
-  "Santé":       {n:"ta vitalité",        neg:"Ton corps murmure qu'il faudrait le réécouter."},
-  "Argent":      {n:"tes assises",        neg:"Tes fondations matérielles restent à consolider."}
-};
-/* Lecture de l'axe dominant (les 2 piliers les plus nourris) — clé = ck(a,b) */
-const AXE_L = {
-  "Amour+Argent":       {t:"Générosité",         r:"tu as lié le cœur et les moyens — donner sans te démunir."},
-  "Amour+Santé":        {t:"Élan vital",         r:"tu as fait croître les liens et la vie ensemble, la chaleur du vivant."},
-  "Amour+Spiritualité": {t:"Cœur ouvert",        r:"tu as uni l'amour et le sens — aimer comme une manière de croire."},
-  "Argent+Santé":       {t:"Sagesse pratique",   r:"tu as bâti du solide et du durable, sans précipitation."},
-  "Argent+Spiritualité":{t:"Juste usage",        r:"tu as cherché le sens dans les moyens — l'avoir au service d'une intention."},
-  "Santé+Spiritualité": {t:"Harmonie intérieure",r:"tu as accordé le corps et l'esprit, l'ancrage et le souffle."}
-};
-const HARM_G = ["Rare équilibre, et la victoire au bout : tes quatre piliers ont avancé ensemble. La vraie force n'est pas d'exceller en un point, mais de ne rien laisser tomber."];
-const HARM_P = ["Bel équilibre, malgré la défaite : tu n'as rien sacrifié. Il t'a juste manqué un souffle — l'harmonie, elle, était déjà là."];
 let _lectureMatchTxt="";
-const _strip = h => String(h).replace(/<[^>]+>/g,'');
 function lectureFinale(win){
   if(enLigne()){ _lectureMatchTxt=""; return ""; }
   const tot=P.reduce((s,p)=>s+(bilanPiliers[p]||0),0);
   if(tot<=0){ _lectureMatchTxt=""; return ""; }
-  const tri=P.slice().sort((a,b)=>(bilanPiliers[b]||0)-(bilanPiliers[a]||0));
-  const fort=tri[0], second=tri[1], faible=tri[3];
-  const ecart=((bilanPiliers[fort]||0)-(bilanPiliers[faible]||0))/((tot/4)||1);
-  let parts=[], spk=[];
-  if(ecart<0.5){
-    const h=_pick(win?HARM_G:HARM_P); parts.push(h); spk.push(_strip(h));
-  } else {
-    const ax=AXE_L[ck(fort,second)];
-    if(ax){ parts.push(`Ton axe : ${embImg(fort,15)}${embImg(second,15)} <b>${ax.t}</b> — ${ax.r}`); spk.push(`Ton axe : ${ax.t}. ${ax.r}`); }
-    parts.push(`En revanche, ${embImg(faible,15)} <b>${faible}</b> est resté en retrait. ${PILIER_L[faible].neg}`);
-    spk.push(`En revanche, ${faible} est resté en retrait. ${PILIER_L[faible].neg}`);
-    const out = win
-      ? "Tu l'as emporté malgré ce déséquilibre — imagine si tout avançait de front."
-      : "C'est peut-être là, sur ce pilier oublié, que la partie s'est jouée.";
-    parts.push(out); spk.push(out);
-  }
-  _lectureMatchTxt = (win?"Victoire. ":"Défaite. ") + spk.join(' ');
-  return `<div class="lecture"><button class="lire-btn mir-lire" onclick="toggleLecture()" title="Lire / arrêter">🔊</button><div class="lec-h">✦ La lecture des piliers ✦</div>${parts.map(x=>`<p>${x}</p>`).join('')}</div>`;
+  const points=P.map(p=>p+" : "+(bilanPiliers[p]||0)+" points");
+  _lectureMatchTxt=(win?"Victoire. ":"Défaite. ")+"Points marqués pendant le match. "+points.join(". ")+".";
+  return '<div class="lecture"><button class="lire-btn mir-lire" onclick="toggleLecture()" title="Lire / arrêter">🔊</button><div class="lec-h">Points des piliers</div>'+P.map(p=>'<p>'+embImg(p,15)+' <b>'+p+'</b> : '+(bilanPiliers[p]||0)+' pts</p>').join('')+'</div>';
 }
 /* ── Annonce vocale de fin de match (synthèse française) ── */
 const PIL_ART = {"Spiritualité":"la spiritualité","Amour":"l'amour","Santé":"la santé","Argent":"l'argent"};
@@ -3943,7 +3477,7 @@ function texteManche(v, gagne, pFaibleV){
 function annonceManche(v, gagne, pFaibleV){ parle(texteManche(v, gagne, pFaibleV)); }
 /* Lecture manuelle de la bannière : bouton stop / relance */
 let _lectureTxt="";
-function majLireBtn(){ const on=(('speechSynthesis' in window) && speechSynthesis.speaking) || !!_qSeq; document.querySelectorAll('.lire-btn').forEach(b=>b.textContent = on ? '⏹' : '🔊'); }
+function majLireBtn(){ const on=('speechSynthesis' in window) && speechSynthesis.speaking; document.querySelectorAll('.lire-btn').forEach(b=>b.textContent = on ? '⏹' : '🔊'); }
 function lireTexte(txt){
   if(!('speechSynthesis' in window) || !txt) return;
   try{ speechSynthesis.cancel();
@@ -3955,12 +3489,8 @@ function lireTexte(txt){
   setTimeout(majLireBtn,80);
 }
 function toggleLecture(){
-  const surQuestion = _qPil && document.getElementById('qphenix').classList.contains('on');
-  if(('speechSynthesis' in window) && (speechSynthesis.speaking || _qSeq)){
-    if(surQuestion) stopLectureQ(); else speechSynthesis.cancel();
-  }
-  else if(surQuestion){ lireQuestionSeq(_qPil, _qNum, true); }   // le bouton force, comme ailleurs
-  else { lireTexte(_lectureTxt); }
+  if(('speechSynthesis' in window) && speechSynthesis.speaking) speechSynthesis.cancel();
+  else lireTexte(_lectureTxt);
   setTimeout(majLireBtn,90);
 }
 function annonceFinMatch(win, nouveauRang){
@@ -3971,609 +3501,6 @@ function annonceFinMatch(win, nouveauRang){
   else if(tot>0) txt += win ? " Bel équilibre, tu n'as rien laissé tomber." : " Ton équilibre était bon, il t'a manqué peu.";
   if(nouveauRang) txt += ` Nouveau rang : ${nouveauRang}.`;
   parle(txt);
-}
-/* Dans combien de parties le miroir aura-t-il quelque chose à dire ?
-   UNE SEULE fonction, appelée par le Phénix ET par le miroir. Tant qu'ils calculaient
-   chacun de leur côté, le Phénix promettait 6 pendant que le miroir en comptait 3.
-   Ils ne peuvent plus se contredire : c'est la même phrase qui les nourrit. */
-function prochainMiroir(){
-  const paroles = P.map(p=>laParole(p)).filter(Boolean);
-  const resteJeu = SEUIL_MIROIR - (PROFIL.parties||0);        // il lui faut assez de jeu pour lire
-  const resteParole = paroles.length                          // la PREMIÈRE parole qui mûrit
-    ? Math.min(...paroles.map(r => { const o=P.map(x=>_repArr(x)[r.i]).find(Boolean);
-        return SEUIL_MIROIR - ((PROFIL.parties||0) - (r.n||0)); }))
-    : 0;                    // rien de confié : seul le temps de jeu compte, pas SEUIL en dur
-  return Math.max(0, resteJeu, resteParole);
-}
-/* Le miroir a-t-il quelque chose à livrer maintenant ? (une parole assez vieille pour être croisée) */
-function miroirMur(){
-  if(enLigne() || (PROFIL.parties||0) < SEUIL_MIROIR) return false;
-  return P.some(p=>{
-    const r=laParole(p); if(!r || !_laReponse(p, r.i, r.k)) return false;
-    const o=_repArr(p)[r.i]; if(!o) return false;
-    return _depuisMiroir(o) >= SEUIL_MIROIR;      // vu, pas n : le miroir a son propre rythme
-  });
-}
-/* Le miroir a parlé : on remet son compteur à zéro. Il te reverra dans SEUIL parties. */
-/* ⚠️ DEUX DATES, DEUX USAGES — ne jamais les confondre :
-     o.n  = QUAND LE JOUEUR A PARLÉ. Sert à espacer les questions et à dater sa mémoire.
-     o.vu = QUAND LE MIROIR S'EN EST SERVI. Sert à espacer les révélations.
-   Avant, reglerLeCompteur() écrasait o.n : chaque fois que le miroir parlait, il repoussait
-   la question suivante — donc le questionnaire ne revenait JAMAIS et le Phœnix tournait à vide.
-   Et on remet TOUTES les paroles à zéro, pas seulement les mûres : sinon un joueur qui perd
-   sur les 4 piliers en a une qui mûrit chaque partie, et le Phœnix vient à CHAQUE match. */
-function reglerLeCompteur(){
-  let touche=false;
-  P.forEach(p=>{
-    const a=_repArr(p); if(!a.length) return;
-    a.forEach(o=>{ if(o && o.k && o.k!=="—"){ o.vu=(PROFIL.parties||0); touche=true; } });
-    REPONSES[p]=a;
-  });
-  if(touche) sauverReponses();
-}
-/* Depuis quand le miroir n'a-t-il pas parlé de cette parole ? */
-function _depuisMiroir(o){ return (PROFIL.parties||0) - Math.max(o.n||0, o.vu||0); }
-/* ══════════ LA SCÈNE DU PHŒNIX — L'Embrasement des Cauris ══════════
-   Capsule hermétique : sa variable AC (son audio) et son T (ses phases) porteraient
-   le même nom que celles du jeu. Enfermées ici, elles ne peuvent rien écraser. */
-
-var CINE_PHENIX = (function(){
-"use strict";
-
-var cv=null, ctx=null;
-var W=0,H=0,DPR=1,U=1;
-var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function resize(){
-  if(!cv||!ctx) return;
-  /* Sur un mobile lent, dessiner en double résolution = 4× plus de pixels à peindre pour
-     des flammes où personne ne verra la différence. Le mode léger baisse à 1. */
-  var max = document.documentElement.classList.contains('lite') ? 1 : 2;
-  DPR=Math.min(max, window.devicePixelRatio||1);
-  W=cv.clientWidth; H=cv.clientHeight;
-  cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
-  ctx.setTransform(DPR,0,0,DPR,0,0);
-  U=Math.max(0.55, Math.min(W,H)/760);
-}
-/* resize() est appelé par jouer(), quand le canvas existe enfin. */
-
-/* ---------- couches embarquées ---------- */
-var imgFond=new Image(), imgFeu=new Image(), pret=0;
-imgFond.onload=imgFeu.onload=function(){pret++;};
-imgFond.src='phenix-anim-fond.webp';
-imgFeu.src ='phenix-anim-feu.webp';
-
-/* ---------- utilitaires ---------- */
-var clamp=function(v,a,b){return v<a?a:(v>b?b:v);};
-var lerp=function(a,b,t){return a+(b-a)*t;};
-var seg=function(t,a,b){return clamp((t-a)/(b-a),0,1);};
-var easeIn=function(t){return t*t*t;};
-var easeOut=function(t){return 1-Math.pow(1-t,3);};
-var easeInOut=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;};
-var rnd=function(a,b){return a+Math.random()*(b-a);};
-function rafale(t){ return 0.55+0.45*Math.sin(t*0.63)+0.28*Math.sin(t*1.87+1.4)+0.16*Math.sin(t*3.3+0.6); }
-
-/* ---------- partition ---------- */
-var LOOP=23.8;
-var T={
-  lueur:   [1.3,  3.4],
-  approche:[3.0,  8.8],
-  ruee:    [8.8,  9.5],
-  flash:   [9.05, 9.9],
-  photo:   [9.2, 22.0],
-  nom:     [9.35,11.2],
-  arret:   [10.8,15.4],
-  fin:     [22.0,23.6]
-};
-
-/* ---------- points de vue caméra (coordonnées de la photo) ---------- */
-var VUE_A={cx:0.500,cy:0.330,spanX:700,spanY:640,ay:0.42}; // le phœnix
-var VUE_C={cx:0.429,cy:0.951,spanX:370,spanY:520,ay:0.72}; // les cauris enflammés
-
-var sparks=[], braises=[];
-
-/* ---------- le cri du phœnix ---------- */
-var AC=null, reverb=null, bruit=null, sceneBus=null, CRI=8.95, criFait=false;
-function bruitBuffer(sec){
-  var n=Math.floor(AC.sampleRate*sec), b=AC.createBuffer(1,n,AC.sampleRate), d=b.getChannelData(0);
-  for(var i=0;i<n;i++) d[i]=Math.random()*2-1;
-  return b;
-}
-function ouvrirSon(){
-  if(AC || muted) return;
-  var C=window.AudioContext||window.webkitAudioContext;
-  if(!C) return;
-  AC=new C();
-  sceneBus=AC.createGain(); sceneBus.gain.value=volume; sceneBus.connect(AC.destination);
-  if(AC.state==='suspended') AC.resume().catch(()=>{});
-  // queue de reverberation : le cri doit resonner comme sous une voute
-  var len=Math.floor(AC.sampleRate*2.8), ir=AC.createBuffer(2,len,AC.sampleRate);
-  for(var c=0;c<2;c++){
-    var d=ir.getChannelData(c);
-    for(var i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8);
-  }
-  reverb=AC.createConvolver(); reverb.buffer=ir;
-  var rg=AC.createGain(); rg.gain.value=0.30;
-  reverb.connect(rg); rg.connect(sceneBus);
-  bruit=bruitBuffer(2.0);
-  if(musOn) musiquePhenix();
-  var el=document.getElementById('son'); if(el) el.className='son off';
-}
-/* Partition originale du grand Phénix : tension, envol, puis lumière du cauri.
-   Le cri, le souffle et l'impact existants gardent leurs propres enveloppes. */
-function musiquePhenix(){
-  const a=AC, t=a.currentTime+0.04;
-  const mix=a.createGain(); mix.gain.value=0.65; mix.connect(sceneBus);
-  function ton(f, debut, duree, niveau, attaque, type, fin){
-    const o=a.createOscillator(), g=a.createGain(), lp=a.createBiquadFilter();
-    const x=t+debut, y=x+duree;
-    o.type=type||'sine'; o.frequency.setValueAtTime(f,x);
-    if(fin) o.frequency.exponentialRampToValueAtTime(fin,y);
-    lp.type='lowpass'; lp.frequency.value=type==='triangle'?650:2400;
-    g.gain.setValueAtTime(0,x); g.gain.linearRampToValueAtTime(niveau,x+attaque);
-    g.gain.setValueAtTime(niveau,y-Math.min(0.9,duree-attaque)); g.gain.linearRampToValueAtTime(0,y);
-    o.connect(lp); lp.connect(g); g.connect(mix);
-    const send=a.createGain(); send.gain.value=0.36; g.connect(send); send.connect(reverb);
-    o.start(x); o.stop(y+0.02);
-  }
-  // Nappe grave, montée vers le cri à 8,95 secondes.
-  ton(73.42,0,9.1,0.18,3.6,'triangle',82.41);
-  ton(110,0.8,8.2,0.10,4.2,'sine');
-  ton(146.83,2.3,6.5,0.08,3.3,'triangle',164.81);
-  [2.2,4.5,6.3,7.5,8.3].forEach((d,i)=>ton(55,d,0.48,0.12+i*0.013,0.025,'sine',38));
-  // Après le cri, une résolution plus lumineuse accompagne la carte.
-  [146.83,220,293.66,369.99].forEach((f,i)=>ton(f,10.0+i*0.24,7.9-i*0.24,0.075,1.5,'sine'));
-  [440,587.33,739.99,880].forEach((f,i)=>ton(f,12.4+i*0.85,1.9,0.065,0.03,'sine'));
-}
-function cri(){
-  if(!AC) return;
-  if(AC.state==='suspended') AC.resume().catch(()=>{});
-  var t0=AC.currentTime+0.02;
-  var out=AC.createGain(); out.gain.value=0.85;
-  out.connect(sceneBus); out.connect(reverb);
-
-  // le souffle rauque
-  var n=AC.createBufferSource(); n.buffer=bruit;
-  var bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=5.5;
-  bp.frequency.setValueAtTime(2700,t0);
-  bp.frequency.exponentialRampToValueAtTime(950,t0+1.5);
-  var ng=AC.createGain();
-  ng.gain.setValueAtTime(0.0001,t0);
-  ng.gain.exponentialRampToValueAtTime(0.42,t0+0.05);
-  ng.gain.exponentialRampToValueAtTime(0.0008,t0+1.6);
-  var lfo=AC.createOscillator(); lfo.frequency.setValueAtTime(31,t0);
-  lfo.frequency.exponentialRampToValueAtTime(17,t0+1.4);
-  var lg=AC.createGain(); lg.gain.value=0.16;
-  lfo.connect(lg); lg.connect(ng.gain); lfo.start(t0); lfo.stop(t0+1.7);
-  n.connect(bp); bp.connect(ng); ng.connect(out);
-  n.start(t0); n.stop(t0+1.8);
-
-  // la voix : deux dents de scie desaccordees, montee puis chute
-  for(var k=0;k<2;k++){
-    var o=AC.createOscillator(); o.type='sawtooth';
-    var base=760*(k?1.008:0.994), f=o.frequency;
-    f.setValueAtTime(base*0.5,t0);
-    f.exponentialRampToValueAtTime(base*1.95,t0+0.13);
-    f.exponentialRampToValueAtTime(base*1.45,t0+0.55);
-    f.exponentialRampToValueAtTime(base*0.6,t0+1.5);
-    var pf=AC.createBiquadFilter(); pf.type='bandpass'; pf.Q.value=2.2;
-    pf.frequency.setValueAtTime(1900,t0);
-    pf.frequency.exponentialRampToValueAtTime(680,t0+1.4);
-    var og=AC.createGain();
-    og.gain.setValueAtTime(0.0001,t0);
-    og.gain.exponentialRampToValueAtTime(k?0.13:0.20,t0+0.07);
-    og.gain.exponentialRampToValueAtTime(0.0006,t0+1.55);
-    o.connect(pf); pf.connect(og); og.connect(out);
-    o.start(t0); o.stop(t0+1.6);
-  }
-
-  // l'impact, dans le ventre
-  var sb=AC.createOscillator(); sb.type='sine';
-  sb.frequency.setValueAtTime(125,t0);
-  sb.frequency.exponentialRampToValueAtTime(40,t0+0.55);
-  var sg=AC.createGain();
-  sg.gain.setValueAtTime(0.45,t0);
-  sg.gain.exponentialRampToValueAtTime(0.001,t0+1.0);
-  sb.connect(sg); sg.connect(AC.destination);
-  sb.start(t0); sb.stop(t0+1.05);
-}
-
-
-
-/* ---------- le nom, peint au moment de l'apparition ---------- */
-var policePrete=false;
-if(document.fonts && document.fonts.load){
-  document.fonts.load("600 20px Cinzel","LE PHŒNIX").then(function(){policePrete=true;},function(){});
-  setTimeout(function(){policePrete=true;},2500);
-} else { policePrete=true; }
-
-function nom(t,alpha,flick){
-  if(!policePrete || alpha<=0.002) return;
-  var e=easeOut(seg(t,T.nom[0],T.nom[1]));
-  var txt='LE PHŒNIX';
-  var taille=clamp(Math.min(W,H)*0.036, 13, 26);
-  var ecart=lerp(1.15,0.42,e)*taille;          // les lettres se rassemblent
-  ctx.save();
-  ctx.font='600 '+taille.toFixed(1)+'px Cinzel, Georgia, serif';
-  ctx.textBaseline='alphabetic';
-  var l=0,i;
-  for(i=0;i<txt.length;i++) l+=ctx.measureText(txt[i]).width+ecart;
-  l-=ecart;
-  var x=(W-l)/2, y=H-Math.max(26, H*0.055);
-  var a=alpha*lerp(0,1,e);
-  var g=ctx.createLinearGradient(0,y-taille,0,y+taille*0.3);
-  g.addColorStop(0,'rgba(246,224,150,'+a+')');
-  g.addColorStop(0.5,'rgba(217,176,75,'+a+')');
-  g.addColorStop(1,'rgba(160,116,38,'+a+')');
-  ctx.fillStyle=g;
-  ctx.shadowColor='rgba(255,170,60,'+(0.55*a*flick)+')';
-  ctx.shadowBlur=lerp(46,16,e)*U;
-  for(i=0;i<txt.length;i++){
-    var c=txt[i], w=ctx.measureText(c).width;
-    ctx.fillText(c,x,y);
-    x+=w+ecart;
-  }
-  // filet sous le nom, qui s'ouvre depuis le centre
-  var lw=lerp(0,l*0.62,easeInOut(seg(t,T.nom[0]+0.35,T.nom[1]+0.5)));
-  if(lw>1){
-    ctx.shadowBlur=10*U;
-    var fg=ctx.createLinearGradient(W/2-lw/2,0,W/2+lw/2,0);
-    fg.addColorStop(0,'rgba(217,176,75,0)');
-    fg.addColorStop(0.5,'rgba(217,176,75,'+(0.75*a)+')');
-    fg.addColorStop(1,'rgba(217,176,75,0)');
-    ctx.strokeStyle=fg; ctx.lineWidth=1;
-    ctx.beginPath(); ctx.moveTo(W/2-lw/2,y+taille*0.62); ctx.lineTo(W/2+lw/2,y+taille*0.62); ctx.stroke();
-  }
-  ctx.restore();
-}
-
-/* ================= scène 1 : l'approche ================= */
-function aile(dir,flap,heat){
-  var sp=0.30+0.70*Math.cos(flap*0.85), lift=Math.sin(flap)*44;
-  ctx.save(); ctx.scale(dir,1);
-  var g=ctx.createLinearGradient(0,0,140,30);
-  g.addColorStop(0,   'rgba(255,'+((lerp(120,215,heat))|0)+','+((lerp(30,110,heat))|0)+',0.95)');
-  g.addColorStop(0.55,'rgba('+((lerp(230,255,heat))|0)+','+((lerp(70,175,heat))|0)+',20,0.72)');
-  g.addColorStop(1,   'rgba('+((lerp(150,255,heat))|0)+','+((lerp(25,120,heat))|0)+',10,0)');
-  ctx.fillStyle=g;
-  ctx.beginPath(); ctx.moveTo(7,-8);
-  ctx.bezierCurveTo(62*sp,-34-lift, 116*sp,-14-lift*1.15, 142*sp, 22-lift*0.55);
-  ctx.bezierCurveTo(96*sp, 12-lift*0.4, 52*sp, 26-lift*0.15, 9, 16);
-  ctx.closePath(); ctx.fill();
-  ctx.strokeStyle='rgba(255,'+((lerp(180,240,heat))|0)+',120,0.30)'; ctx.lineWidth=1.4;
-  for(var i=1;i<=4;i++){
-    var k=i/5; ctx.beginPath(); ctx.moveTo(9,4);
-    ctx.quadraticCurveTo(lerp(60,105,k)*sp, lerp(-24,4,k)-lift*0.7, lerp(96,140,k)*sp, lerp(4,22,k)-lift*0.5);
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-function drawPhenix(x,y,s,flap,alpha,heat){
-  ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
-  ctx.globalAlpha=alpha; ctx.globalCompositeOperation='lighter';
-  ctx.shadowColor='rgba(255,'+((lerp(70,180,heat))|0)+',30,'+(0.7*alpha)+')'; ctx.shadowBlur=34;
-  var gq=ctx.createLinearGradient(0,10,0,120);
-  gq.addColorStop(0,'rgba(255,'+((lerp(110,205,heat))|0)+',40,0.9)');
-  gq.addColorStop(1,'rgba('+((lerp(150,255,heat))|0)+',30,5,0)');
-  ctx.fillStyle=gq;
-  for(var i=-1;i<=1;i++){
-    var w=Math.sin(flap*0.5+i)*10;
-    ctx.beginPath(); ctx.moveTo(-5,8); ctx.lineTo(5,8);
-    ctx.quadraticCurveTo(i*26+w,70,i*40+w*1.6,118);
-    ctx.quadraticCurveTo(i*14,62,-5,8); ctx.closePath(); ctx.fill();
-  }
-  aile(-1,flap,heat); aile(1,flap,heat);
-  var gb=ctx.createRadialGradient(0,-6,2,0,4,40);
-  gb.addColorStop(0,'rgba(255,'+((lerp(200,248,heat))|0)+','+((lerp(120,205,heat))|0)+',1)');
-  gb.addColorStop(0.5,'rgba(255,'+((lerp(120,190,heat))|0)+',30,0.95)');
-  gb.addColorStop(1,'rgba('+((lerp(140,220,heat))|0)+',24,6,0.15)');
-  ctx.fillStyle=gb; ctx.beginPath(); ctx.ellipse(0,2,17,27,0,0,6.2832); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(-7,-16);
-  ctx.quadraticCurveTo(-2,-36,8,-40); ctx.quadraticCurveTo(14,-30,7,-14);
-  ctx.closePath(); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(9,-42,10,9,0.3,0,6.2832); ctx.fill();
-  ctx.strokeStyle='rgba(255,'+((lerp(150,225,heat))|0)+',60,.85)'; ctx.lineWidth=2;
-  for(var j=0;j<3;j++){
-    ctx.beginPath(); ctx.moveTo(6,-49);
-    ctx.quadraticCurveTo(-2-j*5,-62-j*3,-12-j*7,-56-j*5); ctx.stroke();
-  }
-  ctx.fillStyle='rgba(255,235,180,.95)';
-  ctx.beginPath(); ctx.moveTo(15,-41); ctx.lineTo(23,-33); ctx.lineTo(14,-35); ctx.closePath(); ctx.fill();
-  ctx.restore();
-}
-
-/* ================= scène 2 : la photo animée ================= */
-function vue(v,t,poussee){
-  var iw=imgFond.width||796, ih=imgFond.height||1159;
-  var mini=Math.max(W/iw, H/ih);                       // la photo remplit toujours le cadre
-  var s=Math.max(Math.min(W/v.spanX, H/v.spanY)*poussee, mini);
-  var w=iw*s, h=ih*s;
-  var d=reduce?0:1;
-  var x=W/2 - v.cx*w + Math.sin(t*0.31)*5*U*d;
-  var y=H*v.ay - v.cy*h + Math.cos(t*0.24)*4*U*d;
-  x=Math.min(0, Math.max(W-w, x));                     // aucun bord ne peut entrer dans le champ
-  y=Math.min(0, Math.max(H-h, y));
-  return { s:s, w:w, h:h, x:x, y:y };
-}
-function melangeVue(a,b,k){
-  return { cx:lerp(a.cx,b.cx,k), cy:lerp(a.cy,b.cy,k),
-           spanX:lerp(a.spanX,b.spanX,k), spanY:lerp(a.spanY,b.spanY,k),
-           ay:lerp(a.ay,b.ay,k) };
-}
-function nappeFeu(r,t,amp,phase,alpha,dyBase){
-  if(!imgFeu.width) return;
-  var ih=imgFeu.height, n=(W<520?84:130);
-  var sh=ih/n, sc=r.w/imgFeu.width, vent=rafale(t+phase*0.4);
-  ctx.globalAlpha=alpha;
-  for(var i=0;i<n;i++){
-    var sy=i*sh, p=sy/ih;
-    var k = p>0.87 ? 0.30 : Math.pow(clamp(1-p/0.92,0,1),1.15)+0.25;
-    var dx=( Math.sin(sy*0.048+t*3.2+phase)*8
-           + Math.sin(sy*0.017-t*1.8+phase*1.7)*15
-           + vent*13 ) * k * amp * sc * 2.2;
-    var st=1+Math.sin(sy*0.029+t*2.5+phase)*0.022*k*amp;
-    var dw=r.w*st;
-    ctx.drawImage(imgFeu, 0, sy, imgFeu.width, sh+0.7,
-                  r.x+dx+(r.w-dw)/2, r.y+p*r.h+dyBase*k*sc*2, dw, (r.h/n)+1.4);
-  }
-  ctx.globalAlpha=1;
-}
-function plan(t,alpha){
-  if(pret<2) return;
-  var k=easeInOut(seg(t,T.arret[0],T.arret[1]));
-  var v=melangeVue(VUE_A,VUE_C,k);
-  var poussee=lerp(1,1.06,seg(t,T.arret[1],T.fin[0]));
-  var r=vue(v,t,poussee);
-  var vent=rafale(t);
-  var flick=0.80+0.14*Math.sin(t*10.7)+0.08*Math.sin(t*24.1);
-
-  ctx.save();
-  ctx.globalAlpha=alpha;
-  ctx.globalCompositeOperation='source-over';
-  ctx.fillStyle='#0a0908'; ctx.fillRect(0,0,W,H);
-  ctx.drawImage(imgFond,r.x,r.y,r.w,r.h);
-  ctx.restore();
-
-  ctx.save();
-  ctx.globalCompositeOperation='lighter';
-  nappeFeu(r,t,1.0,0.0,0.90*alpha*flick,0);
-  nappeFeu(r,t,1.8,2.2,0.40*alpha,-7);
-  nappeFeu(r,t,2.6,4.6,0.22*alpha,-18);
-
-  if(!reduce && Math.random()<0.9){
-    for(var i=0;i<3;i++){
-      var bas=k>0.6;
-      braises.push({
-        x:r.x+r.w*(bas?rnd(0.30,0.66):rnd(0.25,0.75)),
-        y:r.y+r.h*(bas?rnd(0.82,0.96):rnd(0.25,0.95)),
-        vx:rnd(10,70)*U, vy:rnd(-170,-60)*U, r:rnd(0.9,2.3)*U, l:rnd(0.8,2.0)
-      });
-    }
-  }
-  for(var b=braises.length-1;b>=0;b--){
-    var e=braises[b]; e.l-=1/60;
-    if(e.l<=0||e.y<-40){ braises.splice(b,1); continue; }
-    e.vx+=(vent*55+Math.sin(e.y*0.05+t*4)*55)/60; e.vy-=12/60; e.vx*=0.995;
-    e.x+=e.vx/60; e.y+=e.vy/60;
-    var ea=clamp(e.l/1.4,0,1)*alpha;
-    ctx.strokeStyle='rgba(255,'+((lerp(120,210,ea))|0)+',70,'+(0.8*ea)+')';
-    ctx.lineWidth=e.r; ctx.lineCap='round';
-    ctx.beginPath(); ctx.moveTo(e.x,e.y); ctx.lineTo(e.x-e.vx*0.03,e.y-e.vy*0.03); ctx.stroke();
-  }
-
-  var cx=r.x+r.w*0.45, cy=r.y+r.h*(k>0.5?0.93:0.45);
-  var lg=ctx.createRadialGradient(cx+vent*22*U,cy,10,cx,cy,Math.max(W,H)*0.55);
-  lg.addColorStop(0,'rgba(255,150,50,'+(0.16*flick*alpha)+')');
-  lg.addColorStop(1,'rgba(60,10,0,0)');
-  ctx.fillStyle=lg; ctx.fillRect(0,0,W,H);
-  ctx.restore();
-
-  ctx.save(); ctx.globalAlpha=alpha;
-  var vg=ctx.createRadialGradient(W/2,H*0.5,Math.min(W,H)*0.38,W/2,H*0.5,Math.max(W,H)*0.75);
-  vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.60)');
-  ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
-  ctx.restore();
-}
-
-/* ================= boucle ================= */
-var t0=null;
-function frame(now){
-  if(t0===null) t0=now;
-  var t=(now-t0)/1000;                 // plus de %LOOP : la scène ne tourne plus en rond
-  var dt=1/60;
-  var aPhoto=seg(t,T.photo[0],T.photo[0]+0.8)*(1-seg(t,T.fin[0],T.fin[1]));
-
-  ctx.globalCompositeOperation='source-over';
-  ctx.fillStyle='rgba(5,4,3,0.30)'; ctx.fillRect(0,0,W,H);
-
-  if(aPhoto<0.995){
-    var lu=seg(t,T.lueur[0],T.lueur[1]);
-    var lueur=easeOut(lu)*(1-seg(t,T.approche[0]+1.4,T.approche[0]+3.0));
-    if(lueur>0.01){
-      ctx.globalCompositeOperation='lighter';
-      var pr=lerp(6,60,easeIn(lu))*U;
-      var gl=ctx.createRadialGradient(W/2,H*0.34,0,W/2,H*0.34,pr*4);
-      gl.addColorStop(0,'rgba(255,120,50,'+(0.55*lueur)+')');
-      gl.addColorStop(0.25,'rgba(190,30,10,'+(0.30*lueur)+')');
-      gl.addColorStop(1,'rgba(80,0,0,0)');
-      ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(W/2,H*0.34,pr*4,0,6.2832); ctx.fill();
-      ctx.globalCompositeOperation='source-over';
-    }
-
-    var px=W/2, py=H*0.42, ps=0, pa=0, heat=0;
-    var u=seg(t,T.approche[0],T.approche[1]);
-    if(t>=T.approche[0] && t<T.ruee[0]){
-      var d=Math.pow(u,2.7);
-      ps=lerp(0.05,1.0,d)*U;
-      py=lerp(H*0.34,H*0.44,easeInOut(u));
-      px=W/2+Math.sin(t*0.9)*26*U*(1-d*0.7);
-      pa=seg(t,T.approche[0]+0.2,T.approche[0]+2.2);
-      heat=d;
-    } else if(t>=T.ruee[0] && t<T.ruee[1]+0.4){
-      var rr=seg(t,T.ruee[0],T.ruee[1]);
-      ps=lerp(1.0,2.6,easeIn(rr))*U;
-      py=H*0.44; px=W/2; heat=1;
-      pa=1-easeIn(seg(t,T.ruee[0]+0.25,T.ruee[1]));
-    }
-    var flap=t*2.9*(reduce?0:1);
-
-    if(pa>0.05 && ps>0.10*U && !reduce && Math.cos(flap)<-0.55 && Math.random()<0.85){
-      for(var i=0;i<3;i++){
-        var dir=Math.random()<0.5?-1:1;
-        sparks.push({x:px+dir*rnd(90,140)*ps*0.35, y:py+rnd(-10,20)*ps,
-                     vx:rnd(-18,18)*ps, vy:rnd(-30,-6)*ps,
-                     r:rnd(0.8,2.2)*ps*2.2, l:rnd(0.7,1.5), m:1.5, h:heat});
-      }
-    }
-    ctx.globalCompositeOperation='lighter';
-    for(var q=sparks.length-1;q>=0;q--){
-      var e2=sparks[q]; e2.l-=dt;
-      if(e2.l<=0){sparks.splice(q,1); continue;}
-      e2.x+=e2.vx*dt; e2.y+=e2.vy*dt; e2.vy-=26*dt; e2.vx*=0.995;
-      var ea2=e2.l/e2.m;
-      ctx.fillStyle='rgba(255,'+((lerp(140,220,e2.h))|0)+','+((lerp(50,130,e2.h))|0)+','+(0.85*ea2)+')';
-      ctx.beginPath(); ctx.arc(e2.x,e2.y,Math.max(0.2,e2.r*ea2),0,6.2832); ctx.fill();
-    }
-    ctx.globalCompositeOperation='source-over';
-    if(pa>0.01 && ps>0.005) drawPhenix(px,py,ps,flap,pa,heat);
-  }
-
-  if(aPhoto>0.001) plan(t,aPhoto);
-
-  var fl=Math.sin(seg(t,T.flash[0],T.flash[1])*Math.PI);
-  if(fl>0.002){
-    ctx.globalCompositeOperation='lighter';
-    ctx.fillStyle='rgba(255,190,90,'+(0.72*fl*fl)+')';
-    ctx.fillRect(0,0,W,H);
-    ctx.globalCompositeOperation='source-over';
-  }
-
-  if(t<1.0) criFait=false;
-  if(!criFait && t>=CRI){ criFait=true; cri(); }
-
-  nom(t, seg(t,T.nom[0],T.nom[0]+0.5)*(1-seg(t,T.fin[0],T.fin[1]-0.4)),
-      0.8+0.2*Math.sin(t*9.3));
-
-  raf=requestAnimationFrame(frameCine);
-}
-/* ═══ LA PORTE : la seule chose que la capsule expose au jeu ═══
-   La scène boucle sur 23,8 s. On en joue l'arc entier sauf la toute fin :
-     1,3s lueur · 3s approche · 8,8s ruée · 9s cri+flash · 9,2s le phœnix · 9,35s son nom
-     10,8s -> 15,4s la caméra descend sur les cauris · puis ~3 s dessus (5 s était trop long).
-   Couper à 11,5 s (comme au début) tranchait EN PLEIN mouvement de caméra :
-   le joueur ne voyait jamais les cauris enflammés, qui sont le cœur de l'image. */
-var FIN_CINE = 18.3, raf=0, fondu=false, hote=null, fini_cb=null;
-function arreter(){
-  if(raf){ cancelAnimationFrame(raf); raf=0; }
-  window.removeEventListener('resize', resize);
-  if(hote){ hote.remove(); hote=null; }
-  cv=null; ctx=null;
-  // Pas de queue de réverbération sur la scène suivante.
-  if(sceneBus){try{sceneBus.gain.setValueAtTime(0,AC.currentTime);sceneBus.disconnect();}catch(e){}}
-  if(AC){try{AC.close().catch(()=>{});}catch(e){}}
-  AC=null; reverb=null; bruit=null; sceneBus=null;
-  var cb=fini_cb; fini_cb=null;
-  if(cb) cb();
-}
-function frameCine(now){
-  if(t0===null) t0=now;
-  var t=(now-t0)/1000;
-  if(t>=FIN_CINE){ arreter(); return; }
-  if(t>=FIN_CINE-0.7 && !fondu && hote){ fondu=true; hote.classList.add('sortie'); }
-  frame(now);
-}
-function jouer(cb){
-  stopAmbient();
-  fini_cb = cb || null;
-  hote=document.createElement('div'); hote.id='cinephenix';
-  cv=document.createElement('canvas'); cv.id='scene';
-  hote.appendChild(cv); document.body.appendChild(hote);
-  ctx=cv.getContext('2d');
-  t0=null; criFait=false; fondu=false; sparks.length=0;
-  resize();
-  window.addEventListener('resize', resize, {passive:true});
-  try{ ouvrirSon(); }catch(e){}
-  requestAnimationFrame(function bootCine(n){ raf=requestAnimationFrame(frameCine); });
-}
-return { jouer: jouer };
-})();
-
-
-/* La question ne vient QUE si tu perds, et seulement sur le pilier qui a lâché */
-function pilierDeLaQuestion(win){
-  if(win || enLigne()) return null;
-  const tot=P.reduce((s,p)=>s+(bilanPiliers[p]||0),0);
-  if(tot<=0) return null;                                   // pas de bilan (duel) -> rien
-  const p=P.slice().sort((a,b)=>(bilanPiliers[a]||0)-(bilanPiliers[b]||0))[0];
-  if(!p || !QUESTIONS[p]) return null;
-  const a=_repArr(p);
-  for(let i=0;i<QUESTIONS[p].length;i++){
-    if(a[i]) continue;                                      // déjà posée : jamais reposée
-    if(i>0){                                                // le Phénix ne revient pas tout de suite
-      const prec=a[i-1]; if(!prec) return null;
-      if((PROFIL.parties||0)-(prec.n||0) < ECART_QUESTION) return null;
-    }
-    return {p:p, i:i};
-  }
-  /* Toutes posées ? Elles ne meurent plus. Après une longue absence, la plus ancienne revient —
-     et c'est là que le miroir devient intéressant : il pourra confronter ta parole d'alors à
-     celle d'aujourd'hui, et les deux à ton jeu. Sans ce retour, le questionnaire s'épuisait en
-     une dizaine de parties et le Phœnix revenait à vide, sans plus rien à demander. */
-  let vieux=-1, plusVieux=-1;
-  for(let i=0;i<QUESTIONS[p].length;i++){
-    const o=a[i]; if(!o || !o.k || o.k==="—") continue;      // l'esquive reste un droit définitif
-    const age=(PROFIL.parties||0)-(o.n||0);
-    if(age>=RETOUR_QUESTION && age>plusVieux){ plusVieux=age; vieux=i; }
-  }
-  if(vieux>=0) return {p:p, i:vieux, retour:true};
-  return null;
-}
-/* ── La Révélation des Coris : déclenchement après le tableau de résultats final ──
-   1ère victoire du jour, puis toutes les 3 victoires. N'interfère pas avec le reste
-   du jeu : la scène entière du grand Phénix précède la carte et le formulaire. */
-function corisShouldTrigger(){
-  try{
-    var d=new Date();
-    var key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-    var last=localStorage.getItem('coris_last_daily');
-    if(last!==key){ localStorage.setItem('coris_last_daily', key); return true; }   // 1ère victoire du jour
-    var v=(typeof PROFIL==='object' && PROFIL && PROFIL.victoires)||0;
-    if(v>0 && v%3===0) return true;                                                // toutes les 3 victoires
-    return false;
-  }catch(e){ return false; }
-}
-let corisApresRetour = null;
-let corisEnCours = false;
-function lancerRevelationPhenix(apresRetour){
-  if(corisEnCours || document.getElementById('cinephenix') || document.getElementById('corisOverlay')?.classList.contains('on')) return;
-  corisEnCours = true;
-  stopAmbient();
-  corisApresRetour = typeof apresRetour==='function' ? apresRetour : null;
-  try{ taire(); }catch(e){}
-  const suite = ()=>{ corisEnCours = false; ouvrirCoris(); };
-  // Respecter le réglage système de réduction des animations, comme pour le Miroir.
-  if(_animOff()) suite();
-  else CINE_PHENIX.jouer(suite);
-}
-function ouvrirCoris(){
-  var ov=document.getElementById('corisOverlay'), fr=document.getElementById('corisFrame');
-  if(!ov||!fr||ov.classList.contains('on')) return;
-  stopAmbient();
-  try{ if(typeof taire==='function') taire(); }catch(e){}   // couper la voix du jeu
-  fr.src='./la-revelation-des-coris.html';
-  ov.classList.add('on');
-}
-// La Révélation (dans le cadre) a son propre bouton « Retour au jeu » : quand il est touché, on ferme le cadre.
-window.addEventListener('message', function(e){
-  if(!e || !e.data || typeof e.data.coris === 'undefined') return;
-  if(e.data.coris === 'retour'){ try{ fermerCoris(); }catch(e2){} }
-});
-function fermerCoris(){
-  var ov=document.getElementById('corisOverlay'), fr=document.getElementById('corisFrame');
-  if(ov) ov.classList.remove('on');
-  if(fr) fr.src='about:blank';                              // stoppe l'audio et l'animation
-  const suite=corisApresRetour; corisApresRetour=null;
-  if(suite) suite();                                        // le Miroir conserve sa lecture originale
 }
 function majFinMatch(win, histo){
   effacerPartie();          // le match est joué : plus rien à reprendre
@@ -4590,16 +3517,10 @@ function majFinMatch(win, histo){
   const apres = niveauInfo(STATS.xp);
   const levelUp = apres.lvl > avant.lvl;
   sauverStats();
-  if(!enLigne()) majProfil(win);   // le Miroir se nourrit du SOLO uniquement
+  if(!enLigne()) majProfil(win);   // statistiques du solo
   TDB.envoyer({ mode: enLigne() ? 'duel' : MODE, score: pilierFaible(T,1),
                 total: P.reduce((s,p)=>s+T[p][1],0), gagne: win,
                 duree: Math.round((Date.now()-_tDebut)/1000), jour: defiKey() });
-  /* EN DUEL, RIEN DE TOUT CELA NE VIENT. majFinMatch() est partagée avec le solo
-     (afficherFinDuel l'appelle aussi) : sans ces gardes, la Révélation, la question du
-     Phénix et le Miroir s'ouvraient au nez des deux joueurs en pleine partie en ligne.
-     Ces trois écrans sont des moments intimes — ils n'ont pas leur place à deux. */
-  const _solo = !enLigne();
-  let corisNow=false; try{ corisNow = !!(win && _solo && corisShouldTrigger()); }catch(e){ corisNow=false; }
   const finEl=document.getElementById('fin');
   finEl.classList.remove('epicwin','epicloss'); finEl.classList.add(win?'epicwin':'epicloss');
   document.getElementById('findetail').innerHTML = panneauProgression(histo) + panneauXP(gain, avant, apres, levelUp) + lectureFinale(win);
@@ -4608,28 +3529,11 @@ function majFinMatch(win, histo){
   if(win){ confetti(120); flash('#f2d98a'); buzz([20,40,20,60]); setTimeout(()=>confetti(70),480); setTimeout(()=>confetti(50),980); }
   else { lightning(); buzz(60); }
   if(levelUp){ setTimeout(()=>{ confetti(90); flash('#e6ce7a'); try{sWin();}catch(e){} }, 1200); }
-  const qp = (corisNow || !_solo) ? null : pilierDeLaQuestion(win);   // à son heure, la Révélation prime : le Phénix attend ce tour
   setTimeout(()=>{
-    if(!ecranOuvert('fin')) return;                 // l'écran a été fermé entre-temps : on se tait
-    if(corisNow){ lancerRevelationPhenix(); return; }  // grand Phénix, carte, puis formulaire, sans clic
-    // Le Phénix est rare : quand il parle, il ne rivalise pas avec la lecture des piliers
-    /* LES QUESTIONS D'ABORD. Le joueur en répond plusieurs, le miroir accumule.
-       pilierDeLaQuestion() les épuise tout seul : une question par pilier faible, jamais
-       reposée, et ECART_QUESTION parties entre deux du même pilier. Quand il n'en reste
-       aucune à poser, le miroir a ce qu'il lui faut — et LE RÔLE DU PHŒNIX EST DE L'OUVRIR.
-       C'est tout. Il n'interroge pas, il ne double pas la question : il ouvre le miroir. */
-    if(qp){ ouvrirQuestion(qp.p, qp.i); return; }
-
-    if(!win && _solo && miroirMur()){   // le Phénix du Miroir ne vient JAMAIS après une victoire — seulement sur une défaite, et jamais en duel
-      /* _animOff() et NON _reduit() : le mode léger allège le Phœnix (simple résolution)
-         mais ne le supprime pas. Il sert à tenir 40 min de jeu, pas à sacrifier les 20 s
-         qui comptent le plus. Seul le joueur peut y renoncer, via son réglage système. */
-      lancerRevelationPhenix(function(){ ouvrirMiroir(true); });
-      return;
-    }
+    if(!ecranOuvert('fin')) return;
     if(_lectureTxt){ parle(_lectureTxt); majLireBtn(); }
     else annonceFinMatch(win, levelUp?apres.titre:null);
-  }, corisNow ? 1100 : (qp ? 1600 : 900));
+  }, 900);
 }
 let JEU='solo';                       // 'solo' | 'net'
 const NET={ role:null, aQui:null, connected:false, sendRaw:null, peer:null, conn:null, dernier:null, vu:0, pouls:null, code:null, enPartie:false, reprise:false };
@@ -4889,7 +3793,7 @@ function grilleMainStable(){
    Sans marqueur visible, ni le joueur ni le testeur ne savent ce qu'ils jouent, et le
    développeur ne peut pas le lire sur une capture. On a perdu une journée à s'en douter.
    À bumper AVEC le CACHE de sw.js — les deux doivent toujours dire la même chose. */
-const BUILD_TAG = "v275";
+const BUILD_TAG = "v276";
 
 const CLE_LITE = "eq_lite";
 let liteOn = false;
@@ -5621,10 +4525,7 @@ function tutoNav(d){
   tutoI+=d; majTuto();
 }
 function fermerTuto(){ taire(); document.getElementById("tuto").classList.remove("on"); if(tutoRetour==="niveau") ouvrirNiveau(); else if(tutoRetour==="splash") ouvrirSplash(); }
-/* Le seuil est écrit dans le texte : on le synchronise sur la constante,
-   sinon le mode d'emploi mentira le jour où tu changeras SEUIL_MIROIR. */
-function majSeuilAide(){
-  document.querySelectorAll('.mem-seuil').forEach(e=>{ e.textContent = SEUIL_MIROIR; });
+function majVersionAide(){
   const b=document.getElementById('memBuild'); if(b) b.textContent = BUILD_TAG;
 }
 function ouvrirAide(){ ac(); ouvrirModemploi('jeu'); }
@@ -5659,8 +4560,7 @@ function majGuideVisuels(){
 }
 function ouvrirModemploi(from){
   majGuideVisuels();
-  majSeuilAide();          // 3 portes mènent ici : la synchro est dedans, pas devant
-  majEffaceAide();         // le bouton d'effacement vit ici maintenant
+  majVersionAide();
   ac();
   memRetour = from || (document.getElementById('niveau').classList.contains('on') ? 'niveau' : 'splash');
   fermerOverlays();
@@ -5743,8 +4643,7 @@ function terminerDefi(){
                 duree: Math.round((Date.now()-_tDebut)/1000), jour:key });
   if(gagne){ sWin(); if(record){ confetti(90); flash('#f2d98a'); buzz([20,40,20]); } } else sLose();
 }
-/* Partager le jeu. Il a remplacé la porte 🪞 : le miroir ne s'ouvre plus que par le Phœnix,
-   et c'est ce qui rend sa promesse tenable — personne ne peut plus l'ouvrir à vide. */
+/* Partager le jeu. */
 function partagerJeu(){
   try{ ac(); }catch(e){}
   const txt = `⚖️ LES QUATRE PILIERS\n`
@@ -5808,14 +4707,12 @@ function ecranOuvert(id){ const e=document.getElementById(id); return !!(e && e.
 function parleSurEcran(id, txt){ if(!ecranOuvert(id)) return; parle(txt); try{ majLireBtn(); }catch(e){} }
 /* Fermer une fenêtre fait taire la voix : elle ne lit que ce qui est à l'écran. */
 function taire(){
-  _qSeq=null;
-  document.querySelectorAll('#qRep .q-btn').forEach(b=>b.classList.remove('lu','attend'));
   try{ speechSynthesis.cancel(); }catch(e){}
   try{ majLireBtn(); }catch(e){}
 }
 function fermerOverlays(){
   taire();
-  ["tuto","niveau","fin","splash","miroir","modemploi","qphenix","reglages"].forEach(id=>{const e=document.getElementById(id); if(e) e.classList.remove("on");});
+  ["tuto","niveau","fin","splash","modemploi","reglages"].forEach(id=>{const e=document.getElementById(id); if(e) e.classList.remove("on");});
 }
 /* Une partie suspendue ? Le bouton n'apparaît que s'il y a vraiment quelque chose à reprendre. */
 function poserReprise(){
@@ -5844,404 +4741,6 @@ function ouvrirSplash(){
   document.getElementById("splash").classList.add("on");
 }
 function depuisSplash(){ ac(); ouvrirNiveau(); }
-/* ── Le Miroir ── */
-const MIR_ANGLE = {
-  "Spiritualité":"Tu cherches rarement le sens et le recul — comme si t'arrêter te faisait peur.",
-  "Amour":"Tu passes souvent les liens après le reste — les autres attendent ton attention.",
-  "Santé":"Ton corps est le premier que tu sacrifies quand ça presse.",
-  "Argent":"Tu délaisses volontiers le matériel — noble, mais tes fondations en pâtissent."
-};
-const MIR_REFUGE = {
-  "Spiritualité":"c'est dans l'intériorité que tu puises ta force.",
-  "Amour":"tu bâtis d'abord par le cœur et les liens.",
-  "Santé":"tu ancres tout dans la vitalité et le corps.",
-  "Argent":"tu cherches d'abord la sécurité et les moyens."
-};
-let miroirRetour='splash';
-/* demanderMiroir() a été retiré avec les boutons 🪞 : le miroir ne s'ouvre QUE par le Phœnix,
-   quand il a vraiment quelque chose à révéler. C'est ce qui rend tenable sa promesse
-   « il te révélera tout ce qu'il sait de toi » — on ne peut plus l'ouvrir à vide. */
-
-/* Le miroir n'est lisible qu'UNE FOIS après que le Phœnix l'a ouvert. Cette lecture dépensée,
-   la porte 🪞 mène à l'écran muet — qui garde le décompte et « Effacer ce que j'ai confié »,
-   donc rien n'est perdu — jusqu'au retour du Phœnix. */
-function miroirLisible(){ return PROFIL.miroirLe!=null && !PROFIL.miroirLu; }
-function ouvrirMiroir(auto){
-  ac();
-  if(auto){
-    /* Le Phœnix révèle : il laisse UNE lecture en réserve et règle le compteur — ICI,
-       une seule fois. (Avant, reglerLeCompteur() tournait à chaque fermeture : le joueur
-       était puni de relire, chaque relecture repoussait le Phœnix suivant.) */
-    PROFIL.miroirLe = (PROFIL.parties||0); PROFIL.miroirLu = false; sauverProfil();
-    reglerLeCompteur();
-  }
-  let _consomme = false;
-  if(!auto){                                  // ouverture normale : on vient du menu
-    miroirRetour = document.getElementById('niveau').classList.contains('on') ? 'niveau' : 'splash';
-    fermerOverlays();
-    _consomme = miroirLisible();              // c'est LA lecture : elle sera dépensée
-  }
-  document.getElementById("miroir").classList.toggle('auto', !!auto);   // auto = par-dessus l'écran de fin
-  const body=document.getElementById("miroirBody");
-  // Le miroir ne parle pas avant d'avoir assez vu : mieux vaut se taire que dire n'importe quoi.
-  if(PROFIL.parties < SEUIL_MIROIR || !miroirLisible()){
-    const paroles = P.map(p=>laParole(p)).filter(Boolean);
-    const reste = prochainMiroir();            // la même source que le Phénix
-    const aDitQqch = paroles.length > 0;              // une esquive n'est pas une parole
-    const aEfface  = P.some(p=>_repArr(p).length);     // mais elle laisse une trace à effacer
-    const pl = reste>1 ? 's' : '';
-    const nb = PROFIL.parties||0;
-    // Le joueur compte en MANCHES, le miroir en PARTIES : afficher le déjà-joué le recale.
-    const compte = `<span class="mir-compte">Tu as joué <b>${nb}</b> partie${nb>1?'s':''} — un match complet chacune.</span><br>`;
-    const tete = aDitQqch
-      ? `<b>Le miroir a entendu.</b><br>Il attend d'en voir assez pour te répondre.<br>`
-      : `<b>Le miroir est muet.</b><br>Il lui faut ${SEUIL_MIROIR} parties pour te voir.<br>`;
-    body.innerHTML=`<p class="mir-empty"><span class="mm-emb">🪞</span><br>${tete}${compte}
-      Encore <b>${reste} partie${pl}</b>.</p>`
-      + (aEfface ? `<button class="conf-oubli" onclick="effacerConfidences()">Effacer ce que j'ai confié</button>` : '');
-    _lectureTxt = (aDitQqch
-      ? `Le miroir a entendu. Il attend d'en voir assez pour te répondre.`
-      : `Le miroir est muet. Il lui faut ${SEUIL_MIROIR} parties pour te voir.`)
-      + ` Tu as joué ${nb} partie${nb>1?'s':''}. Encore ${reste} partie${pl}.`;
-    document.getElementById("miroir").classList.add("on");
-    setTimeout(()=>{ parleSurEcran('miroir', _lectureTxt); }, 450);
-    return;
-  }
-  const _am = P.slice().sort((a,b)=> (PROFIL.neglige[b]-PROFIL.neglige[a]) || (PROFIL.tot[a]-PROFIL.tot[b]))[0];
-  const _rf = P.slice().sort((a,b)=> (PROFIL.fort[b]-PROFIL.fort[a]) || (PROFIL.tot[b]-PROFIL.tot[a]))[0];
-  const angleMort = penteNette(PROFIL.neglige, _am) ? _am : null;   // null = le miroir ne voit rien de net
-  const refuge    = penteNette(PROFIL.fort, _rf)    ? _rf : null;
-  const triTot = P.slice().sort((a,b)=>PROFIL.tot[b]-PROFIL.tot[a]);
-  const ax = axeNet(triTot) ? AXE_L[ck(triTot[0],triTot[1])] : null;   // sinon : rien de net à déclarer
-  const maxTot=Math.max(...P.map(p=>PROFIL.tot[p]))||1;
-  const barres = P.map(p=>`<div class="mir-row">
-      <span class="mir-emb">${embImg(p,20)}</span>
-      <span class="mir-lbl">${p}</span>
-      <span class="mir-bar"><i style="width:${Math.round(PROFIL.tot[p]/maxTot*100)}%;background:linear-gradient(90deg,${ORB[p]},#fff6)"></i></span>
-    </div>`).join('');
-  const negF = angleMort ? PROFIL.neglige[angleMort] : 0;
-  // Ce que le miroir peut honnêtement dire, selon ce qu'il voit vraiment
-  // Sans pente, ne pas s'arrêter à « rien à dire » : montrer OÙ ça penche et CE QU'IL MANQUE.
-  // Le texte évolue alors à chaque partie, et le joueur apprend comment le miroir pense.
-  const _reqP = penteRequise(), _nP = _am ? (PROFIL.neglige[_am]||0) : 0;
-  const ligneAngle = angleMort
-    ? `<p>Ton <b>angle mort</b> : ${embImg(angleMort,15)} <b>${angleMort}</b> — laissé pour compte <b>${negF}</b> fois sur ${PROFIL.parties}. ${MIR_ANGLE[angleMort]}</p>`
-    : `<p>Le miroir ne voit <b>aucune pente</b> nette en toi : tes quatre piliers se valent.</p>`
-      + (_nP>0 ? `<p class="mir-proche">${embImg(_am,14)} <b>${_am}</b> penche le plus — <b>${_nP}</b> fois sur ${PROFIL.parties}.<br>
-          Il en faudrait <b>${_reqP}</b> pour qu'il tranche.</p>` : '');
-  const ligneRefuge = refuge
-    ? `<p>Ton <b>refuge</b> : ${embImg(refuge,15)} <b>${refuge}</b> — ${MIR_REFUGE[refuge]}</p>`
-    : '';
-  const ligneDefi = angleMort
-    ? `<p style="color:var(--goldL)">Ton défi : oser nourrir ${embImg(angleMort,15)} <b>${angleMort}</b>, là où tu détournes les yeux.</p>`
-    : `<p style="color:var(--goldL)">Il n'a rien à te reprocher. C'est rare.</p>`;
-  body.innerHTML = `
-    <div class="mir-stat">${PROFIL.parties} partie${PROFIL.parties>1?'s':''} · ${PROFIL.victoires} victoire${PROFIL.victoires>1?'s':''}</div>
-    <div class="mir-cap">Où va ton énergie, au fil des parties</div>
-    <div class="mir-bars">${barres}</div>
-    <div class="lecture">
-      <button class="lire-btn mir-lire" onclick="toggleLecture()" title="Lire / arrêter">🔊</button>
-      <div class="lec-h">✦ Ce que ton jeu dit de toi ✦</div>
-      ${ligneAngle}
-      ${ligneRefuge}
-      ${ax
-        ? `<p>Ton âme penche vers l'axe ${embImg(triTot[0],15)}${embImg(triTot[1],15)} <b>${ax.t}</b> — ${ax.r}</p>`
-        : (PROFIL.parties>=SEUIL_MIROIR
-            ? `<p>Aucun axe ne se dessine encore : tes deux piliers de tête se tiennent de trop près. Un axe, ça se mérite.</p>` : '')}
-      ${ligneDefi}
-    </div>` + blocConfidences(angleMort, refuge);
-  // texte parlé (sans balises)
-  let mt = `Le reflet de ton jeu. ${PROFIL.parties} parties, ${PROFIL.victoires} victoire${PROFIL.victoires>1?'s':''}. `;
-  mt += angleMort
-    ? `Ton angle mort : ${angleMort}, laissé pour compte ${negF} fois sur ${PROFIL.parties}. ${MIR_ANGLE[angleMort]} `
-    : `Le miroir ne voit aucune pente nette en toi : tes quatre piliers se valent. `
-      + (_nP>0 ? `${_am} penche le plus, ${_nP} fois sur ${PROFIL.parties}. Il en faudrait ${_reqP} pour qu'il tranche. ` : '');
-  if(refuge) mt += `Ton refuge : ${refuge}. ${MIR_REFUGE[refuge]} `;
-  if(ax) mt += `Ton âme penche vers l'axe ${ax.t}. ${ax.r} `;
-  else if(PROFIL.parties>=SEUIL_MIROIR) mt += `Aucun axe ne se dessine encore : tes deux piliers de tête se tiennent de trop près. Un axe, ça se mérite. `;
-  mt += angleMort
-    ? `Ton défi : oser nourrir ${angleMort}, là où tu détournes les yeux.`
-    : `Il n'a rien à te reprocher. C'est rare.`;
-  // A-t-il livré un reflet (et non une attente) ? Si oui, sa fermeture remettra le compteur à zéro.
-  _miroirAParle = P.some(p=>{ const g=_regardMiroir(p, angleMort, refuge); return g && !g.attend; });
-  mt += texteConfidences(angleMort, refuge);
-  _lectureTxt = mt;
-  document.getElementById("miroir").classList.add("on");
-  /* LA LECTURE EST DÉPENSÉE. Le verdict est affiché : le jeton est consommé, et le miroir
-     redeviendra muet dès la prochaine ouverture — jusqu'à ce que le Phœnix revienne. */
-  if(_consomme){ PROFIL.miroirLu = true; sauverProfil(); }
-  // La carte met 2,6 s à monter du flou. La voix ne doit pas parler pendant qu'on ne peut pas lire.
-  setTimeout(()=>{ parleSurEcran('miroir', mt); }, auto ? 1900 : 450);
-}
-function fermerMiroir(){
-  const el=document.getElementById("miroir");
-  const auto=el.classList.contains('auto');
-  el.classList.remove("on","auto");
-  taire();
-  _miroirAParle=false;   // le compteur est réglé à l'OUVERTURE par le Phœnix, pas ici
-  if(auto) return;                                                // l'écran de fin est resté dessous
-  if(miroirRetour==='niveau') ouvrirNiveau(); else ouvrirSplash();
-}
-/* ══════════ LE MIROIR ══════════
-   Il ne confirme pas : il met la parole et le jeu côte à côte, et se tait.
-   Ce qui frappe n'est jamais la cohérence — c'est l'écart. */
-function _confiees(){ return P.filter(p=>{ const r=laParole(p); return r && _laReponse(p,r.i,r.k); }); }
-function _regardMiroir(p, angleMort, refuge){
-  const r=laParole(p); if(!r) return null;
-  const rep=_laReponse(p, r.i, r.k); if(!rep) return null;
-  /* PENDANT LA FENÊTRE, on compte depuis LA PAROLE (o.n) : le miroir vient de parler, il doit
-     redire la même chose si on le rouvre — sinon la fenêtre est vide, puisque reglerLeCompteur()
-     vient justement de redater o.vu. HORS FENÊTRE, on compte depuis SA DERNIÈRE VISITE (o.vu) :
-     il se tait jusqu'à ce qu'il ait de nouveau assez vu. */
-  const _o=_repArr(p)[r.i];
-  const vues = miroirLisible() ? ((PROFIL.parties||0)-(r.n||0))
-                               : (_o ? _depuisMiroir(_o) : ((PROFIL.parties||0)-(r.n||0)));
-  if(vues < SEUIL_MIROIR) return {attend:true, reste:SEUIL_MIROIR-vues};
-  /* Le regard du miroir avait TROIS états : angle mort, refuge, et « mitigé » pour tout le reste.
-     Avec 4 piliers, deux tombaient TOUJOURS dans « mitigé » -> « ne tranche pas encore ».
-     Et quand aucune pente n'atteint le seuil, angleMort est null : les QUATRE s'y retrouvent.
-     Le miroir se taisait donc dans la moitié à la totalité des cas. On lui donne les chiffres :
-     le taux d'abandon réel comparé au hasard (25 %), et le rang du pilier parmi les quatre. */
-  const N = PROFIL.parties||0;
-  const neg = PROFIL.neglige[p]||0;
-  const part = N ? neg/N : 0;                                    // sa part d'abandons
-  const rang = P.slice().sort((a,b)=>(PROFIL.tot[b]||0)-(PROFIL.tot[a]||0)).indexOf(p)+1;
-  const fort = PROFIL.fort[p]||0;
-  const fait = (p===angleMort) ? "delaisse"
-             : (p===refuge)    ? "nourri"
-             : (part >= 0.34)  ? "penche"      // nettement au-dessus du hasard, sans trancher
-             : (rang <= 2)     ? "porte"       // parmi ses deux piliers les plus hauts
-             : "mitige";                       // vraiment sans relief
-  /* LA MÉMOIRE. Si le joueur a déjà répondu à cette question il y a longtemps, on peut
-     confronter TROIS choses : ce qu'il disait, ce qu'il dit, et ce que son jeu a fait entre
-     les deux. C'est là que le miroir cesse de juger pour devenir témoin. */
-  let hier=null;
-  const arr=_repArr(p), o=arr[r.i];
-  if(o && o.h && o.h.length){
-    const av=o.h[o.h.length-1];                              // la parole juste avant
-    const repAv=_laReponse(p, r.i, av.k);
-    const dAv=(r.n||0)-(av.n||0);                            // parties entre les deux paroles
-    const dDep=N-(r.n||0);                                   // parties depuis la nouvelle
-    if(repAv && av.k!==r.k && dAv>=2 && dDep>=2){
-      const negAv=(av.neg||0), negAlors=(o.neg||0);
-      // repAv.t = LE BOUTON QU'IL A TOUCHÉ, à la première personne : « Je me néglige ».
-      // Le citer vaut mieux que le paraphraser — et ça évite « tu disais que tu te négliges ».
-      hier={ mot:repAv.m, txt:repAv.t, dit:repAv.d, ilya:N-(av.n||0),
-             avant:{n:dAv, neg:negAlors-negAv},              // son jeu AVANT qu'il change d'avis
-             depuis:{n:dDep, neg:neg-negAlors} };            // son jeu DEPUIS
-    }
-  }
-  /* LE SACRIFICE. Le joueur a nommé un AUTRE pilier comme passant avant celui-ci.
-     Le miroir va donc voir dans les données de CE pilier-là si l'échange a réellement eu lieu.
-     C'est la seule question dont la réponse envoie le miroir ailleurs que là où on l'interroge. */
-  let sacr=null;
-  if(rep.c && P.includes(rep.c) && N>0){
-    const c=rep.c;
-    sacr={ cible:c,
-           partSac: part,                                   // ce pilier-ci tombe-t-il vraiment ?
-           partCib: (PROFIL.neglige[c]||0)/N,               // et celui pour qui il tombe ?
-           fortCib: (PROFIL.fort[c]||0)/N,
-           negCib:  PROFIL.neglige[c]||0,
-           fCib:    PROFIL.fort[c]||0 };
-  }
-  return {attend:false, dit:rep.d, fait, mot:rep.m, txt:rep.t, qi:r.i, neg, parties:N, part, rang, fort, requis:penteRequise(), hier, sacr, gliss:_glissement(p)};
-}
-/* Les quatre visages du reflet */
-function _quePhrase(m){ return `${/^[aeiouâêîôûéèàïüœ]/i.test(m) ? "qu'" : "que "}${m}`; }
-function _texteMiroir(p, g){
-  const em=embImg(p,14), n=g.neg, N=g.parties;
-  const ouvre = `Tu dis ${_quePhrase(g.mot)}.`;
-
-  /* ══ LE TÉMOIN ══ Le joueur a changé d'avis. Le miroir ne juge pas : il cite le joueur
-     à lui-même, et met son jeu à côté. C'est le seul visage qui ne peut jamais se répéter,
-     parce qu'il se nourrit de ce qui a changé — et ce qui change ne s'épuise pas. */
-  if(g.hier){
-    const h=g.hier;
-    const pcA = h.avant.n ? Math.round(100*h.avant.neg/h.avant.n) : 0;
-    const pcD = h.depuis.n ? Math.round(100*h.depuis.neg/h.depuis.n) : 0;
-    const ecart = pcA - pcD;
-    const _mien = k => { const q=(QUESTIONS[p]||[])[g.qi]; return k; };
-    const ouvreH = `Il y a <b>${h.ilya}</b> parties, tu répondais&nbsp;: <i>«&nbsp;${h.txt}&nbsp;»</i>.<br>`
-                 + `Aujourd'hui&nbsp;: <i>«&nbsp;${g.txt}&nbsp;»</i>.`;
-    const chiffres = `Avant, ${em} <b>${p}</b> tombait au plus bas <b>${h.avant.neg}</b> fois sur ${h.avant.n}. Depuis, <b>${h.depuis.neg}</b> fois sur ${h.depuis.n}.`;
-    if(ecart >= 20 && h.dit==="retrait" && g.dit==="soin")     // il a dit mieux, et son jeu a suivi
-      return [ouvreH, chiffres + ` <b>${pcA}&nbsp;%</b>, puis <b>${pcD}&nbsp;%</b>.`,
-              `Ton jeu t'a suivi. Quelque chose a bougé — le miroir l'a vu avant toi.`];
-    if(ecart <= -20 && h.dit==="soin" && g.dit==="retrait")    // il a dit pire, et son jeu aussi
-      return [ouvreH, chiffres + ` <b>${pcA}&nbsp;%</b>, puis <b>${pcD}&nbsp;%</b>.`,
-              `Tu n'as pas seulement changé d'avis. Ta main l'avait déjà fait.`];
-    if(h.dit==="retrait" && g.dit==="soin" && Math.abs(ecart) < 12)   // il dit mieux, son jeu non
-      return [ouvreH, chiffres + ` Rien n'a changé : <b>${pcA}&nbsp;%</b>, puis <b>${pcD}&nbsp;%</b>.`,
-              `Tu as changé d'avis. Pas de vie. Le miroir attend la suite.`];
-    return [ouvreH, chiffres,
-            `Ta parole a bougé. Ton jeu, lui, raconte sa propre histoire.`];
-  }
-
-  /* ══ LE GLISSEMENT ══ Le seul visage qui parle du MOUVEMENT. Deux périodes réelles,
-     séparées par le jour où le joueur a parlé. Aucune promesse sur l'avenir : le miroir
-     montre le sens, et la conclusion s'impose d'elle-même. */
-  if(g.gliss){
-    const G=g.gliss, pcA=Math.round(G.av*100), pcD=Math.round(G.ap*100);
-    if(G.sens==="glisse"){
-      const suite = G.dejaAM
-        ? `Il est devenu ton angle mort. Ce n'est pas arrivé d'un coup — le miroir a vu la pente.`
-        : `Ce n'est pas encore ton angle mort. À ce rythme-là, il le deviendra.`;
-      return [ouvre,
-        `Depuis ce jour-là, ton jeu a changé de sens : ${em} <b>${p}</b> tombait au plus bas <b>${G.negAv}</b> fois sur ${G.nAv} — <b>${pcA}&nbsp;%</b>. Depuis, <b>${G.negAp}</b> fois sur ${G.nAp} — <b>${pcD}&nbsp;%</b>.`,
-        `<b>Il glisse.</b> ${suite}`];
-    }
-    return [ouvre,
-      `Depuis ce jour-là, tu l'as relevé : ${em} <b>${p}</b> tombait au plus bas <b>${G.negAv}</b> fois sur ${G.nAv} — <b>${pcA}&nbsp;%</b>. Depuis, <b>${G.negAp}</b> fois sur ${G.nAp} — <b>${pcD}&nbsp;%</b>.`,
-      `<b>Il remonte.</b> Tu n'en as peut-être rien su. Ta main, elle, le savait.`];
-  }
-
-  /* ══ LE SACRIFICE ══ Il a avoué un échange : « X passe avant Y ». Le miroir ne le croit pas
-     sur parole — il va compter dans les deux piliers. Trois vérités possibles, et la deuxième
-     est la plus dure à lire : payer le prix sans que personne ne rende la monnaie. */
-  if(g.sacr){
-    const S=g.sacr, ec=embImg(S.cible,14);
-    const pcS=Math.round(S.partSac*100), pcC=Math.round(S.fortCib*100);
-    /* SEUILS RELATIFS AU HASARD, pas absolus. Avec 4 piliers, tomber au plus bas ou monter
-       en tête vaut 25 % par pur hasard. Exiger « 30 % » n'exigeait presque rien — et 27 %
-       passait juste dessous : le miroir se taisait avec 60 parties de données en main.
-       On demande un ÉCART NET au hasard : +40 % relatif, soit 35 %. */
-    const SEUIL_H = 0.35, PLANCHER = 0.18;
-    if(S.partSac >= SEUIL_H && S.fortCib >= SEUIL_H)    // il paie, et il reçoit
-      return [ouvre,
-        `Ton jeu le confirme, sans détour : ${em} <b>${p}</b> est tombé au plus bas <b>${n}</b> fois sur ${N}. Dans le même temps, ${ec} <b>${S.cible}</b> montait en tête <b>${S.fCib}</b> fois.`,
-        `Le marché que tu as passé, tu l'as tenu. Reste à savoir s'il te convient.`];
-    if(S.partSac >= SEUIL_H && S.partCib >= 0.30)       // il paie, et il ne reçoit RIEN
-      return [ouvre,
-        `Mais ${ec} <b>${S.cible}</b> tombe lui aussi — <b>${S.negCib}</b> fois sur ${N}. Tu laisses ${em} <b>${p}</b> au sol <b>${n}</b> fois pour lui.`,
-        `Tu paies le prix. Personne ne te rend la monnaie.`];
-    if(S.partSac < PLANCHER)                             // il dit qu'il sacrifie, son jeu dit non
-      return [ouvre,
-        `Ton jeu dit autre chose : ${em} <b>${p}</b> n'est tombé au plus bas que <b>${n}</b> fois sur ${N} — <b>${pcS}&nbsp;%</b>, moins que le hasard.`,
-        `Tu crois le sacrifier. Ta main le protège.`];
-    /* Le repli : ni marché tenu, ni marché rompu, ni sacrifice imaginaire. On ne dit pas
-       « je ne vois rien » — on dit CE QU'ON VOIT, avec l'écart au hasard. */
-    const pS=Math.round(S.partSac*100), pC=Math.round(S.fortCib*100);
-    return [ouvre,
-      `${em} <b>${p}</b> au sol <b>${pS}&nbsp;%</b> du temps · ${ec} <b>${S.cible}</b> en tête <b>${pC}&nbsp;%</b>. Le hasard en donnerait 25 de chaque.`,
-      `L'échange existe, mais il est léger. Tu paies moins cher que tu ne le crois.`];
-  }
-  if(g.fait==="penche"){                                // il penche, sans atteindre le seuil
-    const pc = Math.round(g.part*100);
-    return [ouvre,
-      `Ton jeu penche du même côté : ${em} <b>${p}</b> est tombé au plus bas <b>${n}</b> fois sur ${N} — <b>${pc}&nbsp;%</b>, quand le hasard en donnerait 25.`,
-      `Il en faudrait <b>${g.requis}</b> pour que le miroir tranche. Il n'y est pas. Pas encore.`];
-  }
-  if(g.fait==="porte"){                                 // il le porte haut sans en faire son refuge
-    return [ouvre,
-      `Ton jeu ne le dit pas si fort : ${em} <b>${p}</b> est ton <b>${g.rang===1?'premier':(g.rang===2?'deuxième':g.rang+'e')}</b> pilier sur quatre — tu l'as porté en tête <b>${g.fort}</b> fois sur ${N}.`,
-      `Tu le tiens debout sans y penser.`];
-  }
-  // « mitigé » n'arrive jamais ici : blocConfidences() les regroupe en amont (une seule
-  // phrase de clôture pour tous), sinon deux piliers plats répéteraient le même verdict.
-  if(g.fait==="mitige")
-    return [ouvre, `Ton jeu, lui, ne tranche pas encore.`, `Le miroir observe.`];
-  if(g.dit==="soin" && g.fait==="delaisse")            // ① le flagrant délit
-    return [ouvre, `Pourtant ${em} <b>${p}</b> est le pilier que tu laisses le plus souvent au sol — <b>${n}</b> fois sur ${N}.`,
-            `Le miroir ne juge pas. Il montre.`];
-  if(g.dit==="retrait" && g.fait==="nourri")           // ③ le trouble
-    return [ouvre, `Pourtant c'est vers ${em} <b>${p}</b> que ta main va d'abord, partie après partie.`,
-            `Ce que tu renies te tient encore.`];
-  if(g.dit==="retrait" && g.fait==="delaisse")         // ② la lucidité
-    return [ouvre, `Ton jeu le confirme : ${em} <b>${p}</b> est ton angle mort, <b>${n}</b> fois sur ${N}.`,
-            `Tu n'es pas aveugle — tu es seulement ailleurs.`];
-  return [ouvre, `Et c'est bien ${em} <b>${p}</b> que tu nourris d'abord, partie après partie.`,   // ④ l'accord
-          `Ce que tu dis et ce que tu fais avancent ensemble. C'est rare.`];
-}
-function blocConfidences(angleMort, refuge){
-  const dits=_confiees();
-  if(!dits.length) return "";
-  // Trois sorts possibles, et chaque verdict ne se dit QU'UNE FOIS :
-  //  - vus     : le jeu tranche -> reflet complet, il le mérite
-  //  - flous   : le jeu ne tranche pas -> on liste les paroles, un seul verdict
-  //  - att     : trop tôt -> on liste les échéances, un seul « il a entendu »
-  const vus=[], flous=[], att=[];
-  dits.forEach(p=>{
-    const g=_regardMiroir(p, angleMort, refuge); if(!g) return;
-    if(g.attend) att.push({p, reste:g.reste});
-    else if(g.fait==="mitige" && !g.hier && !g.sacr && !g.gliss) flous.push({p, mot:g.mot});   // mémoire, sacrifice ou glissement : il a mieux à dire
-    else vus.push(`<div class="mir-vu">${_texteMiroir(p,g).map((l,i)=>`<p class="${i===2?'mir-clos':''}">${l}</p>`).join("")}</div>`);
-  });
-  let blocs = vus.join("");
-  if(flous.length){
-    blocs += `<div class="mir-vu">`
-          + flous.map(x=>`<p>Tu dis ${/^[aeiouâêîôûéèàïüœ]/i.test(x.mot)?"qu'":"que "}${x.mot}.</p>`).join("")
-          + `<p class="mir-clos">Ton jeu, lui, ne tranche pas encore. Le miroir observe.</p></div>`;
-  }
-  if(att.length){
-    att.sort((a,b)=>a.reste-b.reste);                       // le plus proche en premier
-    blocs += `<div class="mir-attend"><p class="ma-t">Le miroir a entendu.</p>`
-          +  `<p class="ma-s">Il attend d'en voir assez :</p>`
-          +  `<ul class="ma-l">` + att.map(x=>
-               `<li>${embImg(x.p,14)} <b>${x.p}</b><span>encore <b>${x.reste}</b> partie${x.reste>1?'s':''}</span></li>`).join("")
-          +  `</ul></div>`;
-  }
-  return `<div class="lecture mir-conf">
-    <div class="lec-h">✦ Ce que le miroir a vu ✦</div>
-    ${blocs}
-    <button class="conf-oubli" onclick="effacerConfidences()">Effacer ce que j'ai confié</button>
-  </div>`;
-}
-function texteConfidences(angleMort, refuge){
-  const dits=_confiees();
-  if(!dits.length) return "";
-  let t=" Ce que le miroir a vu. ";
-  const att=[], flous=[];
-  dits.forEach(p=>{
-    const g=_regardMiroir(p, angleMort, refuge); if(!g) return;
-    if(g.attend) att.push({p, reste:g.reste});
-    else if(g.fait==="mitige" && !g.hier && !g.sacr && !g.gliss) flous.push(g.mot);
-    else t += _texteMiroir(p,g).map(x=>_strip(x)).join(' ')+' ';
-  });
-  if(flous.length){                                          // un seul verdict pour toutes ces paroles
-    t += flous.map(m=>`Tu dis ${/^[aeiouâêîôûéèàïüœ]/i.test(m)?"qu'":"que "}${m}.`).join(' ')
-       + " Ton jeu, lui, ne tranche pas encore. Le miroir observe. ";
-  }
-  if(att.length){                                            // une seule fois, puis la liste
-    att.sort((a,b)=>a.reste-b.reste);
-    t += "Le miroir a entendu. Il attend d'en voir assez : "
-       + att.map(x=>`${x.p}, encore ${x.reste} partie${x.reste>1?'s':''}`).join(" ; ") + ". ";
-  }
-  return t;
-}
-let _oubliArme=false, _oubliT=null;
-/* Effacer se fait en deux temps : un geste malheureux ne doit pas emporter une confidence. */
-/* Ce bouton vivait UNIQUEMENT dans le miroir. Or le miroir ne s'ouvre plus que par le Phœnix :
-   le joueur n'aurait plus jamais pu effacer ses confidences de lui-même, alors que le mode
-   d'emploi lui promet qu'il les reprend « quand tu veux ». Il vit donc aussi dans le mode
-   d'emploi maintenant — juste sous la phrase qui promet la confidentialité, à sa place. */
-function effacerConfidences(){
-  const btns=[...document.querySelectorAll('.conf-oubli')];
-  if(!_oubliArme){
-    _oubliArme=true;
-    btns.forEach(b=>{ b.textContent="Confirmer l'effacement"; b.classList.add('armee'); });
-    clearTimeout(_oubliT);
-    _oubliT=setTimeout(()=>{ _oubliArme=false;
-      document.querySelectorAll('.conf-oubli').forEach(b=>{
-        b.textContent="Effacer ce que j'ai confié"; b.classList.remove('armee'); }); }, 4000);
-    return;
-  }
-  clearTimeout(_oubliT); _oubliArme=false;
-  oublierReponses(); taire();
-  const msg = `<p class="conf-vide">C'est effacé. Le Phénix te reposera ses questions.</p>`;
-  const c=document.querySelector('#miroir .mir-conf');
-  if(c) c.innerHTML = msg;
-  document.querySelectorAll('.conf-oubli').forEach(b=>{ b.outerHTML = msg; });
-  majEffaceAide();
-}
-/* Le bouton du mode d'emploi n'a de sens que s'il y a quelque chose à effacer. */
-function majEffaceAide(){
-  const z=document.getElementById('memEfface'); if(!z) return;
-  const yA = P.some(p=>_repArr(p).some(o=>o && o.k && o.k!=="—"));
-  z.innerHTML = yA
-    ? `<button class="conf-oubli" onclick="effacerConfidences()">Effacer ce que j'ai confié</button>`
-    : `<p class="conf-vide">Tu n'as encore rien confié au miroir.</p>`;
-}
-
 /* ══════════ MODE AGONIE — moteur ══════════ */
 function demarrerAgonie(){
   MODE='agonie'; AGO.on=true; AGO.round=1; AGO.mortes=0;
@@ -6804,7 +5303,7 @@ function netEnvoyerEtat(guestAToi, msg){
 function demarrerDuelHote(){
   ac(); if(!muted && musOn) startAmbient();   // musique de manche (Duel)
   JEU='net'; NET.role='host'; MODE='classique';
-  resetBilan();   // le Miroir ne se nourrit qu'en solo : on n'emporte pas le bilan d'avant
+  resetBilan();
   document.body.classList.remove('mode-agonie','peril','enfeu'); stopHeart(); stopFeu();
   matchMe=0; matchIA=0; mancheNo=1;
   netDealManche();
@@ -6888,7 +5387,7 @@ function appliquerVue(v){
 function _poserVue(v){
   JEU='net'; NET.role='guest'; MODE='classique';
   NET.abandonne = false;
-  resetBilan();   // le Miroir ne se nourrit qu'en solo : on n'emporte pas le bilan d'avant
+  resetBilan();
   arreterCompteAbandon(); NET.attente=false;
   ac(); if(!muted && musOn) startAmbient();   // musique de manche (Duel, invité)
   NET.enPartie = true;   // l'invité est en partie : au retour de veille, la reconnexion doit REPRENDRE (pas rester bloquée)
@@ -7564,9 +6063,6 @@ if('serviceWorker' in navigator){
   <button class="ib-b" id="ibAction">Installer</button>
   <button class="ib-x" onclick="ecarterInstall()" aria-label="Plus tard">×</button>
 </div>
-<div id="corisOverlay" class="coris-ov">
-  <iframe id="corisFrame" title="La Révélation des Coris" allow="autoplay"></iframe>
-</div>
 <div id="ptsToast"></div>
 <div id="boutique" class="overlay"><div class="card">
   <div class="ttlmini">🛍️ Boutique des Habillages</div>
@@ -7660,10 +6156,10 @@ html,body{height:100%;min-height:0;overflow:hidden}
  scrollbar-width:thin;overflow-wrap:anywhere;flex-shrink:1;
 }
 #splash>.splashcard,#psEcran>.ps-carte{max-width:min(100%,380px)!important}
-#miroir>.card,#modemploi>.card{display:flex;flex-direction:column;width:min(100%,620px);max-width:100%!important;}
-#miroir>.card>*:not(#miroirBody),#modemploi>.card>*:not(.mem-scroll){flex-shrink:0}
-#miroirBody,#modemploi .mem-scroll{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;flex:0 1 auto;}
-#miroir>.card>.btn,#modemploi>.card>.btn{flex-shrink:0}
+#modemploi>.card{display:flex;flex-direction:column;width:min(100%,620px);max-width:100%!important;}
+#modemploi>.card>*:not(.mem-scroll){flex-shrink:0}
+#modemploi .mem-scroll{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;flex:0 1 auto;}
+#modemploi>.card>.btn{flex-shrink:0}
 #fin{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #fin>.card{width:100%;height:100%;max-width:100%!important;justify-content:safe center;padding:clamp(10px,3vh,30px) 14px}
 #fin>.card>*{flex-shrink:0}
@@ -7672,7 +6168,7 @@ html,body{height:100%;min-height:0;overflow:hidden}
 #majBar{box-sizing:border-box;max-width:calc(100% - 20px);max-height:calc(var(--jeu-vh,100dvh) - 24px);margin:0}
 .kd-modal>div{max-height:calc(var(--jeu-vh,100dvh) - 36px);overflow-y:auto;overscroll-behavior:contain}
 @media(max-width:600px){.overlay>.card,.overlay>.splashcard{padding:clamp(10px,3vw,20px)}#fin>.card{padding:12px 10px}}
-@media(max-height:550px){.overlay>.card,.overlay>.splashcard{padding:10px 12px}#fin #finemoji{font-size:34px!important}#fin .matchpips{margin:4px 0}#fin>.card{padding:6px 12px}#miroir .ttlmini{margin-bottom:3px}#miroir .ttl{font-size:16px}#miroir>.card>.btn{margin-top:6px!important}}
+@media(max-height:550px){.overlay>.card,.overlay>.splashcard{padding:10px 12px}#fin #finemoji{font-size:34px!important}#fin .matchpips{margin:4px 0}#fin>.card{padding:6px 12px}}
 body:has(.overlay.on,#psEcran.on,#tdbEcran.on,.maj.on) #phenixBtn{visibility:hidden;pointer-events:none}
 body.ecran-echelle #etape{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:5}
 </style>
@@ -7731,15 +6227,15 @@ body.ecran-echelle #etape{position:fixed;left:0;right:0;bottom:0;margin:0;z-inde
     }
     if(window.MutationObserver){
       const mo=new MutationObserver(()=>{try{majPhenix();syncMusiqueJeu();}catch(e){}});
-      document.querySelectorAll('.overlay,#psEcran,#tdbEcran,.maj,#corisOverlay').forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['class']}));
+      document.querySelectorAll('.overlay,#psEcran,#tdbEcran,.maj').forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['class']}));
       // Le dialogue de défi en ligne est créé dynamiquement sous body.
       const surveillerModal=el=>{ if(el.nodeType===1 && el.matches('.kd-modal')) mo.observe(el,{attributes:true,attributeFilter:['hidden','class']}); };
       document.querySelectorAll('.kd-modal').forEach(surveillerModal);
       new MutationObserver(records=>{
         let change=false;
         for(const rec of records){
-          for(const el of rec.addedNodes){surveillerModal(el);if(el.nodeType===1 && el.matches('.kd-modal,#cinephenix')) change=true;}
-          for(const el of rec.removedNodes){if(el.nodeType===1 && el.matches('.kd-modal,#cinephenix')) change=true;}
+          for(const el of rec.addedNodes){surveillerModal(el);if(el.nodeType===1 && el.matches('.kd-modal')) change=true;}
+          for(const el of rec.removedNodes){if(el.nodeType===1 && el.matches('.kd-modal')) change=true;}
         }
         if(change) syncMusiqueJeu();
       }).observe(document.body,{childList:true});
