@@ -2741,7 +2741,7 @@ function budgetR(){
    La vibration ne se réglait pas du tout. Le volume était figé à 0.9 dans le code.
    Tout se règle maintenant, et tout survit à la fermeture. */
 const CLE_SON="eq_son", CLE_VIB="eq_vib", CLE_VOL="eq_vol";
-let AC=null, MASTER=null, ambiOn=false, ambiNodes=null, MUSG=null;
+let AC=null, MASTER=null, ambiOn=false, ambiNodes=null, MUSG=null, MUSVERB=null;
 let muted = (localStorage.getItem(CLE_SON)==='0');
 let vibOn = (localStorage.getItem(CLE_VIB)!=='0');
 let volume = (()=>{ const v=parseFloat(localStorage.getItem(CLE_VOL)); return (isFinite(v)&&v>=0&&v<=1) ? v : 0.9; })();
@@ -2864,7 +2864,7 @@ function _marimba(t,freq,vol){
     o.connect(g); g.connect(MUSG); o.start(t); o.stop(t+dur+0.05);
     if(idx===0) fund=g;
   });
-  if(fund && AC._verb){ const s=a.createGain(); s.gain.value=0.22; fund.connect(s); s.connect(AC._verb); }
+  if(fund && MUSVERB){ const s=a.createGain(); s.gain.value=0.22; fund.connect(s); s.connect(MUSVERB); }
 }
 /* Basse pincée (groove) */
 function _bass(t,freq,vol){
@@ -2884,7 +2884,7 @@ function _clap(t,vol){
     const src=a.createBufferSource(); src.buffer=buf;
     const bp=a.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=1500; bp.Q.value=0.9;
     const g=a.createGain(); g.gain.value=vol; src.connect(bp); bp.connect(g); g.connect(MUSG);
-    if(AC._verb){ const s=a.createGain(); s.gain.value=0.25; g.connect(s); s.connect(AC._verb); }
+    if(MUSVERB){ const s=a.createGain(); s.gain.value=0.25; g.connect(s); s.connect(MUSVERB); }
     const tt=t+k*0.012; src.start(tt); src.stop(tt+0.04);
   }
 }
@@ -2906,7 +2906,7 @@ function _tone(t,vol){
   const src=a.createBufferSource(); src.buffer=buf;
   const bp=a.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=330; bp.Q.value=1.3;
   const g=a.createGain(); g.gain.value=vol; src.connect(bp); bp.connect(g); g.connect(MUSG);
-  if(AC._verb){ const s=a.createGain(); s.gain.value=0.16; g.connect(s); s.connect(AC._verb); }
+  if(MUSVERB){ const s=a.createGain(); s.gain.value=0.16; g.connect(s); s.connect(MUSVERB); }
   src.start(t); src.stop(t+0.2);
 }
 /* Hochet doux : bruit HF très court */
@@ -2933,18 +2933,20 @@ function _piano(t,freq,vol){
     g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
     o.connect(g); g.connect(lp); o.start(t); o.stop(t+dur+0.05);
   });
-  if(AC._verb){ const s=a.createGain(); s.gain.value=0.42; out.connect(s); s.connect(AC._verb); } // réverbe généreuse = douceur
+  if(MUSVERB){ const s=a.createGain(); s.gain.value=0.42; out.connect(s); s.connect(MUSVERB); } // réverbe généreuse = douceur
 }
 /* Ambiance MODERNE (lo-fi / chill) : groove doux + basse ronde + nappe chaude + hook mélodique qui accroche */
 function startAmbient(){
-  if(ambiOn||muted||!musOn) return; const a=ac(); if(!a||!MASTER) return; ambiOn=true;
+  if(ambiOn||!musiqueJeuAutorisee()) return; const a=ac(); if(!a||!MASTER) return; ambiOn=true;
   MUSG=a.createGain(); MUSG.gain.value=0; MUSG.gain.linearRampToValueAtTime(0.8,a.currentTime+2.5); MUSG.connect(MASTER);
+  MUSVERB=a.createConvolver(); MUSVERB.buffer=AC._verb.buffer;
+  const wet=a.createGain(); wet.gain.value=0.5; MUSVERB.connect(wet); wet.connect(MUSG);
   // nappe chaude (saw filtrées) + LFO lent sur le filtre pour respiration
   const padF=a.createBiquadFilter(); padF.type="lowpass"; padF.frequency.value=820;
   const padLFO=a.createOscillator(); padLFO.type="sine"; padLFO.frequency.value=0.06;
   const padLFOg=a.createGain(); padLFOg.gain.value=340; padLFO.connect(padLFOg); padLFOg.connect(padF.frequency); padLFO.start();
   const padG=a.createGain(); padG.gain.value=0.026; padF.connect(padG); padG.connect(MUSG);
-  if(AC._verb){ const s=a.createGain(); s.gain.value=0.4; padG.connect(s); s.connect(AC._verb); }
+  if(MUSVERB){ const s=a.createGain(); s.gain.value=0.4; padG.connect(s); s.connect(MUSVERB); }
   const pad =[0,1,2].map(()=>{ const o=a.createOscillator(); o.type="sawtooth"; o.connect(padF); o.start(); return o; });
   const pad2=[0,1,2].map(()=>{ const o=a.createOscillator(); o.type="sawtooth"; o.detune.value=9; o.connect(padF); o.start(); return o; });
   // progression Do – Mi min – La min – Fa (I–iii–vi–IV), chaleureuse et moderne
@@ -2965,7 +2967,7 @@ function startAmbient(){
   const BPM=82, stepsBar=16, spb=(60/BPM)/4;   // doubles-croches
   let step=0, bar=0, nextT=a.currentTime+0.25;
   const sched=setInterval(()=>{
-    if(muted||!MUSG) return; const now=a.currentTime;
+    if(!MUSG) return; if(!musiqueJeuAutorisee()){ stopAmbient(); return; } const now=a.currentTime;
     while(nextT<now+0.25){
       const t=nextT, ci=bar%4, ch=CH[ci], gstep=(bar%2)*16+step;
       if(step===0) setChord(ci);
@@ -2981,16 +2983,31 @@ function startAmbient(){
       nextT+=spb;
     }
   },100);
-  ambiNodes={oscs:pad.concat(pad2),lfo:padLFO,sched,mg:MUSG};
+  ambiNodes={oscs:pad.concat(pad2),lfo:padLFO,sched,mg:MUSG,verb:MUSVERB,wet};
+}
+/* Aucun fond de partie sur un menu, un résultat ou une révélation. */
+const AUDIO_MENUS='.overlay.on,#psEcran.on,#tdbEcran.on,.maj.on,.kd-modal:not([hidden]),#corisOverlay.on,#cinephenix';
+function musiqueJeuAutorisee(){
+  return !muted && musOn && !_initEnCours && !document.hidden && fini===false
+    && Array.isArray(mainJ) && !corisEnCours && (!enLigne() || NET.enPartie)
+    && !document.querySelector(AUDIO_MENUS);
+}
+function syncMusiqueJeu(){
+  if(musiqueJeuAutorisee()){ if(!ambiOn) startAmbient(); }
+  else stopAmbient();
 }
 function stopAmbient(){
-  if(!ambiOn||!ambiNodes) return; ambiOn=false; const a=AC;
-  try{ clearInterval(ambiNodes.sched);
-    ambiNodes.mg.gain.cancelScheduledValues(a.currentTime); ambiNodes.mg.gain.setTargetAtTime(0,a.currentTime,0.5);
-    setTimeout(()=>{ try{ ambiNodes.oscs.forEach(o=>o.stop()); if(ambiNodes.lfo) ambiNodes.lfo.stop(); }catch(e){} ambiNodes=null; MUSG=null; },1400);
-  }catch(e){ ambiNodes=null; MUSG=null; }
+  const n=ambiNodes, a=AC;
+  ambiOn=false; ambiNodes=null; MUSG=null; MUSVERB=null;
+  if(!n) return;
+  clearInterval(n.sched);
+  // Le bus est coupé immédiatement, même pour les notes déjà programmées.
+  try{ n.mg.gain.cancelScheduledValues(0); n.mg.gain.value=0; n.mg.disconnect(); }catch(e){}
+  n.oscs.concat(n.lfo?[n.lfo]:[]).forEach(o=>{try{o.stop();o.disconnect();}catch(e){}});
+  try{ n.verb.disconnect(); n.wet.disconnect(); }catch(e){}
 }
-function ensureAudio(){ const a=ac(); if(a && !muted) startAmbient(); }
+function ensureAudio(){ const a=ac(); if(a) syncMusiqueJeu(); }
+function getEventAudioPrefs(){return {muted,musOn,volume};}
 function toggleMute(){
   muted=!muted;
   try{ localStorage.setItem(CLE_SON, muted?'0':'1'); }catch(e){}   // il était oublié à la fermeture
@@ -4056,18 +4073,19 @@ var VUE_C={cx:0.429,cy:0.951,spanX:370,spanY:520,ay:0.72}; // les cauris enflamm
 var sparks=[], braises=[];
 
 /* ---------- le cri du phœnix ---------- */
-var AC=null, reverb=null, bruit=null, CRI=8.95, criFait=false;
+var AC=null, reverb=null, bruit=null, sceneBus=null, CRI=8.95, criFait=false;
 function bruitBuffer(sec){
   var n=Math.floor(AC.sampleRate*sec), b=AC.createBuffer(1,n,AC.sampleRate), d=b.getChannelData(0);
   for(var i=0;i<n;i++) d[i]=Math.random()*2-1;
   return b;
 }
 function ouvrirSon(){
-  if(AC) return;
+  if(AC || muted) return;
   var C=window.AudioContext||window.webkitAudioContext;
   if(!C) return;
   AC=new C();
-  if(AC.state==='suspended') AC.resume();
+  sceneBus=AC.createGain(); sceneBus.gain.value=volume; sceneBus.connect(AC.destination);
+  if(AC.state==='suspended') AC.resume().catch(()=>{});
   // queue de reverberation : le cri doit resonner comme sous une voute
   var len=Math.floor(AC.sampleRate*2.8), ir=AC.createBuffer(2,len,AC.sampleRate);
   for(var c=0;c<2;c++){
@@ -4076,16 +4094,43 @@ function ouvrirSon(){
   }
   reverb=AC.createConvolver(); reverb.buffer=ir;
   var rg=AC.createGain(); rg.gain.value=0.30;
-  reverb.connect(rg); rg.connect(AC.destination);
+  reverb.connect(rg); rg.connect(sceneBus);
   bruit=bruitBuffer(2.0);
+  if(musOn) musiquePhenix();
   var el=document.getElementById('son'); if(el) el.className='son off';
+}
+/* Partition originale du grand Phénix : tension, envol, puis lumière du cauri.
+   Le cri, le souffle et l'impact existants gardent leurs propres enveloppes. */
+function musiquePhenix(){
+  const a=AC, t=a.currentTime+0.04;
+  const mix=a.createGain(); mix.gain.value=0.65; mix.connect(sceneBus);
+  function ton(f, debut, duree, niveau, attaque, type, fin){
+    const o=a.createOscillator(), g=a.createGain(), lp=a.createBiquadFilter();
+    const x=t+debut, y=x+duree;
+    o.type=type||'sine'; o.frequency.setValueAtTime(f,x);
+    if(fin) o.frequency.exponentialRampToValueAtTime(fin,y);
+    lp.type='lowpass'; lp.frequency.value=type==='triangle'?650:2400;
+    g.gain.setValueAtTime(0,x); g.gain.linearRampToValueAtTime(niveau,x+attaque);
+    g.gain.setValueAtTime(niveau,y-Math.min(0.9,duree-attaque)); g.gain.linearRampToValueAtTime(0,y);
+    o.connect(lp); lp.connect(g); g.connect(mix);
+    const send=a.createGain(); send.gain.value=0.36; g.connect(send); send.connect(reverb);
+    o.start(x); o.stop(y+0.02);
+  }
+  // Nappe grave, montée vers le cri à 8,95 secondes.
+  ton(73.42,0,9.1,0.18,3.6,'triangle',82.41);
+  ton(110,0.8,8.2,0.10,4.2,'sine');
+  ton(146.83,2.3,6.5,0.08,3.3,'triangle',164.81);
+  [2.2,4.5,6.3,7.5,8.3].forEach((d,i)=>ton(55,d,0.48,0.12+i*0.013,0.025,'sine',38));
+  // Après le cri, une résolution plus lumineuse accompagne la carte.
+  [146.83,220,293.66,369.99].forEach((f,i)=>ton(f,10.0+i*0.24,7.9-i*0.24,0.075,1.5,'sine'));
+  [440,587.33,739.99,880].forEach((f,i)=>ton(f,12.4+i*0.85,1.9,0.065,0.03,'sine'));
 }
 function cri(){
   if(!AC) return;
-  if(AC.state==='suspended') AC.resume();
+  if(AC.state==='suspended') AC.resume().catch(()=>{});
   var t0=AC.currentTime+0.02;
   var out=AC.createGain(); out.gain.value=0.85;
-  out.connect(AC.destination); out.connect(reverb);
+  out.connect(sceneBus); out.connect(reverb);
 
   // le souffle rauque
   var n=AC.createBufferSource(); n.buffer=bruit;
@@ -4423,6 +4468,10 @@ function arreter(){
   window.removeEventListener('resize', resize);
   if(hote){ hote.remove(); hote=null; }
   cv=null; ctx=null;
+  // Pas de queue de réverbération sur la scène suivante.
+  if(sceneBus){try{sceneBus.gain.setValueAtTime(0,AC.currentTime);sceneBus.disconnect();}catch(e){}}
+  if(AC){try{AC.close().catch(()=>{});}catch(e){}}
+  AC=null; reverb=null; bruit=null; sceneBus=null;
   var cb=fini_cb; fini_cb=null;
   if(cb) cb();
 }
@@ -4434,6 +4483,7 @@ function frameCine(now){
   frame(now);
 }
 function jouer(cb){
+  stopAmbient();
   fini_cb = cb || null;
   hote=document.createElement('div'); hote.id='cinephenix';
   cv=document.createElement('canvas'); cv.id='scene';
@@ -4497,6 +4547,7 @@ let corisEnCours = false;
 function lancerRevelationPhenix(apresRetour){
   if(corisEnCours || document.getElementById('cinephenix') || document.getElementById('corisOverlay')?.classList.contains('on')) return;
   corisEnCours = true;
+  stopAmbient();
   corisApresRetour = typeof apresRetour==='function' ? apresRetour : null;
   try{ taire(); }catch(e){}
   const suite = ()=>{ corisEnCours = false; ouvrirCoris(); };
@@ -4507,6 +4558,7 @@ function lancerRevelationPhenix(apresRetour){
 function ouvrirCoris(){
   var ov=document.getElementById('corisOverlay'), fr=document.getElementById('corisFrame');
   if(!ov||!fr||ov.classList.contains('on')) return;
+  stopAmbient();
   try{ if(typeof taire==='function') taire(); }catch(e){}   // couper la voix du jeu
   fr.src='./la-revelation-des-coris.html';
   ov.classList.add('on');
@@ -4766,6 +4818,7 @@ function render(){
   ajusteMain();
   majPhenix();
   sauverPartie();          // l'état vient de changer : on le grave
+  syncMusiqueJeu();
 }
 /* La main se met à l'échelle pour que TOUT l'écran de jeu tienne sans défilement */
 const CW=91, CH=132, GAP=4;
@@ -4836,7 +4889,7 @@ function grilleMainStable(){
    Sans marqueur visible, ni le joueur ni le testeur ne savent ce qu'ils jouent, et le
    développeur ne peut pas le lire sur une capture. On a perdu une journée à s'en douter.
    À bumper AVEC le CACHE de sw.js — les deux doivent toujours dire la même chose. */
-const BUILD_TAG = "v274";
+const BUILD_TAG = "v275";
 
 const CLE_LITE = "eq_lite";
 let liteOn = false;
@@ -6911,6 +6964,7 @@ function finData(v, moi, matchFini){
     jGagneMatch: matchFini && mesM>advM };
 }
 function afficherFinDuel(d, hote){
+  stopAmbient();
   fermerDuel();
   const fe=document.getElementById("finemoji"), ft=document.getElementById("fintitre");
   ft.style.color=""; document.getElementById("fin").classList.remove('epicwin','epicloss');
@@ -7676,8 +7730,22 @@ body.ecran-echelle #etape{position:fixed;left:0;right:0;bottom:0;margin:0;z-inde
       new ResizeObserver(()=>{let h=etape.offsetHeight;if(h!==last){last=h;try{document.body.classList.contains('ecran-mobile')?ajusteMain(true):ajuster(true);}catch(e){}}}).observe(etape);
     }
     if(window.MutationObserver){
-      const mo=new MutationObserver(()=>{try{majPhenix();}catch(e){}});
-      document.querySelectorAll('.overlay,#psEcran,#tdbEcran,.maj').forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['class']}));
+      const mo=new MutationObserver(()=>{try{majPhenix();syncMusiqueJeu();}catch(e){}});
+      document.querySelectorAll('.overlay,#psEcran,#tdbEcran,.maj,#corisOverlay').forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['class']}));
+      // Le dialogue de défi en ligne est créé dynamiquement sous body.
+      const surveillerModal=el=>{ if(el.nodeType===1 && el.matches('.kd-modal')) mo.observe(el,{attributes:true,attributeFilter:['hidden','class']}); };
+      document.querySelectorAll('.kd-modal').forEach(surveillerModal);
+      new MutationObserver(records=>{
+        let change=false;
+        for(const rec of records){
+          for(const el of rec.addedNodes){surveillerModal(el);if(el.nodeType===1 && el.matches('.kd-modal,#cinephenix')) change=true;}
+          for(const el of rec.removedNodes){if(el.nodeType===1 && el.matches('.kd-modal,#cinephenix')) change=true;}
+        }
+        if(change) syncMusiqueJeu();
+      }).observe(document.body,{childList:true});
+      document.addEventListener('visibilitychange',syncMusiqueJeu);
+      window.addEventListener('pagehide',stopAmbient);
+      window.addEventListener('pageshow',syncMusiqueJeu);
     }
     // Ne jamais recalculer l’échelle à cause d’un coup ou d’un changement de contenu.
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ajuster(true)});

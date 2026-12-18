@@ -973,8 +973,16 @@ function skipCine(){
    AUDIO (WebAudio, ambiance générée)
    ============================================================ */
 var AC = null, master = null, audioOn = true, drone = null, fx = null;
+var eventVolume=1, eventMusic=true;
+try{
+  if(window.parent!==window && typeof window.parent.getEventAudioPrefs==='function'){
+    var prefs=window.parent.getEventAudioPrefs();
+    audioOn=!prefs.muted; eventMusic=prefs.musOn; eventVolume=prefs.volume;
+  }
+}catch(e){}
 function initAudio(){
   if(AC) return;
+  var muteBtn=document.getElementById("muteBtn"); if(muteBtn) muteBtn.textContent=audioOn?"♪ Son":"♪ Muet";
   try{
     AC = new (window.AudioContext || window.webkitAudioContext)();
     master = AC.createGain(); master.gain.value = 0.0; master.connect(AC.destination);
@@ -991,7 +999,7 @@ function initAudio(){
     hp.connect(lp); lp.connect(drone);
     // respiration lente et subtile
     var breath = AC.createOscillator(); breath.type="sine"; breath.frequency.value = 0.06;
-    var breathG = AC.createGain(); breathG.gain.value = 0.012;
+    var breathG = AC.createGain(); breathG.gain.value = eventMusic?0.012:0;
     breath.connect(breathG); breathG.connect(drone.gain); breath.start();
     // accord ouvert La3–Mi4–La4, chaque note dédoublée pour la douceur
     [220, 329.63, 440].forEach(function(f, i){
@@ -1004,8 +1012,8 @@ function initAudio(){
     // souffle d'air très léger tout en haut
     var oair = AC.createOscillator(); oair.type="sine"; oair.frequency.value = 880;
     var gair = AC.createGain(); gair.gain.value = 0.012; oair.connect(gair); gair.connect(hp); oair.start();
-    drone.gain.linearRampToValueAtTime(0.05, AC.currentTime + 4.5);
-    master.gain.linearRampToValueAtTime(audioOn?0.85:0.0, AC.currentTime + 2.5);
+    drone.gain.linearRampToValueAtTime(eventMusic?0.05:0, AC.currentTime + 4.5);
+    master.gain.linearRampToValueAtTime(audioOn?0.85*eventVolume:0.0, AC.currentTime + 2.5);
     // voix des deux cauris (gauche/droite) qui glissent et se rejoignent
     var gdur = (T.meet - T.descend)/1000;
     setTimeout(function(){ cauriGlide(-0.7, 330, 440, gdur); cauriGlide(0.7, 370, 440, gdur); }, T.descend);
@@ -1086,7 +1094,7 @@ function toggleMute(){
   }
   audioOn = !audioOn;
   document.getElementById("muteBtn").textContent = audioOn ? "\u266A Son" : "\u266A Muet";
-  if(AC && master){ master.gain.linearRampToValueAtTime(audioOn?0.85:0.0, AC.currentTime+0.3); }
+  if(AC && master){ master.gain.linearRampToValueAtTime(audioOn?0.85*eventVolume:0.0, AC.currentTime+0.3); }
 }
 
 /* ============================================================
