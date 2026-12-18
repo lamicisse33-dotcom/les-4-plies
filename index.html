@@ -4480,7 +4480,7 @@ function pilierDeLaQuestion(win){
 }
 /* ── La Révélation des Coris : déclenchement après le tableau de résultats final ──
    1ère victoire du jour, puis toutes les 3 victoires. N'interfère pas avec le reste
-   du jeu : bouton sur l'écran de résultats, ouverture en surimpression (iframe). */
+   du jeu : la scène entière du grand Phénix précède la carte et le formulaire. */
 function corisShouldTrigger(){
   try{
     var d=new Date();
@@ -4491,6 +4491,18 @@ function corisShouldTrigger(){
     if(v>0 && v%3===0) return true;                                                // toutes les 3 victoires
     return false;
   }catch(e){ return false; }
+}
+let corisApresRetour = null;
+let corisEnCours = false;
+function lancerRevelationPhenix(apresRetour){
+  if(corisEnCours || document.getElementById('cinephenix') || document.getElementById('corisOverlay')?.classList.contains('on')) return;
+  corisEnCours = true;
+  corisApresRetour = typeof apresRetour==='function' ? apresRetour : null;
+  try{ taire(); }catch(e){}
+  const suite = ()=>{ corisEnCours = false; ouvrirCoris(); };
+  // Respecter le réglage système de réduction des animations, comme pour le Miroir.
+  if(_animOff()) suite();
+  else CINE_PHENIX.jouer(suite);
 }
 function ouvrirCoris(){
   var ov=document.getElementById('corisOverlay'), fr=document.getElementById('corisFrame');
@@ -4508,6 +4520,8 @@ function fermerCoris(){
   var ov=document.getElementById('corisOverlay'), fr=document.getElementById('corisFrame');
   if(ov) ov.classList.remove('on');
   if(fr) fr.src='about:blank';                              // stoppe l'audio et l'animation
+  const suite=corisApresRetour; corisApresRetour=null;
+  if(suite) suite();                                        // le Miroir conserve sa lecture originale
 }
 function majFinMatch(win, histo){
   effacerPartie();          // le match est joué : plus rien à reprendre
@@ -4545,7 +4559,7 @@ function majFinMatch(win, histo){
   const qp = (corisNow || !_solo) ? null : pilierDeLaQuestion(win);   // à son heure, la Révélation prime : le Phénix attend ce tour
   setTimeout(()=>{
     if(!ecranOuvert('fin')) return;                 // l'écran a été fermé entre-temps : on se tait
-    if(corisNow){ ouvrirCoris(); return; }          // la Révélation des Coris vient — définitivement, sans que le Phénix la remplace
+    if(corisNow){ lancerRevelationPhenix(); return; }  // grand Phénix, carte, puis formulaire, sans clic
     // Le Phénix est rare : quand il parle, il ne rivalise pas avec la lecture des piliers
     /* LES QUESTIONS D'ABORD. Le joueur en répond plusieurs, le miroir accumule.
        pilierDeLaQuestion() les épuise tout seul : une question par pilier faible, jamais
@@ -4558,12 +4572,7 @@ function majFinMatch(win, histo){
       /* _animOff() et NON _reduit() : le mode léger allège le Phœnix (simple résolution)
          mais ne le supprime pas. Il sert à tenir 40 min de jeu, pas à sacrifier les 20 s
          qui comptent le plus. Seul le joueur peut y renoncer, via son réglage système. */
-      if(_animOff()){
-        ouvrirMiroir(true);
-      } else {
-        try{ taire(); }catch(e){}
-        CINE_PHENIX.jouer(function(){ ouvrirMiroir(true); });
-      }
+      lancerRevelationPhenix(function(){ ouvrirMiroir(true); });
       return;
     }
     if(_lectureTxt){ parle(_lectureTxt); majLireBtn(); }
@@ -4827,7 +4836,7 @@ function grilleMainStable(){
    Sans marqueur visible, ni le joueur ni le testeur ne savent ce qu'ils jouent, et le
    développeur ne peut pas le lire sur une capture. On a perdu une journée à s'en douter.
    À bumper AVEC le CACHE de sw.js — les deux doivent toujours dire la même chose. */
-const BUILD_TAG = "v273";
+const BUILD_TAG = "v274";
 
 const CLE_LITE = "eq_lite";
 let liteOn = false;

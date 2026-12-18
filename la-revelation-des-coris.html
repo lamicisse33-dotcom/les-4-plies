@@ -571,7 +571,7 @@ var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-moti
 /* phases (ms) */
 var T = {
   descend:700, meet:3200, born:3900, arrive:6600,
-  msg1:7000, msg2:9400, end:12400
+  msg1:7000, msg2:9400, end:16400
 };
 var cineStart = 0, cineRAF = 0, cineDone = false, chosenIdx = 12;
 var msgEl = document.getElementById("cineMsg");
@@ -888,7 +888,7 @@ function frame(now){
   }
 
   // messages
-  if(t > T.msg1 && msgEl.dataset.stage !== "1" && msgEl.dataset.stage !== "2"){
+  if(t > T.msg1 && msgEl.dataset.stage === ""){
     msgEl.textContent = "Cette carte vous a choisi.";
     msgEl.classList.add("show"); msgEl.dataset.stage = "1";
   }
