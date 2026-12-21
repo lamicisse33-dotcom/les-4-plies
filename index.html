@@ -2045,6 +2045,27 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
   }
 }
 </style>
+<style id="khalam-cartes-mobile-v2">
+/* KHALAM — rendre la main plus grande sur les téléphones récents sans rogner
+   les cartes ni déplacer le bandeau d'action hors de la zone sûre. */
+@media (max-width: 600px) and (orientation: portrait) {
+  body.ecran-mobile #balance{max-width:58px !important;margin-bottom:0 !important}
+  body.ecran-mobile #balance .cap{margin-bottom:0 !important;letter-spacing:1.5px}
+  body.ecran-mobile #score{margin-bottom:1px !important}
+  body.ecran-mobile #score .c{padding:2px 7px !important}
+  body.ecran-mobile #bornes{gap:3px !important;margin-bottom:2px !important}
+  body.ecran-mobile .borne .emb{width:25px !important;height:25px !important;margin:0 auto !important}
+  body.ecran-mobile .borne .emb .embimg{width:21px !important;height:21px !important}
+  body.ecran-mobile .jtrack{height:18px !important}
+  body.ecran-mobile #etape{min-height:42px !important;padding:3px 8px !important}
+  body.ecran-mobile #mainzone{margin-top:0 !important}
+}
+@media (max-width: 380px) and (orientation: portrait) {
+  body.ecran-mobile .borne .emb{width:22px !important;height:22px !important}
+  body.ecran-mobile .borne .emb .embimg{width:19px !important;height:19px !important}
+  body.ecran-mobile #etape{min-height:40px !important}
+}
+</style>
 </head>
 <body>
 <div id="ambiance"><span class="glow g1"></span><span class="glow g2"></span><div class="motes"></div></div>
