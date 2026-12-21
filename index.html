@@ -6259,5 +6259,35 @@ host:(code,ready,joined,failed)=>{sauverPartie();ouvrirDuel();duelCreer(code,rea
 guest:(code,joined,failed)=>{sauverPartie();ouvrirDuel();duelRejoindre(code,joined,failed)},
 abort:()=>{if(!NET.enPartie){netFermer();NET.code=null;ouvrirDuel()}}});
 </script>
+
+<script>
+/* KHALAM · Les Quatre Piliers — installation accessible dès la première visite.
+   Le navigateur garde la main sur la fenêtre native : le joueur confirme toujours. */
+(function(){
+  var pending=null,shown=false;
+  function standalone(){try{return navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;}catch(_){return navigator.standalone===true;}}
+  function close(){var b=document.getElementById('khalam-install-help');if(b)b.remove();}
+  function dismissed(){try{return sessionStorage.getItem('khalam_install_later')==='1';}catch(_){return false;}}
+  function later(){try{sessionStorage.setItem('khalam_install_later','1');}catch(_){}close();}
+  function show(){
+    if(shown||standalone()||dismissed()||!document.body)return;
+    shown=true;
+    var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/i.test(ua),android=/Android/i.test(ua);
+    var detail=ios?'Dans Safari : touchez Partager ⬆️ puis « Sur l’écran d’accueil ».'
+      :android?'Touchez le menu ⋮ de Chrome puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».'
+      :'Utilisez l’icône d’installation dans la barre d’adresse ou le menu du navigateur.';
+    var b=document.createElement('aside');b.id='khalam-install-help';b.setAttribute('role','dialog');b.setAttribute('aria-label','Installer Les Quatre Piliers');
+    b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;max-width:480px;margin:auto;padding:13px 14px;border:1px solid #c9a227;border-radius:15px;background:#17102d;color:#f4e8c9;box-shadow:0 8px 28px #0009;display:flex;align-items:center;gap:10px;font:13px/1.4 Georgia,serif;box-sizing:border-box';
+    var m=document.createElement('div');m.style.flex='1';m.innerHTML='<strong style="color:#e6ce7a">Installer Les Quatre Piliers</strong><div style="margin-top:3px"></div>';m.lastChild.textContent=detail;
+    var btn=document.createElement('button');btn.type='button';btn.textContent='Installer';btn.style.cssText='padding:10px 12px;border:0;border-radius:9px;background:#e6ce7a;color:#17102d;font-weight:bold';
+    btn.addEventListener('click',async function(){if(pending){var e=pending;pending=null;close();try{await e.prompt();await e.userChoice;}catch(_){}return;}btn.textContent='Suivez les étapes';btn.disabled=true;});
+    var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Plus tard');x.style.cssText='border:0;background:transparent;color:#f4e8c9;font-size:20px';x.addEventListener('click',later);
+    b.append(m,btn,x);document.body.appendChild(b);
+  }
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();pending=e;if(!standalone()&&!dismissed())setTimeout(show,1200);});
+  window.addEventListener('appinstalled',close);
+  setTimeout(show,5000);
+})();
+</script>
 </body>
 </html>
