@@ -6289,5 +6289,21 @@ abort:()=>{if(!NET.enPartie){netFermer();NET.code=null;ouvrirDuel()}}});
   setTimeout(show,5000);
 })();
 </script>
+<style id="khalam-legacy-viewport">
+/* Repli pour Safari/iOS anciens qui ne comprennent pas les unités dvh. */
+html,body{min-height:100vh;}
+@supports (height:100dvh){html,body{min-height:100dvh;}}
+@supports not (height:100dvh){
+  #fin>.card{min-height:100vh!important;}
+  .overlay,#psEcran,#tdbEcran{height:100vh!important;}
+  #plateauViewport{height:100vh!important;}
+}
+@media(max-width:360px){
+  #app{padding-left:6px;padding-right:6px;}
+}
+@media(orientation:landscape) and (max-height:520px){
+  #app{padding-top:calc(env(safe-area-inset-top,0px) + 4px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 4px);}
+}
+</style>
 </body>
 </html>
