@@ -36,7 +36,7 @@ function oneNode(n){
  const v=t(r.raw);r.last=v;originals.set(n,r);if(n.data!==v)n.data=v;
 }
 function oneEl(el){
- if(!el.matches||el.closest(ignore))return;
+ if(!el.matches||el.closest('script,style,noscript,[data-no-i18n]'))return;
  let m=attrs.get(el)||{};for(const a of ['title','aria-label','placeholder']){if(!el.hasAttribute(a))continue;const x=el.getAttribute(a);let r=m[a];if(!r||x!==r.last)r={raw:x,last:x};r.last=t(r.raw);m[a]=r;if(x!==r.last)el.setAttribute(a,r.last)}attrs.set(el,m);
 }
 function scan(root){if(root.nodeType===3){oneNode(root);return}if(root.nodeType!==1&&root.nodeType!==9)return;if(root.nodeType===1)oneEl(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3)oneNode(n);else if(n.hasAttribute('title')||n.hasAttribute('aria-label')||n.hasAttribute('placeholder'))oneEl(n)}}

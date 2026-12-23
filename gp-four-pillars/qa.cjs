@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 (async()=>{
- const b=await chromium.launch({headless:true,args:['--no-sandbox']});
+ const b=await chromium.launch({headless:true,args:['--no-sandbox','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows']});
  const errors=[],requests=[];const make=async(opts)=>{let c=await b.newContext(opts),p=await c.newPage();p.on('pageerror',e=>{errors.push(e.message);console.log('PAGE ERROR',e.message)});p.on('requestfailed',r=>{requests.push(r.url());console.log('FAILED',r.url())});p.on('response',r=>{if(r.status()>=400)console.log('HTTP',r.status(),r.url())});await p.goto('http://127.0.0.1:8081/');await p.waitForTimeout(500);return p};
  const d=await make({viewport:{width:1366,height:768}}),m=await make({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  const wait=async(p,expr)=>p.waitForFunction(expr,{},{timeout:25000});
@@ -36,7 +36,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await g.locator('.kd-modal:not([hidden]) .kd-accept').waitFor({timeout:25000});await g.locator('.kd-modal:not([hidden]) .kd-accept').click();
  for(const p of [h,g])await wait(p,()=>JEU==='net'&&NET.enPartie&&NET.connected&&mainJ.length>0);
  console.log('DUEL JOINED',await h.evaluate(()=>NET.code));await g.screenshot({path:'piliers-mobile-duel.png'});
- let moves=0;for(let i=0;i<200;i++){if(await h.evaluate(()=>fini)&&await g.evaluate(()=>fini))break;for(const p of [h,g])if(await play(p))moves++;await h.waitForTimeout(400)}
+ const snapshot=p=>p.evaluate(()=>({role:NET.role,turn:NET.aQui,locked,fini,paused:GP.paused,hidden:document.hidden,connected:NET.connected,hand:mainJ.length,other:mainIA.length,legal:mainJ.map(c=>ciblesDe(c,T,1)),overlay:[...document.querySelectorAll('.overlay.on')].map(x=>x.id),msg:document.getElementById('msg')?.innerText}));
+ let moves=0;for(let i=0;i<100;i++){if(await h.evaluate(()=>fini)&&await g.evaluate(()=>fini))break;for(const p of [h,g])if(await play(p)){moves++;console.log('MOVE',moves,await snapshot(p))}if(i%10===0)console.log('STATE',i,await snapshot(h),await snapshot(g));await h.waitForTimeout(400)}
+ console.log('FINAL',moves,await snapshot(h),await snapshot(g));
  await wait(h,()=>fini);await wait(g,()=>fini);
  const a=await h.evaluate(()=>({me:matchMe,other:matchIA,table:T})),z=await g.evaluate(()=>({me:matchMe,other:matchIA,table:T}));
  for(const key of Object.keys(a.table)){assert.equal(a.table[key][1],z.table[key][2]);assert.equal(a.table[key][2],z.table[key][1])}

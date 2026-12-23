@@ -5240,7 +5240,7 @@ function netRecv(m){
     else if(m.t==='salut'){ if(NET.enPartie){ NET.dernier=null; netEnvoyerEtat(NET.aQui==='guest', null); } }   // l'invité (re)demande l'état → on renvoie l'instantané complet, autant de fois qu'il le faut
   } else {
     if(m.t==='etat') appliquerVue(m.v);
-    else if(m.t==='fin') afficherFinDuel(m.d, false);
+    else if(m.t==='fin'){ fini=true; locked=true; sel=null; afficherFinDuel(m.d, false); }
   }
 }
 
@@ -5335,7 +5335,7 @@ function netHoteCoup(idx,p){
 function appliquerVue(v){window.GP?.start();
   /* On applique l'état APRÈS l'animation, jamais avant : sinon la carte serait déjà sur le
      pilier pendant qu'elle vole encore. C'est exactement ce que fait l'hôte de son côté. */
-  const d = v.dernier;
+  const d = v.msg==='Manche terminée.' ? null : v.dernier;
   if(d && d.c && d.p && !_reduit() && typeof T==='object' && document.getElementById("borne-"+P.indexOf(d.p))){
     const borne = document.getElementById("borne-"+P.indexOf(d.p));
     try{ if(estSpec(d.c)) sSpecial(d.c.type); else sIA(d.p, d.c.pts); buzz(10); }catch(e){}
