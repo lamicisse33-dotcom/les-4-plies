@@ -1,0 +1,10 @@
+[data-lang-picker]{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin:7px 0}
+[data-lang-picker] button{font:600 11px system-ui,sans-serif;background:#1c1630;border:1px solid #b9954d88;border-radius:7px;color:#e6ce7a;padding:6px 7px;cursor:pointer;min-height:26px}
+[data-lang-picker] button[aria-pressed=true]{background:#e6ce7a;color:#1c1630}
+#gp-pause-overlay{display:none;position:fixed;inset:0;z-index:2147483647;place-items:center;background:#100829b9;color:white;font:bold 24px system-ui}
+.gp-paused #gp-pause-overlay{display:grid}
+.gp-paused *{animation-play-state:paused!important}
+#installSlot,#majBar,#regPorte,#tdbEcran,[onclick^="partager"],[onclick*="installer"]{display:none!important}
+html[data-gp-lang=ar] .cnom,html[data-gp-lang=ar] .snom,html[data-gp-lang=ar] .sdesc,html[data-gp-lang=ar] .nom{font-family:Arial,sans-serif;direction:rtl;unicode-bidi:isolate;letter-spacing:0}
+html:is([data-gp-lang=zh],[data-gp-lang=ko],[data-gp-lang=ja]) :is(.cnom,.snom,.sdesc,.nom){font-family:system-ui,sans-serif;letter-spacing:0}
+html[data-gp-lang=ar] :is(.mem-scroll,.diffdesc,.ps-p,.ps-note){direction:rtl}
