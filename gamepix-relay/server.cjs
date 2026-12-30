@@ -4,7 +4,7 @@ function name(s){s=String(s||'').trim().slice(0,32);if(!s)fail('Indique ton nom.
 function profileId(secret){if(typeof secret!=='string'||! /^[a-f0-9]{64}$/.test(secret))fail('Identité invalide.',401);return crypto.createHash('sha256').update(secret).digest('hex').slice(0,24)}
 const rooms=new Map();
 const lobbyGames=new Set(['piliers']);
-const lobbyOrigins=new Map([['https://h5.gamepix.com','piliers']]);
+const lobbyOrigins=new Map([['https://h5.gamepix.com','piliers'],['https://equilibre.khalam.app','piliers']]);
 const lobbyProfiles=new Map(),lobbyMatches=new Map();
 const lobbyTTL=35000;
 function lobbyClean(now=Date.now()){
@@ -78,7 +78,7 @@ const server=http.createServer(async(req,res)=>{
  const origin=req.headers.origin;
  const send=(x,status=200)=>{if(!res.writableEnded&&!res.destroyed){res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(x))}};
  if(req.url==='/healthz')return send({ok:true,service:'piliers-gamepix-relay'});
- if(origin!=='https://h5.gamepix.com')return send({error:'Forbidden origin'},403);
+ if(!lobbyOrigins.has(origin))return send({error:'Forbidden origin'},403);
  res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS');res.setHeader('Access-Control-Allow-Headers','Content-Type');
  if(req.method==='OPTIONS')return send({});
  if(req.method!=='POST'||!['/game-lobby','/relay'].includes(req.url))return send({error:'Not found'},404);
