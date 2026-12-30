@@ -2066,7 +2066,7 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
   body.ecran-mobile #etape{min-height:40px !important}
 }
 </style>
-<script src="shared-duel-peer.js?v=1"></script>
+<script src="shared-duel-peer.js?v=2"></script>
 </head>
 <body>
 <div id="ambiance"><span class="glow g1"></span><span class="glow g2"></span><div class="motes"></div></div>
@@ -2270,6 +2270,7 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
     </div>
     <div id="niveauBadge">⚖️ NORMAL</div>
     <div class="tb-right">
+      <button id="duelLeaveBtn" type="button" hidden style="font-size:11px;white-space:nowrap;color:var(--goldL);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:6px" onclick="seDeconnecterDuel()" aria-label="Se déconnecter du duel">Quitter</button>
       <button class="tb" onclick="ouvrirReglages()" title="Réglages" aria-label="Réglages">⚙️</button>
     </div>
   </div>
@@ -3610,6 +3611,7 @@ function majMatch(){
 /* ══════════ RENDU ══════════ */
 const _vuesCartes = new WeakSet();   // cartes déjà affichées : seules les nouvelles s'animent à l'entrée
 function render(){
+  const exit=document.getElementById("duelLeaveBtn"); if(exit) exit.hidden=!(enLigne() && NET.enPartie);
   const [g1,g2]=bornesGagnees(T);
   const nuls = 4-g1-g2;
   /* Le centre annonçait « il en faut 3 ». Ce seuil n'existe nulle part : verdict() tranche
@@ -5599,7 +5601,7 @@ function netAttendreRetour(){
      <span style="font-size:13px;opacity:.75">Elle reprendra d'elle-même dès son retour, au même score.</span><br><br>
      <span style="font-size:12px;opacity:.6">Déconnexion automatique dans <b id="autoCompte">2:00</b></span></div>`;
   document.getElementById("finbtns").innerHTML=
-    `<button class="btn ghost" id="abandonDuelBtn" style="flex:1;opacity:.5" disabled onclick="abandonnerDuel()">Abandon possible dans <span id="abandonCompte">30</span> s</button>`;
+    `<button class="btn ghost" id="abandonDuelBtn" style="flex:1" onclick="seDeconnecterDuel()">Se déconnecter</button>`;
   document.getElementById("fin").classList.add("on");
   /* Deux échéances, un seul compteur :
      — 30 s : le bouton d'abandon s'active. Avant, on laisse sa chance au retour.
@@ -5640,7 +5642,7 @@ function netPerdu(){
   document.getElementById("finbtns").innerHTML=`<button class="btn" style="flex:1" onclick="quitterDuel()">Retour au menu</button>`;
   document.getElementById("fin").classList.add("on");
 }
-function netFermer(){ netPoulsArrete(); try{ if(NET.conn) NET.conn.close(); }catch(e){} try{ if(NET.peer) NET.peer.destroy(); }catch(e){} NET.conn=null; NET.peer=null; NET.connected=false; NET.role=null; NET.sendRaw=null; }
+function netFermer(){ netPoulsArrete(); const c=NET.conn,p=NET.peer; NET.conn=null; NET.peer=null; NET.connected=false; NET.role=null; NET.sendRaw=null; NET.attente=false; try{ if(c)c.close(); }catch(e){} try{ if(p)p.destroy(); }catch(e){} }
 
 /* ══════════ DUEL PERSISTANT ══════════
    Une fois liés, les deux téléphones restent connectés quoi qu'il arrive
@@ -5671,7 +5673,8 @@ function effacerDuel(){ try{ localStorage.removeItem(CLE_DUEL); }catch(e){} }
 function seDeconnecterDuel(){
   effacerDuel(); arreterCompteAbandon();
   try{ netSend({t:'bye'}); }catch(e){}
-  netFermer(); NET.enPartie=false; NET.code=null; JEU='solo';
+  NET.enPartie=false; JEU='solo'; netFermer(); NET.code=null;
+  const exit=document.getElementById("duelLeaveBtn"); if(exit) exit.hidden=true;
   fermerOverlays(); ouvrirNiveau();
 }
 
