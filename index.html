@@ -2066,6 +2066,7 @@ html[data-skin="plastique"] #bornes .borne .mini{color:#c6d5eb}
   body.ecran-mobile #etape{min-height:40px !important}
 }
 </style>
+<script src="shared-duel-peer.js?v=1"></script>
 </head>
 <body>
 <div id="ambiance"><span class="glow g1"></span><span class="glow g2"></span><div class="motes"></div></div>
@@ -5222,7 +5223,7 @@ function duelReconnecter(silencieux){
 
   if(!NET.peer || NET.peer.destroyed){        // notre pair est mort : on en refait un
     try{
-      const p = new Peer(cfgPeer()); NET.peer=p;
+      const p = new (duelPeerClass())(cfgPeer()); NET.peer=p;
       p.on('open', relier);
       p.on('disconnected', ()=>{ if(!p.destroyed){ try{ p.reconnect(); }catch(e){} } });
       p.on("error", e=>vue("Reconnexion impossible : "+((e&&e.type)||e)));
@@ -5689,7 +5690,7 @@ function reprendreDuelSauve(){
     try{ document.getElementById('niveauBadge').textContent='⚔️ Duel'; }catch(e){}
     majMatch(); render();
     chargePeerJS(ok=>{ if(!ok) return; try{
-      const peer=new Peer('EQ4-'+NET.code, cfgPeer()); NET.peer=peer;
+      const peer=new (duelPeerClass())('EQ4-'+NET.code, cfgPeer()); NET.peer=peer;
       peer.on('error', ()=>{});
       peer.on('disconnected', ()=>{ if(!peer.destroyed){ try{ peer.reconnect(); }catch(e){} } });
       peer.on('connection', c=>{                       // l'invité revient : on lui renvoie l'état
@@ -5768,7 +5769,9 @@ function cfgPeer(){
   return { config:{ iceServers:ice, iceCandidatePoolSize:4 } };
 }
 
+function duelPeerClass(){return window.EQIsSharedRoom?.(NET.code)?window.EQSharedPeer:window.Peer;}
 function chargePeerJS(cb){
+  if(window.EQIsSharedRoom?.(NET.code))return cb(true);
   if(typeof Peer!=='undefined') return cb(true);
   if(_peerFile){ _peerFile.push(cb); return; }              // déjà en route : on fait la queue
   _peerFile=[cb];
@@ -5783,7 +5786,7 @@ function chargePeerJS(cb){
 }
 function duelCreer(code,ready,joined,failed){
   NET.code=code;
-  if(typeof Peer==='undefined'){
+  if(typeof duelPeerClass()==='undefined'){
     duelVue("Connexion en cours…");
     if(!duelContexteOk()) return failed?.();
     chargePeerJS(ok=>{ if(!ok){ failed?.(); return; } if(NET.code===code)duelCreer(code,ready,joined,failed); });
@@ -5792,7 +5795,7 @@ function duelCreer(code,ready,joined,failed){
   if(!/^[A-F0-9]{24}$/.test(code||''))return failed?.();
   NET.role='host'; NET.code=code; NET.enPartie=false;
   duelVue("Connexion de l’adversaire…");
-  const peer=new Peer('EQ4-'+code, cfgPeer()); NET.peer=peer;
+  const peer=new (duelPeerClass())('EQ4-'+code, cfgPeer()); NET.peer=peer;
   peer.on('open',()=>{if(NET.peer===peer&&!NET.enPartie)ready?.();});
   peer.on('error', e=>{ if(!NET.enPartie&&!NET.connected)failed?.(); });
   peer.on('disconnected', ()=>{ if(!peer.destroyed){ try{ peer.reconnect(); }catch(e){} } });   // rester joignable sous EQ4-code même après une longue attente (l'annuaire déconnecte les pairs inactifs)
@@ -5818,7 +5821,7 @@ function duelCreer(code,ready,joined,failed){
 }
 function duelRejoindre(code,joined,failed){
   NET.code=code;
-  if(typeof Peer==='undefined'){
+  if(typeof duelPeerClass()==='undefined'){
     duelVue("Connexion en cours…");
     if(!duelContexteOk()) return failed?.();
     chargePeerJS(ok=>{ if(!ok){ failed?.(); return; } if(NET.code===code)duelRejoindre(code,joined,failed); });
@@ -5826,7 +5829,7 @@ function duelRejoindre(code,joined,failed){
   }
   if(!/^[A-F0-9]{24}$/.test(code||''))return failed?.();
   NET.role='guest'; NET.code=code; NET.enPartie=false; duelVue("Connexion au joueur…");
-  const peer=new Peer(cfgPeer()); NET.peer=peer;
+  const peer=new (duelPeerClass())(cfgPeer()); NET.peer=peer;
   peer.on('error', e=>{if(!NET.enPartie&&!NET.connected)failed?.();});
   peer.on('open', ()=>{
     const c=peer.connect('EQ4-'+code, {reliable:true}); NET.conn=c;
@@ -6273,11 +6276,11 @@ body.ecran-echelle #etape{position:fixed;left:0;right:0;bottom:0;margin:0;z-inde
 /* KHALAM — suivi d’audience interne (sans GPS, ni adresse IP conservée). */
 (function(){try{if(!window.crypto||!crypto.getRandomValues)return;var game="piliers",endpoint='https://app.khalam.app/api/game-analytics',key='khalam_game_device',id=localStorage.getItem(key);if(!/^[a-f0-9]{64}$/.test(id||'')){id=Array.from(crypto.getRandomValues(new Uint8Array(32)),function(x){return x.toString(16).padStart(2,'0')}).join('');localStorage.setItem(key,id)}var installed=function(){var yes=navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(function(x){return matchMedia('(display-mode: '+x+')').matches});if(yes)localStorage.setItem('khalam_game_installed','1');return yes||localStorage.getItem('khalam_game_installed')==='1'||(window.avIsInstalled?.()===true)};var ua=navigator.userAgent,device=/iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Ordinateur';var busy=false,last=0;function mesures(){try{var s=JSON.parse(localStorage.getItem('eq_stats_v1')||'null');return s?{parties:s.matchsJoues,xp:s.xp}:{};}catch(_){return {}}}function mode(){if(game!=='atoutvie')return 'jeu';if(location.pathname.endsWith('accueil.html'))return 'accueil';if(location.pathname.endsWith('online.html'))return 'en ligne';return 'solo'}async function send(force){if(busy||document.hidden||!navigator.onLine||(!force&&Date.now()-last<25000))return;busy=true;last=Date.now();try{var region='';try{region=new Intl.Locale(navigator.language).region||''}catch(_){}await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jeu:game,id:id,version:"v271",...mesures(),nom:game==='atoutvie'?(localStorage.getItem('atoutvie_nom_joueur')||''):'',zone:Intl.DateTimeFormat().resolvedOptions().timeZone,region:region,appareil:device,installe:!!installed(),mode:mode()}),signal:AbortSignal.timeout(12000)})}catch(_){}finally{busy=false}}window.addEventListener('appinstalled',function(){localStorage.setItem('khalam_game_installed','1');send(true)});window.addEventListener('online',function(){send(true)});document.addEventListener('visibilitychange',function(){if(!document.hidden)send(true)});setInterval(send,30000);send(true)}catch(_){}})();
 </script>
-<script src="duel-presence.js?v=2"></script>
+<script src="duel-presence.js?v=3"></script>
 <script>
 KhalamDuel.init({game:'piliers',name:()=>TDB.pseudo(),setName:n=>{try{localStorage.setItem('eq_pseudo',n)}catch{}},busy:()=>enLigne()||!!NET.peer,
-host:(code,ready,joined,failed)=>{sauverPartie();ouvrirDuel();duelCreer(code,ready,joined,failed)},
-guest:(code,joined,failed)=>{sauverPartie();ouvrirDuel();duelRejoindre(code,joined,failed)},
+host:(code,ready,joined,failed)=>{window.EQMarkSharedRoom(code);sauverPartie();ouvrirDuel();duelCreer(code,ready,joined,failed)},
+guest:(code,joined,failed)=>{window.EQMarkSharedRoom(code);sauverPartie();ouvrirDuel();duelRejoindre(code,joined,failed)},
 abort:()=>{if(!NET.enPartie){netFermer();NET.code=null;ouvrirDuel()}}});
 </script>
 
