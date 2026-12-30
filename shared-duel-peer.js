@@ -33,8 +33,19 @@ class Peer extends Events{
  async poll(gen){while(!this.destroyed&&gen===this.generation){try{const v=await this.request('poll',{},this.controller.signal);if(gen!==this.generation||this.destroyed)return;for(const e of v.events||[]){if(e.type==='connection'){const c=new Connection(this);this.conn=c;this.emit('connection',c);c.open=true;c.emit('open');}else if(e.type==='open'){if(this.conn&&!this.conn.open){this.conn.open=true;this.conn.emit('open');}}else if(e.type==='data'){this.conn?.emit('data',e.data);}else if(e.type==='close'){if(this.conn?.open){this.conn.open=false;this.conn.emit('close');}}}}
   catch(e){if(gen!==this.generation||this.destroyed)return;this.disconnected=true;if(this.conn?.open){this.conn.open=false;this.conn.emit('close');}else this.emit('error',e);return;}}
  }
- send(data){const gen=this.generation;this.pending=this.pending.catch(()=>{}).then(()=>{if(!this.destroyed&&gen===this.generation)return this.request('send',{data});}).catch(()=>{});}
- closeRemote(){if(this.session){void this.request('close').catch(()=>{});}++this.generation;this.controller?.abort();}
+ send(data){
+  if(data?.t==='bye'){if(!this.leavePromise)this.leavePromise=this.request('send',{data}).catch(()=>{});return;}
+  const gen=this.generation;this.pending=this.pending.catch(()=>{}).then(()=>{if(!this.destroyed&&gen===this.generation)return this.request('send',{data});}).catch(()=>{});
+ }
+ closeRemote(){
+  const session=this.session;
+  if(session && this.closingSession!==session){
+    this.closingSession=session;
+    const close=()=>{if(this.session===session)void this.request('close').catch(()=>{});};
+    if(this.leavePromise)void this.leavePromise.then(close,close);else close();
+  }
+  ++this.generation;this.controller?.abort();
+ }
  reconnect(){if(!this.destroyed&&this.room)void this.register(this.room,this.host);}
  destroy(){if(this.destroyed)return;this.closeRemote();this.destroyed=true;this.disconnected=true;}
 }
