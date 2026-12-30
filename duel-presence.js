@@ -1,7 +1,7 @@
 /* KHALAM — tableau des joueurs réels et duel direct. Aucun code ni lien à transmettre. */
 (() => {
 'use strict';
-const BASE='https://atoutvie-multijoueur.onrender.com/game-lobby';
+const BASE='https://piliers-gamepix-relay.onrender.com/game-lobby';
 let cfg,secret,rootId='',snapshot={players:[],match:null},working=false,polling=false,timer=null,handled='',connected=false,launchId='',message='',modal=null,seenTerminal='',online=false,lastEvent=0,shown='',lastPaint='';
 const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const write=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -68,7 +68,7 @@ async function act(action,body={},internal=false){
 }
 function cancel(){const m=snapshot.match;if(!active(m))return;const was=launchId;launchId='';connected=false;void act('cancel',{match:m.id},true);if(was)try{cfg.abort()}catch{}}
 window.KhalamDuel={
- init(c){cfg=c;style();const key='khalam_duel_secret_'+c.game;secret=read(key);if(!/^[a-f0-9]{64}$/.test(secret||'')){secret=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');write(key,secret)}schedule(0);window.addEventListener('online',()=>poll());document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()})},
+ init(c){cfg=c;style();secret=window.EQSharedIdentity();schedule(0);window.addEventListener('online',()=>poll());document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()})},
  mount(id){rootId=id;lastPaint='';paint();schedule(0)},cancel
 };
 })();
